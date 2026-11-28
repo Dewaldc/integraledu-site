@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integral Edu | Practical Excel & Workplace Skills Training</title>
+  <meta name="description" content="Hands-on, structured Microsoft Excel and workplace productivity training designed for individuals and teams across South Africa." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+            IE
+          </div>
+          <span class="text-xl font-bold tracking-tight text-slate-900">
+            Integral<span class="text-emerald-600">Edu</span>
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#courses" class="hover:text-emerald-600 transition">Courses</a>
+          <a href="#why-us" class="hover:text-emerald-600 transition">Why Integral Edu</a>
+          <a href="#how-it-works" class="hover:text-emerald-600 transition">How It Works</a>
+          <a href="#contact" class="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-emerald-600 transition">
+            Enquire Now
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#courses" class="block text-slate-700 hover:text-emerald-600">Courses</a>
+      <a href="#why-us" class="block text-slate-700 hover:text-emerald-600">Why Integral Edu</a>
+      <a href="#how-it-works" class="block text-slate-700 hover:text-emerald-600">How It Works</a>
+      <a href="#contact" class="block w-full text-center px-4 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold">
+        Enquire Now
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-slate-950 text-white">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(16,185,129,0.18),_transparent_50%)]"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold tracking-wide uppercase border border-emerald-500/25">
+            Practical Workplace Training
+          </span>
+          <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Master Microsoft Excel with <span class="text-emerald-400">Confidence</span>
+          </h1>
+          <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Structured, hands-on training modules built for real-world administrative, business, and career success. No fluff—just practical skills you can apply at work from day one.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#courses" class="px-6 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-900/30 transition">
+              Explore Courses
+            </a>
+            <a href="https://wa.me/27765741519?text=Hi%20Integral%20Edu%2C%20I%27d%20like%20to%20enquire%20about%20your%20Excel%20training%20modules." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition">
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Highlight Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Featured Module</p>
+                <h2 class="text-xl font-bold text-white mt-1">Basic Excel — Module 1</h2>
+              </div>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-500/20 text-emerald-300">
+                Open
+              </span>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Workbook navigation, formatting & clean data entry</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Essential formulas: SUM, AVERAGE, COUNT, MIN & MAX</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Sorting, filtering & printing professional reports</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Guided practical exercises & personal learner support</span>
+              </li>
+            </ul>
+            <a href="#contact" class="mt-6 block w-full text-center py-3 rounded-lg bg-white text-slate-900 font-semibold text-sm hover:bg-emerald-50 transition">
+              Request Module Details
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses" class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold text-emerald-600 uppercase tracking-wider">Training Modules</p>
+        <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Step-by-step learning pathways</h2>
+        <p class="mt-3 text-slate-600">
+          Each module is designed to build clear, repeatable workplace habits without overwhelming learners.
+        </p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-8">
+        <!-- Module 1 -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-500 p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                Enrolling Now
+              </span>
+              <span class="text-xs font-medium text-slate-500">Beginner</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Basic Excel — Module 1</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Build a rock-solid foundation in Microsoft Excel. Ideal for beginners, admin staff, and job seekers.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+              <li>• Interface, ribbons & time-saving shortcuts</li>
+              <li>• Formatting tables, numbers & currency</li>
+              <li>• Core formulas & cell referencing</li>
+              <li>• Practical real-world workbook tasks</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 block text-center py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            Enrol / Enquire
+          </a>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                Next Level
+              </span>
+              <span class="text-xs font-medium text-slate-500">Intermediate</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Intermediate Excel — Module 2</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Move beyond the basics to analyze data faster, automate repetitive tasks, and build clear reports.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+              <li>• Logical functions (IF, SUMIF, COUNTIF)</li>
+              <li>• Lookups (VLOOKUP & XLOOKUP)</li>
+              <li>• PivotTables & business charts</li>
+              <li>• Data cleaning & validation rules</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 block text-center py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+            Join Waitlist
+          </a>
+        </div>
+
+        <!-- Corporate / Custom -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
+                Custom
+              </span>
+              <span class="text-xs font-medium text-slate-500">Teams & SMEs</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Small Business & Team Training</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Upskill your administrative, sales, or operations staff using templates tailored to your actual workflows.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+              <li>• Customized around your company spreadsheets</li>
+              <li>• Flexible scheduling for teams</li>
+              <li>• Practical post-training reference guides</li>
+              <li>• Measurable productivity improvements</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 block text-center py-2.5 rounded-lg border border-slate-300 hover:border-slate-900 text-slate-800 text-sm font-semibold transition">
+            Request a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why-us" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-sm font-semibold text-emerald-600 uppercase tracking-wider">Why Integral Edu</p>
+        <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Built for real work, not just theory</h2>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">01</div>
+          <h3 class="mt-4 font-bold text-slate-900">Hands-On Practice</h3>
+          <p class="mt-2 text-sm text-slate-600">Every concept is paired with practical exercises using realistic business spreadsheets.</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">02</div>
+          <h3 class="mt-4 font-bold text-slate-900">Clear Progression</h3>
+          <p class="mt-2 text-sm text-slate-600">Bite-sized modules make it easy to absorb skills step by step without feeling lost.</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">03</div>
+          <h3 class="mt-4 font-bold text-slate-900">Guided Support</h3>
+          <p class="mt-2 text-sm text-slate-600">Direct feedback and support so learners get unstuck quickly and build real confidence.</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">04</div>
+          <h3 class="mt-4 font-bold text-slate-900">Immediate Value</h3>
+          <p class="mt-2 text-sm text-slate-600">Walk away with usable templates, shortcuts, and habits that save hours every week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">Simple Process</p>
+        <h2 class="mt-2 text-3xl font-extrabold">How to get started</h2>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-8">
+        <div class="rounded-xl bg-slate-800/60 border border-slate-700 p-6">
+          <span class="text-emerald-400 font-extrabold text-2xl">1.</span>
+          <h3 class="mt-2 text-lg font-bold">Send an Enquiry</h3>
+          <p class="mt-2 text-sm text-slate-300">Tell us which module you're interested in—whether for yourself or your team.</p>
+        </div>
+        <div class="rounded-xl bg-slate-800/60 border border-slate-700 p-6">
+          <span class="text-emerald-400 font-extrabold text-2xl">2.</span>
+          <h3 class="mt-2 text-lg font-bold">Confirm Your Schedule</h3>
+          <p class="mt-2 text-sm text-slate-300">We share the module outline, fees, and available dates so you can register smoothly.</p>
+        </div>
+        <div class="rounded-xl bg-slate-800/60 border border-slate-700 p-6">
+          <span class="text-emerald-400 font-extrabold text-2xl">3.</span>
+          <h3 class="mt-2 text-lg font-bold">Start Learning</h3>
+          <p class="mt-2 text-sm text-slate-300">Work through guided practical exercises and immediately apply your new skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <p class="text-sm font-semibold text-emerald-600 uppercase tracking-wider">Get in Touch</p>
+          <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Ready to level up your Excel skills?</h2>
+          <p class="mt-4 text-slate-600 leading-relaxed">
+            Reach out for module outlines, upcoming intake dates, or tailored training for your team.
+          </p>
+
+          <div class="mt-8 space-y-4 text-sm">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✉</span>
+              <div>
+                <p class="text-slate-500 text-xs">Email</p>
+                <a href="mailto:info@integraledu.co.za" class="font-semibold text-slate-900 hover:text-emerald-600">
+                  info@integraledu.co.za
+                </a>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">☎</span>
+              <div>
+                <p class="text-slate-500 text-xs">Phone / WhatsApp</p>
+                <a href="tel:+27765741519" class="font-semibold text-slate-900 hover:text-emerald-600">
+                  076 574 1519
+                </a>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">📍</span>
+              <div>
+                <p class="text-slate-500 text-xs">Location</p>
+                <p class="font-semibold text-slate-900">Johannesburg, South Africa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inquiry Form -->
+        <!-- TIP: Replace the form action URL with your free Formspree endpoint (https://formspree.io/f/YOUR_ID) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <form action="mailto:info@integraledu.co.za" method="POST" enctype="text/plain" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">Full Name</label>
+                <input type="text" name="name" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+                <input type="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Module of Interest</label>
+              <select name="module" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm bg-white">
+                <option>Basic Excel — Module 1</option>
+                <option>Intermediate Excel — Module 2 (Waitlist)</option>
+                <option>Small Business / Team Training</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Message</label>
+              <textarea name="message" rows="4" placeholder="Tell us a bit about your learning goals..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+              Send Enquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; <span id="year"></span> Integral Edu. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#courses" class="hover:text-white transition">Courses</a>
+        <a href="#why-us" class="hover:text-white transition">Why Us</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
