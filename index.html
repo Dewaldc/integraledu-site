@@ -1,73 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integral Edu | Online English & Public Speaking Academy (Ages 6–18)</title>
-  <meta name="description" content="Interactive online English and Public Speaking classes for students aged 6 to 18. Build fluency, pronunciation, and stage confidence with dedicated educators." />
+  <title>Integral Edu | Human to Human English & Public Speaking</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   </style>
 </head>
-<body class="bg-white text-slate-800 antialiased">
+<body class="bg-[#F6F2E7] text-[#3B2818] antialiased">
 
   <!-- Navigation -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo -->
-        <a href="#" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-            IE
-          </div>
-          <div>
-            <span class="text-xl font-bold tracking-tight text-slate-900">
-              Integral<span class="text-indigo-600">Edu</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-          <a href="#programs" class="hover:text-indigo-600 transition">Programs</a>
-          <a href="#public-speaking" class="hover:text-indigo-600 transition">Public Speaking</a>
-          <a href="#interactive-lab" class="hover:text-indigo-600 transition">Try a Level Check</a>
-          <a href="#trial" class="hover:text-indigo-600 transition">Free Trial</a>
-        </nav>
-
-        <!-- Portal Buttons (Desktop) -->
-        <div class="hidden lg:flex items-center gap-3">
-          <a href="student.html" class="px-4 py-2 rounded-lg border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-sm font-semibold transition">
-            Student Portal
-          </a>
-          <a href="educator.html" class="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-indigo-600 text-sm font-semibold transition">
-            Educator Login
-          </a>
+  <header class="sticky top-0 z-50 bg-[#3B2818]/95 backdrop-blur border-b border-[#5A3E28] text-[#F6F2E7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="Integral Edu Logo" class="h-10 w-10 rounded-lg object-contain bg-[#F6F2E7] p-0.5" />
+        <div class="leading-tight">
+          <span class="font-bold text-lg text-[#F6F2E7]">Integral<span class="text-[#D69422]">Edu</span></span>
+          <span class="block text-[10px] tracking-widest uppercase text-[#D69422]">Human to Human</span>
         </div>
+      </a>
 
-        <!-- Mobile Menu Button -->
-        <button id="menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#E5DEC9]">
+        <a href="#tracks" class="hover:text-[#D69422] transition">Courses</a>
+        <a href="#level-check" class="hover:text-[#D69422] transition">Level Check</a>
+        <a href="#practice" class="hover:text-[#D69422] transition">Speaking Timer</a>
+        <a href="#trial" class="hover:text-[#D69422] transition">Free Trial</a>
+      </nav>
 
-    <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3 text-sm font-medium">
-      <a href="#programs" class="block text-slate-700 hover:text-indigo-600">Programs (Ages 6–18)</a>
-      <a href="#public-speaking" class="block text-slate-700 hover:text-indigo-600">Public Speaking</a>
-      <a href="#interactive-lab" class="block text-slate-700 hover:text-indigo-600">Interactive Level Check</a>
-      <a href="#trial" class="block text-slate-700 hover:text-indigo-600">Book Free Trial</a>
-      <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-3">
-        <a href="student.html" class="text-center px-3 py-2.5 rounded-lg border border-indigo-200 text-indigo-700 font-semibold">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+        <a href="student.html" class="px-3.5 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white transition">
           Student Portal
         </a>
-        <a href="educator.html" class="text-center px-3 py-2.5 rounded-lg bg-slate-900 text-white font-semibold">
+        <a href="educator.html" class="px-3.5 py-2 rounded-xl border border-[#D69422]/60 text-[#F6F2E7] hover:bg-[#D69422] hover:text-[#3B2818] transition">
           Educator Login
         </a>
       </div>
@@ -75,557 +42,331 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(251,191,36,0.16),_transparent_45%)]"></div>
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold tracking-wide uppercase border border-amber-400/30">
-            Live Online Classes • Ages 6 to 18
-          </span>
-          <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Speak English Fluently. <span class="text-amber-400">Present with Confidence.</span>
-          </h1>
-          <p class="mt-5 text-lg text-slate-200 leading-relaxed max-w-2xl">
-            Structured online English and Public Speaking courses designed for young learners and teens across Asia. We turn shy learners into clear, confident global communicators.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a href="#trial" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg shadow-amber-900/20 transition">
-              Book a Free Trial Class
-            </a>
-            <a href="#interactive-lab" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
-              Try Free 2-Min Level Check
-            </a>
-          </div>
-          <div class="mt-8 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-slate-300">
-            <span class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> 1-on-1 & Small Groups</span>
-            <span class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> CEFR-Aligned Curriculum</span>
-            <span class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Synced Student Study Hub</span>
-          </div>
-        </div>
-
-        <!-- Parent Trust Card -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-8 shadow-2xl">
-            <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">The Integral Edu Method</p>
-            <h2 class="text-2xl font-bold text-white mt-1">Two Core Skills. One Academy.</h2>
-            <div class="mt-6 space-y-4">
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10">
-                <h3 class="font-bold text-white text-sm">1. Practical English Mastery</h3>
-                <p class="text-xs text-slate-300 mt-1">Phonics, clear pronunciation, natural conversation, reading, and academic writing.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10">
-                <h3 class="font-bold text-white text-sm">2. Public Speaking & Stage Skills</h3>
-                <p class="text-xs text-slate-300 mt-1">Voice projection, storytelling, impromptu speaking, debate, and school presentations.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10">
-                <h3 class="font-bold text-white text-sm">3. Online Student Portal</h3>
-                <p class="text-xs text-slate-300 mt-1">Teachers upload weekly worksheets, vocabulary lists, and speech prompts straight to your child's dashboard.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Programs by Age -->
-  <section id="programs" class="py-20 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto">
-        <p class="text-sm font-bold text-indigo-600 uppercase tracking-wider">Age-Tailored Pathways</p>
-        <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Programs that grow with your child</h2>
-        <p class="mt-3 text-slate-600">
-          Every class matches your child's age, school level, and personality—combining structured English lessons with real speaking time.
+  <section class="bg-gradient-to-br from-[#3B2818] via-[#4A321E] to-[#2B1C10] text-[#F6F2E7] py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#D69422]/20 border border-[#D69422]/40 text-[#D69422] text-xs font-extrabold tracking-wider uppercase">
+          Live Online Classes • Ages 6 to 18 • Human to Human
+        </span>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Speak English Fluently.<br />
+          <span class="text-[#D69422]">Present with Confidence.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-[#E5DEC9] max-w-2xl leading-relaxed">
+          Structured online English and Public Speaking courses designed for young learners and teens across Asia. We turn shy learners into clear, confident global communicators.
         </p>
+
+        <div class="mt-8 flex flex-wrap gap-3.5">
+          <a href="#trial" class="px-6 py-3.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-extrabold text-sm shadow-lg transition">
+            Book a Free Trial Class
+          </a>
+          <a href="#level-check" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[#E5DEC9]/25 text-[#F6F2E7] font-bold text-sm transition">
+            Try Free 2-Min Level Check
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-[#E5DEC9]">
+          <span><span class="text-[#7B8932] font-bold">✓</span> 1-on-1 & Small Groups</span>
+          <span><span class="text-[#7B8932] font-bold">✓</span> CEFR-Aligned Curriculum</span>
+          <span><span class="text-[#7B8932] font-bold">✓</span> Synced Student Study Hub</span>
+        </div>
       </div>
 
-      <div class="mt-12 grid md:grid-cols-3 gap-8">
-        <!-- Ages 6-9 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
-              Ages 6 – 9
-            </span>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">Junior Explorers</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-              Fun, visual, high-energy lessons that build a love for speaking English aloud from day one.
-            </p>
-            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-              <li>• Phonics, sight words & clear pronunciation</li>
-              <li>• Everyday vocabulary & full-sentence speaking</li>
-              <li>• Show-and-Tell mini-presentations</li>
-              <li>• Storytelling & confidence games</li>
-            </ul>
-          </div>
-          <a href="#trial" class="mt-8 block text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-            Book Junior Trial
-          </a>
-        </div>
+      <!-- Method Card -->
+      <div class="lg:col-span-5 bg-[#2B1C10]/70 border border-[#D69422]/25 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-[#D69422]">The Integral Edu Method</p>
+        <h2 class="mt-2 text-2xl font-extrabold text-[#F6F2E7]">Two Core Skills. One Academy.</h2>
 
-        <!-- Ages 10-13 -->
-        <div class="bg-white rounded-2xl border-2 border-indigo-600 p-7 shadow-md flex flex-col justify-between relative">
-          <span class="absolute -top-3 right-6 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-            Most Popular
-          </span>
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
-              Ages 10 – 13
-            </span>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">Rising Speakers</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-              Bridge the gap from textbook English to fluent conversation, strong grammar, and structured speeches.
-            </p>
-            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-              <li>• Grammar mastery & reading comprehension</li>
-              <li>• Natural dialogue & listening fluency</li>
-              <li>• Organizing 2–3 minute persuasive speeches</li>
-              <li>• Body language, eye contact & vocal tone</li>
-            </ul>
+        <div class="mt-6 space-y-4">
+          <div class="p-4 rounded-2xl bg-[#3B2818] border border-[#5A3E28]">
+            <h3 class="font-bold text-[#F6F2E7] text-sm">1. Practical English Mastery</h3>
+            <p class="mt-1 text-xs text-[#E5DEC9]/85 leading-relaxed">Phonics, clear pronunciation, natural conversation, reading, and academic writing.</p>
           </div>
-          <a href="#trial" class="mt-8 block text-center py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
-            Book Rising Trial
-          </a>
-        </div>
-
-        <!-- Ages 14-18 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">
-              Ages 14 – 18
-            </span>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">Teen Achievers</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-              High-level communication for international schools, university interviews, IELTS/TOEFL, and debate.
-            </p>
-            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-              <li>• Academic writing & critical thinking</li>
-              <li>• IELTS / TOEFL / Cambridge speaking prep</li>
-              <li>• Formal debate & impromptu speaking</li>
-              <li>• Interview skills & leadership presence</li>
-            </ul>
+          <div class="p-4 rounded-2xl bg-[#3B2818] border border-[#5A3E28]">
+            <h3 class="font-bold text-[#F6F2E7] text-sm">2. Public Speaking & Stage Skills</h3>
+            <p class="mt-1 text-xs text-[#E5DEC9]/85 leading-relaxed">Voice projection, storytelling, impromptu speaking, debate, and school presentations.</p>
           </div>
-          <a href="#trial" class="mt-8 block text-center py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
-            Book Teen Trial
-          </a>
+          <div class="p-4 rounded-2xl bg-[#3B2818] border border-[#5A3E28]">
+            <h3 class="font-bold text-[#F6F2E7] text-sm">3. Online Student Portal</h3>
+            <p class="mt-1 text-xs text-[#E5DEC9]/85 leading-relaxed">Teachers upload weekly worksheets, vocabulary lists, and speech prompts straight to your child's dashboard.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Public Speaking Spotlight -->
-  <section id="public-speaking" class="py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6">
-          <p class="text-sm font-bold text-amber-600 uppercase tracking-wider">Beyond Textbook English</p>
-          <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Why we teach Public Speaking alongside English</h2>
-          <p class="mt-4 text-slate-600 leading-relaxed">
-            Many students can pass written English exams yet freeze when asked to speak in class, lead a group project, or answer interview questions. Our Public Speaking track trains students to think clearly in English and speak with poise.
+  <!-- Age-Tailored Tracks -->
+  <section id="tracks" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-[#8E4A1D]">Curriculum Tracks</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#3B2818]">Built for Every Stage of Growth</h2>
+      <p class="mt-3 text-sm sm:text-base text-[#6B543E]">Every learner is matched with a warm, dedicated educator and materials tailored to their age and goals.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#7B8932]/15 text-[#7B8932] text-xs font-extrabold">Ages 6–9</span>
+          <h3 class="mt-4 text-xl font-extrabold text-[#3B2818]">Junior Explorers</h3>
+          <p class="mt-2 text-sm text-[#6B543E] leading-relaxed">Build strong phonics, everyday vocabulary, and early confidence through interactive stories and show-and-tell speaking games.</p>
+          <ul class="mt-4 space-y-2 text-xs font-medium text-[#3B2818]">
+            <li>• Clear pronunciation & phonics habits</li>
+            <li>• Reading aloud with expression</li>
+            <li>• Mini-presentations & storytelling</li>
+          </ul>
+        </div>
+        <a href="#trial" class="mt-6 block text-center py-2.5 rounded-xl bg-[#F6F2E7] hover:bg-[#D69422] hover:text-white text-[#3B2818] font-bold text-xs transition">Book Junior Trial →</a>
+      </div>
+
+      <div class="bg-white rounded-2xl border-2 border-[#D69422] p-7 shadow-md flex flex-col justify-between relative">
+        <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#D69422] text-white text-[10px] font-extrabold uppercase tracking-wider">Most Popular</span>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#D69422]/15 text-[#8E4A1D] text-xs font-extrabold">Ages 10–13</span>
+          <h3 class="mt-4 text-xl font-extrabold text-[#3B2818]">Rising Speakers</h3>
+          <p class="mt-2 text-sm text-[#6B543E] leading-relaxed">Transition from memorizing rules to speaking naturally. Master structured speeches, persuasive arguments, and fluent conversation.</p>
+          <ul class="mt-4 space-y-2 text-xs font-medium text-[#3B2818]">
+            <li>• Natural conversation & grammar fluency</li>
+            <li>• Structured 2–3 minute presentations</li>
+            <li>• Thinking on your feet (impromptu Q&A)</li>
+          </ul>
+        </div>
+        <a href="#trial" class="mt-6 block text-center py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-xs transition">Book Rising Trial →</a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#8E4A1D]/15 text-[#8E4A1D] text-xs font-extrabold">Ages 14–18</span>
+          <h3 class="mt-4 text-xl font-extrabold text-[#3B2818]">Teen Achievers</h3>
+          <p class="mt-2 text-sm text-[#6B543E] leading-relaxed">High-impact communication for high school, international interviews, IELTS/TOEFL speaking prep, and competitive debate.</p>
+          <ul class="mt-4 space-y-2 text-xs font-medium text-[#3B2818]">
+            <li>• Academic writing & critical discussion</li>
+            <li>• Debate, pitching & interview poise</li>
+            <li>• Exam speaking & listening strategy</li>
+          </ul>
+        </div>
+        <a href="#trial" class="mt-6 block text-center py-2.5 rounded-xl bg-[#F6F2E7] hover:bg-[#D69422] hover:text-white text-[#3B2818] font-bold text-xs transition">Book Teen Trial →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tools: Level Check & Speaking Timer -->
+  <section id="level-check" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8">
+    <!-- Quick Audio Level Check -->
+    <div class="bg-white rounded-3xl border border-[#E5DEC9] p-7 sm:p-8 shadow-sm">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#7B8932]">Free 2-Minute Check</span>
+      <h2 class="mt-2 text-2xl font-extrabold text-[#3B2818]">🎧 Quick English Level Check</h2>
+      <p class="mt-1 text-xs text-[#6B543E]">Listen to the prompt and pick the best answer to get an instant course recommendation.</p>
+
+      <div id="quiz-box" class="mt-6 space-y-4">
+        <div class="p-4 rounded-2xl bg-[#F6F2E7] border border-[#E5DEC9] flex items-center justify-between gap-3">
+          <div>
+            <p id="q-label" class="text-xs font-bold uppercase text-[#8E4A1D]">Question 1 of 3</p>
+            <p id="q-text" class="mt-1 text-sm font-bold text-[#3B2818]">Click "Play Audio" and choose the best response.</p>
+          </div>
+          <button id="play-audio-btn" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-[#3B2818] hover:bg-[#8E4A1D] text-[#F6F2E7] text-xs font-bold transition">
+            🔊 Play Audio
+          </button>
+        </div>
+
+        <div id="q-options" class="grid gap-2.5"></div>
+        <div id="quiz-result" class="hidden p-4 rounded-2xl bg-[#7B8932]/15 border border-[#7B8932]/30 text-sm text-[#3B2818]"></div>
+      </div>
+    </div>
+
+    <!-- Public Speaking Timer -->
+    <div id="practice" class="bg-[#3B2818] text-[#F6F2E7] rounded-3xl p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#D69422]">Interactive Practice</span>
+        <h2 class="mt-2 text-2xl font-extrabold">🎤 60-Second Public Speaking Challenge</h2>
+        <p class="mt-1 text-xs text-[#E5DEC9]/80">Pick a random topic, press Start, and try speaking clearly for one full minute without stopping.</p>
+
+        <div class="mt-6 p-5 rounded-2xl bg-[#2B1C10] border border-[#D69422]/30">
+          <p class="text-[11px] uppercase tracking-wider text-[#D69422] font-bold">Your Topic</p>
+          <p id="topic-text" class="mt-2 text-base font-bold text-[#F6F2E7] min-h-[3.5rem]">
+            "If you could invent a new school subject, what would it be and why?"
           </p>
-          <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <p class="font-bold text-slate-900">Overcome Stage Fright</p>
-              <p class="text-slate-600 mt-1">Supportive, step-by-step practice in a safe online classroom.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <p class="font-bold text-slate-900">Think on Your Feet</p>
-              <p class="text-slate-600 mt-1">Fun impromptu topics build quick thinking and spontaneous fluency.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <p class="font-bold text-slate-900">Clear Pronunciation</p>
-              <p class="text-slate-600 mt-1">Pacing, intonation, and articulation drills for global clarity.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <p class="font-bold text-slate-900">School & Exam Edge</p>
-              <p class="text-slate-600 mt-1">Stand out in oral exams, competitions, and admissions interviews.</p>
-            </div>
-          </div>
         </div>
+      </div>
 
-        <!-- Interactive Practice Lab -->
-        <div id="interactive-lab" class="lg:col-span-6">
-          <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl border border-slate-800">
-            <div class="flex items-center justify-between border-b border-slate-700 pb-4">
-              <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Interactive Lab</p>
-                <h3 class="text-xl font-bold mt-0.5">Try It Right Now</h3>
-              </div>
-              <div class="flex bg-slate-800 p-1 rounded-lg text-xs font-semibold">
-                <button id="tab-quiz" class="px-3 py-1.5 rounded-md bg-indigo-600 text-white transition">English Quiz</button>
-                <button id="tab-speech" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition">Speech Timer</button>
-              </div>
-            </div>
-
-            <!-- Panel 1: Quick Audio English Level Check -->
-            <div id="panel-quiz" class="mt-6">
-              <div id="quiz-active">
-                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
-                  <span id="quiz-progress">Question 1 of 4</span>
-                  <button id="speak-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 font-semibold transition">
-                    🔊 Listen
-                  </button>
-                </div>
-                <p id="quiz-question" class="text-base sm:text-lg font-semibold text-white min-h-[3.5rem]"></p>
-                <div id="quiz-options" class="mt-4 space-y-2.5"></div>
-              </div>
-
-              <div id="quiz-result" class="hidden text-center py-4">
-                <p class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Quick Placement Result</p>
-                <h4 id="result-title" class="text-2xl font-extrabold mt-2"></h4>
-                <p id="result-desc" class="text-sm text-slate-300 mt-2"></p>
-                <div class="mt-6 flex flex-wrap justify-center gap-3">
-                  <a href="#trial" class="px-5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
-                    Book Free Trial for Full Assessment
-                  </a>
-                  <button id="quiz-restart" type="button" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">
-                    Try Again
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 2: Public Speaking Topic & Timer -->
-            <div id="panel-speech" class="hidden mt-6">
-              <p class="text-xs text-slate-400">Pick an age group, generate a fun topic, and try speaking for 60 seconds!</p>
-              <div class="mt-3 flex gap-2">
-                <select id="speech-age" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none">
-                  <option value="junior">Ages 6–9 (Junior)</option>
-                  <option value="rising" selected>Ages 10–13 (Rising)</option>
-                  <option value="teen">Ages 14–18 (Teen)</option>
-                </select>
-                <button id="new-topic-btn" type="button" class="flex-1 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition">
-                  🎲 New Speaking Topic
-                </button>
-              </div>
-
-              <div class="mt-4 p-4 rounded-xl bg-slate-800/80 border border-slate-700 min-h-[5.5rem] flex items-center justify-center text-center">
-                <p id="speech-topic" class="text-sm sm:text-base font-semibold text-amber-300">
-                  "If you could invent a new school subject, what would it be and why?"
-                </p>
-              </div>
-
-              <div class="mt-5 flex items-center justify-between bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                <div>
-                  <p class="text-xs text-slate-400">60-Second Speech Timer</p>
-                  <p id="timer-display" class="text-3xl font-extrabold font-mono text-white">01:00</p>
-                </div>
-                <div class="flex gap-2">
-                  <button id="timer-start" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">Start</button>
-                  <button id="timer-reset" type="button" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold transition">Reset</button>
-                </div>
-              </div>
-            </div>
-
-          </div>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#5A3E28]">
+        <button id="new-topic-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#8E4A1D] hover:bg-[#D69422] text-white text-xs font-bold transition">
+          🎲 New Topic
+        </button>
+        <div class="flex items-center gap-3">
+          <span id="timer-display" class="font-mono text-2xl font-extrabold text-[#D69422]">01:00</span>
+          <button id="timer-start" type="button" class="px-4 py-2.5 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">Start</button>
+          <button id="timer-reset" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F6F2E7] text-xs font-bold transition">Reset</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Portals Banner -->
-  <section class="py-16 bg-indigo-50 border-y border-indigo-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-indigo-100 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">For Enrolled Families</span>
-            <h3 class="mt-2 text-2xl font-bold text-slate-900">Student Study Portal</h3>
-            <p class="mt-2 text-sm text-slate-600">
-              Access synced class worksheets, pronunciation guides, weekly homework, and public speaking prompts uploaded by your educator.
-            </p>
-          </div>
-          <a href="student.html" class="mt-6 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition w-fit">
-            Go to Student Portal →
-          </a>
-        </div>
-
-        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">For Integral Edu Teachers</span>
-            <h3 class="mt-2 text-2xl font-bold">Educator Portal</h3>
-            <p class="mt-2 text-sm text-slate-300">
-              Upload and sync study materials by age group, log teaching hours, and automatically track your rates and monthly earnings.
-            </p>
-          </div>
-          <a href="educator.html" class="mt-6 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold transition w-fit">
-            Educator Sign In →
-          </a>
-        </div>
+  <!-- Free Trial Booking Form -->
+  <section id="trial" class="py-16 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl border border-[#E5DEC9] shadow-sm p-8 sm:p-10">
+      <div class="text-center">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#7B8932]">Get Started</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-[#3B2818]">Book a Free 25-Min Trial Class</h2>
+        <p class="mt-2 text-sm text-[#6B543E]">Meet your educator, get a friendly level assessment, and receive a custom learning plan.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Free Trial / Contact Section -->
-  <section id="trial" class="py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5">
-          <p class="text-sm font-bold text-indigo-600 uppercase tracking-wider">Get Started</p>
-          <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Book your child's Free Trial Class</h2>
-          <p class="mt-4 text-slate-600 leading-relaxed">
-            Meet an Integral Edu teacher for a friendly 25-minute trial lesson. We assess your child's English & speaking confidence and recommend the ideal learning plan.
-          </p>
-
-          <div class="mt-8 space-y-4 text-sm">
-            <div class="flex items-center gap-3">
-              <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">✉</span>
-              <div>
-                <p class="text-slate-500 text-xs">Email</p>
-                <a href="mailto:info@integraledu.co.za" class="font-semibold text-slate-900 hover:text-indigo-600">
-                  info@integraledu.co.za
-                </a>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">💬</span>
-              <div>
-                <p class="text-slate-500 text-xs">WhatsApp</p>
-                <a href="https://wa.me/27765741519?text=Hi%20Integral%20Edu%2C%20I%27d%20like%20to%20book%20a%20free%20trial%20English%20%26%20Public%20Speaking%20class." target="_blank" rel="noopener" class="font-semibold text-slate-900 hover:text-emerald-600">
-                  +27 76 574 1519
-                </a>
-              </div>
-            </div>
-          </div>
+      <form id="trial-form" class="mt-8 grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Parent / Guardian Name</label>
+          <input id="t-parent" type="text" required placeholder="e.g., Mrs. Lin" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#F6F2E7]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
-
-        <!-- Booking Form -->
-        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8">
-          <form action="mailto:info@integraledu.co.za" method="POST" enctype="text/plain" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Parent / Guardian Name</label>
-                <input type="text" name="parent_name" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Email or WeChat / LINE ID</label>
-                <input type="text" name="contact" required placeholder="email@example.com or WeChat ID" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm" />
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Student Age Group</label>
-                <select name="age_group" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
-                  <option>Junior Explorers (Ages 6–9)</option>
-                  <option>Rising Speakers (Ages 10–13)</option>
-                  <option>Teen Achievers (Ages 14–18)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Main Focus</label>
-                <select name="focus" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
-                  <option>English + Public Speaking (Combined)</option>
-                  <option>Conversational & Academic English</option>
-                  <option>Public Speaking & Debate</option>
-                  <option>Exam Prep (IELTS / TOEFL / Cambridge)</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Preferred Time Zone & Notes</label>
-              <textarea name="notes" rows="3" placeholder="e.g., Beijing/Singapore/Tokyo time, weekday evenings or weekends..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm"></textarea>
-            </div>
-
-            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
-              Request Free Trial Class
-            </button>
-          </form>
+        <div>
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Student Name & Age</label>
+          <input id="t-student" type="text" required placeholder="e.g., Leo, Age 11" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#F6F2E7]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
-      </div>
+        <div>
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Email or WhatsApp / WeChat</label>
+          <input id="t-contact" type="text" required placeholder="parent@email.com or +65..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#F6F2E7]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Preferred Track</label>
+          <select id="t-track" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm outline-none focus:ring-2 focus:ring-[#D69422]">
+            <option>Junior Explorers (Ages 6–9)</option>
+            <option selected>Rising Speakers (Ages 10–13)</option>
+            <option>Teen Achievers (Ages 14–18)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Goals or Preferred Time Zone (optional)</label>
+          <input id="t-notes" type="text" placeholder="e.g., Build confidence speaking in class, GMT+8 evenings" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#F6F2E7]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+        <div class="sm:col-span-2 pt-2">
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-extrabold text-sm transition shadow">
+            Request Free Trial Class
+          </button>
+        </div>
+      </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <p>&copy; <span id="year"></span> Integral Edu. Online English & Public Speaking Academy.</p>
-      <div class="flex items-center gap-6">
-        <a href="student.html" class="hover:text-white transition">Student Portal</a>
-        <a href="educator.html" class="hover:text-white transition">Educator Portal</a>
-        <a href="#trial" class="hover:text-white transition">Book Trial</a>
+  <footer class="bg-[#3B2818] text-[#E5DEC9] py-10 mt-8 border-t border-[#5A3E28]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="Integral Edu" class="h-9 w-9 rounded-lg object-contain bg-[#F6F2E7] p-0.5" />
+        <div>
+          <p class="font-bold text-sm text-[#F6F2E7]">Integral Edu — Human to Human</p>
+          <p class="text-xs text-[#E5DEC9]/70">Online English & Public Speaking Academy</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-semibold">
+        <a href="student.html" class="hover:text-[#D69422] transition">Student Portal</a>
+        <a href="educator.html" class="hover:text-[#D69422] transition">Educator Portal</a>
+        <span class="text-[#E5DEC9]/50">© 2026 Integral Edu</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Year & Mobile Menu
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    });
-
-    // Interactive Lab Tabs
-    const tabQuiz = document.getElementById('tab-quiz');
-    const tabSpeech = document.getElementById('tab-speech');
-    const panelQuiz = document.getElementById('panel-quiz');
-    const panelSpeech = document.getElementById('panel-speech');
-
-    tabQuiz.addEventListener('click', () => {
-      panelQuiz.classList.remove('hidden');
-      panelSpeech.classList.add('hidden');
-      tabQuiz.className = 'px-3 py-1.5 rounded-md bg-indigo-600 text-white transition';
-      tabSpeech.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition';
-    });
-
-    tabSpeech.addEventListener('click', () => {
-      panelSpeech.classList.remove('hidden');
-      panelQuiz.classList.add('hidden');
-      tabSpeech.className = 'px-3 py-1.5 rounded-md bg-indigo-600 text-white transition';
-      tabQuiz.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition';
-    });
-
-    // Quick Audio English Quiz
+    // Quick Audio Level Check
     const questions = [
       {
-        q: "Choose the correct sentence:",
-        speak: "Choose the correct sentence.",
-        options: ["She go to school every day.", "She goes to school every day.", "She going to school every day."],
+        audio: "Hello! My name is Maya, and I usually walk to school with my brother.",
+        prompt: "How does Maya usually get to school?",
+        options: ["By bus", "She walks with her brother", "Her dad drives her"],
         answer: 1
       },
       {
-        q: "Yesterday, we ___ a great presentation in class.",
-        speak: "Yesterday, we blank a great presentation in class.",
-        options: ["give", "gave", "given"],
+        audio: "Although the presentation was challenging, speaking slowly helped the audience understand every point.",
+        prompt: "What helped the audience understand the presentation?",
+        options: ["Speaking slowly", "Using more slides", "Finishing early"],
+        answer: 0
+      },
+      {
+        audio: "If we had practiced our debate rebuttal yesterday, we would feel much more prepared today.",
+        prompt: "What does this sentence mean?",
+        options: ["They practiced yesterday and feel ready.", "They did not practice yesterday.", "The debate is cancelled."],
         answer: 1
-      },
-      {
-        q: "Which word means 'speaking clearly and confidently in front of others'?",
-        speak: "Which word means speaking clearly and confidently in front of others?",
-        options: ["Articulate", "Hesitate", "Whisper"],
-        answer: 0
-      },
-      {
-        q: "If I ___ more time tomorrow, I will practice my speech again.",
-        speak: "If I blank more time tomorrow, I will practice my speech again.",
-        options: ["have", "had", "will have"],
-        answer: 0
       }
     ];
 
-    let currentQ = 0;
-    let score = 0;
+    let qIdx = 0, score = 0;
 
-    function loadQuestion() {
-      const item = questions[currentQ];
-      document.getElementById('quiz-progress').textContent = `Question ${currentQ + 1} of ${questions.length}`;
-      document.getElementById('quiz-question').textContent = item.q;
-      const optionsDiv = document.getElementById('quiz-options');
-      optionsDiv.innerHTML = '';
-
-      item.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-3 rounded-xl bg-slate-800 hover:bg-indigo-600 border border-slate-700 text-sm font-medium transition';
-        btn.textContent = opt;
-        btn.onclick = () => {
-          if (idx === item.answer) score++;
-          currentQ++;
-          if (currentQ < questions.length) {
-            loadQuestion();
-          } else {
-            showResult();
-          }
-        };
-        optionsDiv.appendChild(btn);
-      });
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return alert('Audio playback is not supported in this browser.');
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
     }
 
-    function showResult() {
-      document.getElementById('quiz-active').classList.add('hidden');
-      document.getElementById('quiz-result').classList.remove('hidden');
-      const title = document.getElementById('result-title');
-      const desc = document.getElementById('result-desc');
+    function renderQuestion() {
+      const q = questions[qIdx];
+      document.getElementById('q-label').textContent = `Question ${qIdx + 1} of${questions.length}`;
+      document.getElementById('q-text').textContent = q.prompt;
+      const box = document.getElementById('q-options');
+      box.innerHTML = q.options.map((opt, i) => `
+        <button onclick="answerQ(${i})" class="text-left px-4 py-3 rounded-xl border border-[#E5DEC9] hover:border-[#D69422] hover:bg-[#F6F2E7] text-sm font-semibold text-[#3B2818] transition">
+          ${opt}
+        </button>
+      `).join('');
+    }
 
-      if (score <= 1) {
-        title.textContent = `Score: ${score}/4 — Foundation Level (A1)`;
-        desc.textContent = "Great start! Our Junior Explorers or Foundation English track will build strong core grammar and speaking confidence.";
-      } else if (score <= 3) {
-        title.textContent = `Score: ${score}/4 — Intermediate Level (A2–B1)`;
-        desc.textContent = "Well done! You're ready for our Rising Speakers track to sharpen fluency and build structured presentation skills.";
+    document.getElementById('play-audio-btn').onclick = () => speak(questions[qIdx].audio);
+
+    window.answerQ = (choice) => {
+      if (choice === questions[qIdx].answer) score++;
+      qIdx++;
+      if (qIdx < questions.length) {
+        renderQuestion();
       } else {
-        title.textContent = `Score: ${score}/4 — Advanced Ready (B2+)`;
-        desc.textContent = "Impressive! Our Teen Achievers & Debate track will push your public speaking, academic English, and persuasive skills to the next level.";
+        document.getElementById('q-options').innerHTML = '';
+        const rec = score === 3 ? 'Upper-Intermediate / Teen Achievers Track' : score === 2 ? 'Intermediate / Rising Speakers Track' : 'Foundations / Junior Explorers Track';
+        const res = document.getElementById('quiz-result');
+        res.innerHTML = `<p class="font-extrabold text-[#3B2818]">Score: ${score} /${questions.length}</p>
+          <p class="mt-1 text-xs">Recommended starting level: <strong>${rec}</strong>.</p>
+          <button onclick="resetQuiz()" class="mt-3 px-3.5 py-1.5 rounded-lg bg-[#3B2818] text-[#F6F2E7] text-xs font-bold">Try Again</button>`;
+        res.classList.remove('hidden');
       }
-    }
-
-    document.getElementById('speak-btn').addEventListener('click', () => {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(questions[currentQ].speak);
-        utter.lang = 'en-US';
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
-      }
-    });
-
-    document.getElementById('quiz-restart').addEventListener('click', () => {
-      currentQ = 0;
-      score = 0;
-      document.getElementById('quiz-result').classList.add('hidden');
-      document.getElementById('quiz-active').classList.remove('hidden');
-      loadQuestion();
-    });
-
-    loadQuestion();
-
-    // Public Speaking Topic Generator & Timer
-    const topics = {
-      junior: [
-        "Tell us about your favorite animal and why it is special!",
-        "If you had a superpower for one day, what would you do?",
-        "Describe your favorite meal to eat with your family."
-      ],
-      rising: [
-        "If you could invent a new school subject, what would it be and why?",
-        "Should students have less homework and more sports or arts?",
-        "Describe a book, movie, or game that taught you something important."
-      ],
-      teen: [
-        "Does social media bring people closer together or push them apart?",
-        "What is one skill every teenager should learn before turning 18?",
-        "If you could address world leaders for two minutes, what would you say?"
-      ]
     };
 
-    document.getElementById('new-topic-btn').addEventListener('click', () => {
-      const group = document.getElementById('speech-age').value;
-      const list = topics[group];
-      const pick = list[Math.floor(Math.random() * list.length)];
-      document.getElementById('speech-topic').textContent = `"${pick}"`;
-    });
+    window.resetQuiz = () => {
+      qIdx = 0; score = 0;
+      document.getElementById('quiz-result').classList.add('hidden');
+      renderQuestion();
+    };
+    renderQuestion();
 
-    let timeLeft = 60;
-    let timerInterval = null;
-    const timerDisplay = document.getElementById('timer-display');
+    // Public Speaking Timer
+    const topics = [
+      "If you could invent a new school subject, what would it be and why?",
+      "Describe a person who inspires you and what you learned from them.",
+      "Should kids have less homework and more time for hobbies? Share your view.",
+      "Tell a 60-second story about a funny or memorable day.",
+      "If you could travel anywhere in Asia or the world, where would you go?"
+    ];
+    document.getElementById('new-topic-btn').onclick = () => {
+      document.getElementById('topic-text').textContent = `"${topics[Math.floor(Math.random() * topics.length)]}"`;
+    };
 
-    function updateTimerText() {
-      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-      const secs = String(timeLeft % 60).padStart(2, '0');
-      timerDisplay.textContent = `${mins}:${secs}`;
+    let secs = 60, timerId = null;
+    const tEl = document.getElementById('timer-display');
+    function drawTime() {
+      tEl.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
     }
-
-    document.getElementById('timer-start').addEventListener('click', () => {
-      if (timerInterval) return;
-      timerInterval = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft--;
-          updateTimerText();
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          timerDisplay.textContent = "Time's Up!";
-        }
+    document.getElementById('timer-start').onclick = () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (secs > 0) { secs--; drawTime(); }
+        else { clearInterval(timerId); timerId = null; tEl.textContent = "Great Job!"; }
       }, 1000);
-    });
+    };
+    document.getElementById('timer-reset').onclick = () => {
+      clearInterval(timerId); timerId = null; secs = 60; drawTime();
+    };
 
-    document.getElementById('timer-reset').addEventListener('click', () => {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timeLeft = 60;
-      updateTimerText();
-    });
-  </script>
-</body>
-</html>
+    // Free Trial Form
+    document.getElementById('trial-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const parent = document.getElementById('t-parent').value;
+      const student = document.getElementById('t-student').value;
+      const contact = document.getElementById('t-contact').value;
+      const track = document.getElementById('t-track').value;
+      const notes = document.getElementById('t-notes').value;
+      const subject = encodeURIComponent(`Free Trial Request - ${student}`); const body = encodeURIComponent(`Parent: ${parent
