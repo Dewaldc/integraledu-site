@@ -10,18 +10,21 @@
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+<body class="bg-[#F6F2E7] text-[#3B2818] antialiased min-h-screen">
 
   <!-- Top Bar -->
-  <header class="bg-slate-900 text-white border-b border-slate-800">
+  <header class="bg-[#3B2818] text-[#F6F2E7] border-b border-[#5A3E28]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-sm">IE</div>
-        <span class="font-bold text-lg">Integral<span class="text-amber-400">Edu</span> <span class="text-xs font-normal text-slate-400 ml-1">Educator Portal</span></span>
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="Integral Edu Logo" class="h-10 w-10 rounded-lg object-contain bg-[#F6F2E7] p-0.5" />
+        <div class="leading-tight">
+          <span class="font-bold text-lg text-[#F6F2E7]">Integral<span class="text-[#D69422]">Edu</span> <span class="text-xs font-normal text-[#E5DEC9]/80 ml-1">Educator Portal</span></span>
+          <span class="block text-[10px] tracking-widest uppercase text-[#D69422]">Human to Human</span>
+        </div>
       </a>
       <div class="flex items-center gap-4 text-sm">
-        <a href="index.html" class="text-slate-300 hover:text-white transition">Main Site</a>
-        <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-600 text-white font-semibold transition">
+        <a href="index.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Main Site</a>
+        <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-[#8E4A1D] hover:bg-red-700 text-white font-semibold transition">
           Sign Out
         </button>
       </div>
@@ -30,43 +33,44 @@
 
   <!-- Auth View -->
   <main id="auth-section" class="max-w-md mx-auto px-4 py-16">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+    <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
       <div class="text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Educators Only</span>
-        <h1 class="mt-3 text-2xl font-extrabold text-slate-900">Educator Sign In</h1>
-        <p class="mt-1 text-sm text-slate-500">Sync study materials, log hours & calculate earnings.</p>
+        <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/15 px-3 py-1 rounded-full">Educators Only</span>
+        <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Educator Sign In</h1>
+        <p class="mt-1 text-sm text-[#6B543E]">Sync study materials, log hours & calculate earnings.</p>
       </div>
 
-      <div class="mt-6 flex rounded-xl bg-slate-100 p-1 text-sm font-semibold">
-        <button id="mode-login" type="button" class="flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm">Sign In</button>
-        <button id="mode-signup" type="button" class="flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-800">Create Account</button>
+      <div class="mt-6 flex rounded-xl bg-[#F6F2E7] p-1 text-sm font-semibold">
+        <button id="mode-login" type="button" class="flex-1 py-2 rounded-lg bg-white text-[#3B2818] shadow-sm">Sign In</button>
+        <button id="mode-signup" type="button" class="flex-1 py-2 rounded-lg text-[#6B543E] hover:text-[#3B2818]">Create Account</button>
       </div>
 
       <form id="auth-form" class="mt-6 space-y-4">
         <div id="signup-fields" class="hidden space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
-            <input id="auth-name" type="text" placeholder="e.g., Sarah Chen" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Full Name</label>
+            <input id="auth-name" type="text" placeholder="e.g., Sarah Chen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Default Hourly Rate</label>
-            <input id="auth-rate" type="number" step="0.01" min="0" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Default Hourly Rate</label>
+            <input id="auth-rate" type="number" step="0.01" min="0" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-          <input id="auth-email" type="email" required placeholder="teacher@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="teacher@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
         </div>
 
         <p id="auth-msg" class="text-xs font-medium hidden"></p>
 
-        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition">
+        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
           Sign In
         </button>
       </form>
@@ -76,14 +80,14 @@
   <!-- Dashboard View -->
   <main id="dashboard-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Welcome & Currency Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5DEC9]">
       <div>
-        <h1 class="text-2xl font-extrabold text-slate-900">Welcome, <span id="educator-name">Educator</span></h1>
-        <p class="text-sm text-slate-500">Materials uploaded here sync immediately to the Student Portal.</p>
+        <h1 class="text-2xl font-extrabold text-[#3B2818]">Welcome, <span id="educator-name">Educator</span></h1>
+        <p class="text-sm text-[#6B543E]">Materials uploaded here sync immediately to the Student Portal.</p>
       </div>
       <div class="flex items-center gap-3">
-        <label class="text-xs font-semibold text-slate-500">Currency:</label>
-        <select id="currency-select" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold">
+        <label class="text-xs font-semibold text-[#6B543E]">Currency:</label>
+        <select id="currency-select" class="px-3 py-1.5 rounded-lg border border-[#E5DEC9] bg-white text-sm font-semibold text-[#3B2818]">
           <option value="R">ZAR (R)</option>
           <option value="$">USD ($)</option>
         </select>
@@ -91,11 +95,11 @@
     </div>
 
     <!-- Dashboard Tabs -->
-    <div class="mt-6 flex gap-2 border-b border-slate-200">
-      <button id="tab-hours" class="px-5 py-3 text-sm font-bold border-b-2 border-indigo-600 text-indigo-600">
+    <div class="mt-6 flex gap-2 border-b border-[#E5DEC9]">
+      <button id="tab-hours" class="px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
         ⏱ Hours, Rates & Earnings
       </button>
-      <button id="tab-materials" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+      <button id="tab-materials" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
         📚 Sync Study Materials
       </button>
     </div>
@@ -104,497 +108,61 @@
     <section id="panel-hours" class="mt-6 space-y-6">
       <!-- KPI Cards -->
       <div class="grid sm:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <p class="text-xs font-semibold text-slate-500 uppercase">This Month Hours</p>
-          <p id="stat-month-hours" class="mt-1 text-2xl font-extrabold text-slate-900">0.00 hrs</p>
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+          <p class="text-xs font-semibold text-[#6B543E] uppercase">This Month Hours</p>
+          <p id="stat-month-hours" class="mt-1 text-2xl font-extrabold text-[#3B2818]">0.00 hrs</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <p class="text-xs font-semibold text-slate-500 uppercase">This Month Earnings</p>
-          <p id="stat-month-earnings" class="mt-1 text-2xl font-extrabold text-emerald-600">R 0.00</p>
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+          <p class="text-xs font-semibold text-[#6B543E] uppercase">This Month Earnings</p>
+          <p id="stat-month-earnings" class="mt-1 text-2xl font-extrabold text-[#7B8932]">R 0.00</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <p class="text-xs font-semibold text-slate-500 uppercase">All-Time Earnings</p>
-          <p id="stat-total-earnings" class="mt-1 text-2xl font-extrabold text-indigo-600">R 0.00</p>
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+          <p class="text-xs font-semibold text-[#6B543E] uppercase">All-Time Earnings</p>
+          <p id="stat-total-earnings" class="mt-1 text-2xl font-extrabold text-[#8E4A1D]">R 0.00</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <p class="text-xs font-semibold text-slate-500 uppercase">Default Rate / Hr</p>
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+          <p class="text-xs font-semibold text-[#6B543E] uppercase">Default Rate / Hr</p>
           <div class="mt-1 flex items-center gap-2">
-            <input id="default-rate-input" type="number" step="0.01" class="w-24 px-2 py-1 rounded-lg border border-slate-300 text-sm font-bold" />
-            <button id="save-rate-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-indigo-600">Save</button>
+            <input id="default-rate-input" type="number" step="0.01" class="w-24 px-2 py-1 rounded-lg border border-[#E5DEC9] text-sm font-bold text-[#3B2818]" />
+            <button id="save-rate-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#3B2818] text-[#F6F2E7] text-xs font-semibold hover:bg-[#D69422] transition">Save</button>
           </div>
         </div>
       </div>
 
       <!-- Log Class Form -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-lg font-bold text-slate-900">Log a Teaching Session</h2>
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
+        <h2 class="text-lg font-bold text-[#3B2818]">Log a Teaching Session</h2>
         <form id="log-form" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-            <input id="log-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Date</label>
+            <input id="log-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div class="lg:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Student / Group Name</label>
-            <input id="log-student" type="text" required placeholder="e.g., Leo (Ages 10–13) Public Speaking" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Student / Group Name</label>
+            <input id="log-student" type="text" required placeholder="e.g., Leo (Ages 10–13) Public Speaking" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Hours</label>
-            <input id="log-hours" type="number" step="0.25" min="0.25" required placeholder="1.0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Hours</label>
+            <input id="log-hours" type="number" step="0.25" min="0.25" required placeholder="1.0" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Rate / Hr</label>
-            <input id="log-rate" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Rate / Hr</label>
+            <input id="log-rate" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
               + Log Class
             </button>
           </div>
           <div class="sm:col-span-2 lg:col-span-6">
-            <input id="log-notes" type="text" placeholder="Optional lesson notes (e.g., Completed Module 2 pronunciation drill)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="log-notes" type="text" placeholder="Optional lesson notes (e.g., Completed Module 2 pronunciation drill)" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] bg-[#F6F2E7]/40 text-sm" />
           </div>
         </form>
         <p id="log-status" class="mt-3 text-xs font-semibold hidden"></p>
       </div>
 
       <!-- Logs Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <div class="p-5 border-b border-slate-200 flex items-center justify-between">
-          <h2 class="text-lg font-bold text-slate-900">Teaching Log & Payroll History</h2>
-          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-            ⬇ Export CSV
-          </button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
-              <tr>
-                <th class="px-5 py-3">Date</th>
-                <th class="px-5 py-3">Student / Group</th>
-                <th class="px-5 py-3">Hours</th>
-                <th class="px-5 py-3">Rate</th>
-                <th class="px-5 py-3">Earnings</th>
-                <th class="px-5 py-3">Notes</th>
-                <th class="px-5 py-3 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="logs-tbody" class="divide-y divide-slate-100">
-              <tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">No classes logged yet.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL 2: STUDY MATERIALS SYNC -->
-    <section id="panel-materials" class="hidden mt-6 space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-lg font-bold text-slate-900">Upload & Sync Study Material</h2>
-        <p class="text-xs text-slate-500 mt-1">Upload a PDF/worksheet/audio file OR paste an external link (e.g., slides, quiz, or video). Students in that age group see it immediately.</p>
-
-        <form id="material-form" class="mt-5 grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Material Title</label>
-            <input id="mat-title" type="text" required placeholder="e.g., Week 4: Impromptu Speech Prompts" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Age Group</label>
-              <select id="mat-age" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                <option value="Ages 6–9">Ages 6–9</option>
-                <option value="Ages 10–13" selected>Ages 10–13</option>
-                <option value="Ages 14–18">Ages 14–18</option>
-                <option value="All Ages">All Ages</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
-              <select id="mat-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                <option value="English">English</option>
-                <option value="Public Speaking">Public Speaking</option>
-                <option value="Pronunciation">Pronunciation</option>
-                <option value="Exam Prep">Exam Prep</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description / Instructions</label>
-            <input id="mat-desc" type="text" placeholder="e.g., Read pages 1–3 aloud before Thursday's class." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Upload File (PDF, DOCX, PPTX, MP3, Image)</label>
-            <input id="mat-file" type="file" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">OR Paste External Link (optional if uploading file)</label>
-            <input id="mat-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-
-          <div class="sm:col-span-2 flex items-center justify-between pt-2">
-            <p id="mat-status" class="text-xs font-semibold"></p>
-            <button id="mat-submit" type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
-              Sync to Student Portal
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Uploaded Materials List -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-lg font-bold text-slate-900 mb-4">Synced Study Library</h2>
-        <div id="materials-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <p class="text-sm text-slate-400">Loading materials...</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const SUPABASE_URL = 'https://tpcvwiliwkgzttwmpeti.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_aIjYplwxnBcqhcNuZmNXPw_YyMi9q_M';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let currentUser = null;
-    let cachedLogs = [];
-    let isSignup = false;
-    let currency = localStorage.getItem('ie_currency') || 'R';
-
-    document.getElementById('currency-select').value = currency;
-    document.getElementById('log-date').valueAsDate = new Date();
-
-    // Auth Mode Toggle
-    const modeLogin = document.getElementById('mode-login');
-    const modeSignup = document.getElementById('mode-signup');
-    const signupFields = document.getElementById('signup-fields');
-    const authSubmit = document.getElementById('auth-submit');
-
-    modeLogin.onclick = () => {
-      isSignup = false;
-      signupFields.classList.add('hidden');
-      authSubmit.textContent = 'Sign In';
-      modeLogin.className = 'flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm';
-      modeSignup.className = 'flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-800';
-    };
-
-    modeSignup.onclick = () => {
-      isSignup = true;
-      signupFields.classList.remove('hidden');
-      authSubmit.textContent = 'Create Educator Account';
-      modeSignup.className = 'flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm';
-      modeLogin.className = 'flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-800';
-    };
-
-    // Auth Form Submit
-    document.getElementById('auth-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('auth-msg');
-      msg.className = 'text-xs font-medium text-slate-500';
-      msg.textContent = 'Please wait...';
-      msg.classList.remove('hidden');
-
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
-
-      if (isSignup) {
-        const fullName = document.getElementById('auth-name').value.trim() || 'Educator';
-        const rate = parseFloat(document.getElementById('auth-rate').value) || 0;
-        const { data, error } = await db.auth.signUp({ email, password });
-
-        if (error) {
-          msg.className = 'text-xs font-medium text-red-600';
-          msg.textContent = error.message;
-          return;
-        }
-
-        if (data.user) {
-          await db.from('profiles').upsert({
-            id: data.user.id,
-            full_name: fullName,
-            role: 'educator',
-            hourly_rate: rate
-          });
-        }
-
-        if (!data.session) {
-          msg.className = 'text-xs font-medium text-emerald-600';
-          msg.textContent = 'Account created! Please check your email to confirm your account, then sign in.';
-          return;
-        }
-        initDashboard(data.user);
-      } else {
-        const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error) {
-          msg.className = 'text-xs font-medium text-red-600';
-          msg.textContent = error.message;
-          return;
-        }
-        initDashboard(data.user);
-      }
-    });
-
-    // Logout
-    document.getElementById('logout-btn').addEventListener('click', async () => {
-      await db.auth.signOut();
-      location.reload();
-    });
-
-    // Tabs
-    const tabHours = document.getElementById('tab-hours');
-    const tabMaterials = document.getElementById('tab-materials');
-    const panelHours = document.getElementById('panel-hours');
-    const panelMaterials = document.getElementById('panel-materials');
-
-    tabHours.onclick = () => {
-      panelHours.classList.remove('hidden');
-      panelMaterials.classList.add('hidden');
-      tabHours.className = 'px-5 py-3 text-sm font-bold border-b-2 border-indigo-600 text-indigo-600';
-      tabMaterials.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
-    };
-
-    tabMaterials.onclick = () => {
-      panelMaterials.classList.remove('hidden');
-      panelHours.classList.add('hidden');
-      tabMaterials.className = 'px-5 py-3 text-sm font-bold border-b-2 border-indigo-600 text-indigo-600';
-      tabHours.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
-    };
-
-    // Currency Toggle
-    document.getElementById('currency-select').addEventListener('change', (e) => {
-      currency = e.target.value;
-      localStorage.setItem('ie_currency', currency);
-      renderLogs();
-    });
-
-    // Init Dashboard
-    async function initDashboard(user) {
-      currentUser = user;
-      document.getElementById('auth-section').classList.add('hidden');
-      document.getElementById('dashboard-section').classList.remove('hidden');
-      document.getElementById('logout-btn').classList.remove('hidden');
-
-      const { data: profile } = await db.from('profiles').select('*').eq('id', user.id).single();
-      if (profile) {
-        document.getElementById('educator-name').textContent = profile.full_name || user.email;
-        document.getElementById('default-rate-input').value = profile.hourly_rate || 0;
-        document.getElementById('log-rate').value = profile.hourly_rate || 0;
-      } else {
-        document.getElementById('educator-name').textContent = user.email;
-      }
-
-      loadLogs();
-      loadMaterials();
-    }
-
-    // Save Default Hourly Rate
-    document.getElementById('save-rate-btn').addEventListener('click', async () => {
-      const rate = parseFloat(document.getElementById('default-rate-input').value) || 0;
-      await db.from('profiles').upsert({ id: currentUser.id, role: 'educator', hourly_rate: rate });
-      document.getElementById('log-rate').value = rate;
-      alert('Default hourly rate saved!');
-    });
-
-    // Log Class
-    document.getElementById('log-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const status = document.getElementById('log-status');
-      const payload = {
-        educator_id: currentUser.id,
-        class_date: document.getElementById('log-date').value,
-        student_or_group: document.getElementById('log-student').value.trim(),
-        hours: parseFloat(document.getElementById('log-hours').value),
-        hourly_rate: parseFloat(document.getElementById('log-rate').value),
-        notes: document.getElementById('log-notes').value.trim()
-      };
-
-      const { error } = await db.from('teaching_logs').insert(payload);
-      if (error) {
-        status.className = 'mt-3 text-xs font-semibold text-red-600';
-        status.textContent = 'Error: ' + error.message;
-      } else {
-        status.className = 'mt-3 text-xs font-semibold text-emerald-600';
-        status.textContent = 'Class logged & earnings calculated!';
-        document.getElementById('log-student').value = '';
-        document.getElementById('log-hours').value = '';
-        document.getElementById('log-notes').value = '';
-        loadLogs();
-      }
-      status.classList.remove('hidden');
-    });
-
-    // Load Logs
-    async function loadLogs() {
-      const { data } = await db.from('teaching_logs')
-        .select('*')
-        .eq('educator_id', currentUser.id)
-        .order('class_date', { ascending: false });
-      cachedLogs = data || [];
-      renderLogs();
-    }
-
-    function renderLogs() {
-      const tbody = document.getElementById('logs-tbody');
-      const now = new Date();
-      const thisMonthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-      let monthHours = 0, monthEarnings = 0, totalEarnings = 0;
-
-      cachedLogs.forEach(log => {
-        const earn = Number(log.earnings || (log.hours * log.hourly_rate));
-        totalEarnings += earn;
-        if (log.class_date && log.class_date.startsWith(thisMonthPrefix)) {
-          monthHours += Number(log.hours);
-          monthEarnings += earn;
-        }
-      });
-
-      document.getElementById('stat-month-hours').textContent = `${monthHours.toFixed(2)} hrs`;
-      document.getElementById('stat-month-earnings').textContent = `${currency} ${monthEarnings.toFixed(2)}`;
-      document.getElementById('stat-total-earnings').textContent = `${currency} ${totalEarnings.toFixed(2)}`;
-
-      if (!cachedLogs.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">No classes logged yet.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = cachedLogs.map(log => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-5 py-3 font-medium whitespace-nowrap">${log.class_date}</td>
-          <td class="px-5 py-3 font-semibold text-slate-900">${escapeHtml(log.student_or_group)}</td>
-          <td class="px-5 py-3">${Number(log.hours).toFixed(2)}</td>
-          <td class="px-5 py-3">${currency} ${Number(log.hourly_rate).toFixed(2)}</td>
-          <td class="px-5 py-3 font-bold text-emerald-700">${currency} ${Number(log.earnings).toFixed(2)}</td>
-          <td class="px-5 py-3 text-slate-500 text-xs">${escapeHtml(log.notes || '—')}</td>
-          <td class="px-5 py-3 text-right">
-            <button onclick="deleteLog('${log.id}')" class="text-xs text-red-500 hover:underline font-semibold">Delete</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    window.deleteLog = async (id) => {
-      if (!confirm('Delete this class log?')) return;
-      await db.from('teaching_logs').delete().eq('id', id);
-      loadLogs();
-    };
-
-    // Export CSV
-    document.getElementById('export-csv-btn').addEventListener('click', () => {
-      if (!cachedLogs.length) return alert('No logs to export.');
-      const headers = ['Date', 'Student/Group', 'Hours', 'Hourly Rate', 'Earnings', 'Notes'];
-      const rows = cachedLogs.map(l => [
-        l.class_date,
-        `"${(l.student_or_group || '').replace(/"/g, '""')}"`,
-        l.hours,
-        l.hourly_rate,
-        l.earnings,
-        `"${(l.notes || '').replace(/"/g, '""')}"`
-      ]);
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `IntegralEdu_Teaching_Log_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-    });
-
-    // Upload & Sync Study Material
-    document.getElementById('material-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const status = document.getElementById('mat-status');
-      const btn = document.getElementById('mat-submit');
-      btn.disabled = true;
-      status.className = 'text-xs font-semibold text-slate-500';
-      status.textContent = 'Syncing material...';
-
-      const fileInput = document.getElementById('mat-file');
-      let finalUrl = document.getElementById('mat-url').value.trim();
-
-      if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
-        const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const { error: uploadErr } = await db.storage.from('study-materials').upload(cleanName, file);
-        if (uploadErr) {
-          status.className = 'text-xs font-semibold text-red-600';
-          status.textContent = 'Upload failed: ' + uploadErr.message;
-          btn.disabled = false;
-          return;
-        }
-        const { data: pub } = db.storage.from('study-materials').getPublicUrl(cleanName);
-        finalUrl = pub.publicUrl;
-      }
-
-      if (!finalUrl) {
-        status.className = 'text-xs font-semibold text-red-600';
-        status.textContent = 'Please select a file or paste a link.';
-        btn.disabled = false;
-        return;
-      }
-
-      const { error } = await db.from('materials').insert({
-        title: document.getElementById('mat-title').value.trim(),
-        description: document.getElementById('mat-desc').value.trim(),
-        age_group: document.getElementById('mat-age').value,
-        category: document.getElementById('mat-category').value,
-        file_url: finalUrl,
-        uploaded_by: currentUser.id
-      });
-
-      btn.disabled = false;
-      if (error) {
-        status.className = 'text-xs font-semibold text-red-600';
-        status.textContent = 'Error: ' + error.message;
-      } else {
-        status.className = 'text-xs font-semibold text-emerald-600';
-        status.textContent = 'Synced! Students can now access this material.';
-        document.getElementById('material-form').reset();
-        loadMaterials();
-      }
-    });
-
-    // Load Materials
-    async function loadMaterials() {
-      const { data } = await db.from('materials').select('*').order('created_at', { ascending: false });
-      const list = document.getElementById('materials-list');
-      if (!data || !data.length) {
-        list.innerHTML = '<p class="text-sm text-slate-400">No study materials synced yet.</p>';
-        return;
-      }
-      list.innerHTML = data.map(m => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">${escapeHtml(m.age_group)}</span>
-              <span class="text-slate-500 font-semibold">${escapeHtml(m.category)}</span>
-            </div>
-            <h3 class="mt-2 font-bold text-slate-900 text-sm">${escapeHtml(m.title)}</h3>
-            <p class="mt-1 text-xs text-slate-600">${escapeHtml(m.description || 'No description')}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
-            <a href="${m.file_url}" target="_blank" rel="noopener" class="text-indigo-600 font-bold hover:underline">Open / Download →</a>
-            ${m.uploaded_by === currentUser.id ? `<button onclick="deleteMaterial('${m.id}')" class="text-red-500 hover:underline font-semibold">Delete</button>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.deleteMaterial = async (id) => {
-      if (!confirm('Remove this material from the Student Portal?')) return;
-      await db.from('materials').delete().eq('id', id);
-      loadMaterials();
-    };
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
-    }
-
-    // Check Existing Session
-    db.auth.getSession().then(({ data: { session } }) => {
-      if (session) initDashboard(session.user);
-    });
-  </script>
-</body>
-</html>
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
+        <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
+          <h2 class="text-lg font-bold text-[#3B2818]">Teaching Log & Payroll History</h2>
+          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027
