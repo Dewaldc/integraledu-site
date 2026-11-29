@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Payroll Dashboard | Integral Edu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  </style>
+</head>
+<body class="bg-[#F6F2E7] text-[#3B2818] antialiased min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="bg-[#3B2818] text-[#F6F2E7] border-b border-[#5A3E28]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="Integral Edu Logo" class="h-10 w-10 rounded-lg object-contain bg-[#F6F2E7] p-0.5" />
+        <div class="leading-tight">
+          <span class="font-bold text-lg text-[#F6F2E7]">Integral<span class="text-[#D69422]">Edu</span> <span class="text-xs font-semibold uppercase tracking-wider bg-[#D69422]/20 text-[#D69422] border border-[#D69422]/40 px-2 py-0.5 rounded ml-2">Admin Payroll</span></span>
+          <span class="block text-[10px] tracking-widest uppercase text-[#D69422]">Human to Human</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="educator.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Educator View</a>
+        <a href="index.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Main Site</a>
+        <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-[#8E4A1D] hover:bg-red-700 text-white font-semibold transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Login -->
+  <main id="auth-section" class="max-w-md mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
+      <div class="text-center">
+        <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/15 px-3 py-1 rounded-full">Restricted Access</span>
+        <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Admin Sign In</h1>
+        <p class="mt-1 text-sm text-[#6B543E]">View all educator hours, manage hourly rates & export payroll.</p>
+      </div>
+
+      <form id="auth-form" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Admin Email</label>
+          <input id="auth-email" type="email" required placeholder="admin@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Password</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+        <p id="auth-msg" class="text-xs font-semibold text-red-600 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+          Sign In to Payroll Dashboard
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <main id="dashboard-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Controls Bar -->
+    <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-[#3B2818]">Payroll Overview</h1>
+        <p class="text-xs text-[#6B543E] mt-0.5">Filter by pay period or educator to review payouts and export CSV reports.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#6B543E]">Pay Period</label>
+          <div class="flex items-center gap-1.5">
+            <input id="filter-month" type="month" class="px-3 py-1.5 rounded-xl border border-[#E5DEC9] text-sm font-semibold bg-white text-[#3B2818]" />
+            <button id="btn-all-time" type="button" class="px-3 py-1.5 rounded-xl border border-[#E5DEC9] text-xs font-bold text-[#6B543E] hover:bg-[#F6F2E7]">All Time</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#6B543E]">Educator</label>
+          <select id="filter-educator" class="px-3 py-1.5 rounded-xl border border-[#E5DEC9] text-sm font-semibold bg-white text-[#3B2818]">
+            <option value="ALL">All Educators</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#6B543E]">Currency</label>
+          <select id="currency-select" class="px-3 py-1.5 rounded-xl border border-[#E5DEC9] text-sm font-semibold bg-white text-[#3B2818]">
+            <option value="R">ZAR (R)</option>
+            <option value="$">USD ($)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+        <p class="text-xs font-bold uppercase text-[#6B543E]">Total Payroll Due</p>
+        <p id="kpi-payroll" class="mt-1 text-2xl font-extrabold text-[#7B8932]">R 0.00</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+        <p class="text-xs font-bold uppercase text-[#6B543E]">Total Hours Logged</p>
+        <p id="kpi-hours" class="mt-1 text-2xl font-extrabold text-[#3B2818]">0.00 hrs</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+        <p class="text-xs font-bold uppercase text-[#6B543E]">Total Sessions</p>
+        <p id="kpi-sessions" class="mt-1 text-2xl font-extrabold text-[#8E4A1D]">0</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+        <p class="text-xs font-bold uppercase text-[#6B543E]">Active Educators</p>
+        <p id="kpi-educators" class="mt-1 text-2xl font-extrabold text-[#3B2818]">0</p>
+      </div>
+    </div>
+
+    <!-- Payroll Summary by Educator -->
+    <section class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
+      <div class="p-5 border-b border-[#E5DEC9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-[#3B2818]">Payroll Summary by Educator</h2>
+          <p class="text-xs text-[#6B543E]">Grouped totals for the selected period. You can also adjust an educator's default hourly rate here.</p>
+        </div>
+        <button id="export-summary-btn" type="button" class="px-4 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition w-fit">
+          ⬇ Export Payroll Summary CSV
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-[#F6F2E7] text-xs uppercase text-[#6B543E] border-b border-[#E5DEC9]">
+            <tr>
+              <th class="px-5 py-3">Educator</th>
+              <th class="px-5 py-3">Default Rate / Hr</th>
+              <th class="px-5 py-3">Sessions</th>
+              <th class="px-5 py-3">Total Hours</th>
+              <th class="px-5 py-3">Total Payout</th>
+              <th class="px-5 py-3 text-right">Manage Rate</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody" class="divide-y divide-[#E5DEC9]/60">
+            <tr><td colspan="6" class="px-5 py-8 text-center text-[#6B543E]">Loading payroll data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Session Logs -->
+    <section class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
+      <div class="p-5 border-b border-[#E5DEC9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-[#3B2818]">Detailed Teaching Logs</h2>
+          <p class="text-xs text-[#6B543E]">Every individual class logged during the selected period.</p>
+        </div>
+        <button id="export-details-btn" type="button" class="px-4 py-2 rounded-xl bg-[#3B2818] hover:bg-[#8E4A1D] text-[#F6F2E7] text-xs font-bold transition w-fit">
+          ⬇ Export Detailed Logs CSV
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-[#F6F2E7] text-xs uppercase text-[#6B543E] border-b border-[#E5DEC9]">
+            <tr>
+              <th class="px-5 py-3">Date</th>
+              <th class="px-5 py-3">Educator</th>
+              <th class="px-5 py-3">Student / Group</th>
+              <th class="px-5 py-3">Hours</th>
+              <th class="px-5 py-3">Rate</th>
+              <th class="px-5 py-3">Earnings</th>
+              <th class="px-5 py-3">Notes</th>
+              <th class="px-5 py-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="details-tbody" class="divide-y divide-[#E5DEC9]/60">
+            <tr><td colspan="8" class="px-5 py-8 text-center text-[#6B543E]">No logs found.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://tpcvwiliwkgzttwmpeti.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_aIjYplwxnBcqhcNuZmNXPw_YyMi9q_M';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allProfiles = [];
+    let allLogs = [];
+    let profileMap = {};
+    let currency = localStorage.getItem('ie_currency') || 'R';
+
+    const now = new Date();
+    const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    document.getElementById('filter-month').value = currentMonth;
+    document.getElementById('currency-select').value = currency;
+
+    // Login
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('auth-msg');
+      msg.classList.add('hidden');
+
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        msg.textContent = error.message;
+        msg.classList.remove('hidden');
+        return;
+      }
+      verifyAdmin(data.user);
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await db.auth.signOut();
+      location.reload();
+    });
+
+    async function verifyAdmin(user) {
+      const msg = document.getElementById('auth-msg');
+      const { data: profile } = await db.from('profiles').select('*').eq('id', user.id).single();
+
+      if (!profile || profile.role !== 'admin') {
+        await db.auth.signOut();
+        msg.textContent = 'Access denied: This account does not have Admin permissions.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+      await loadAllData();
+    }
+
+    async function loadAllData() {
+      const [{ data: profiles }, { data: logs }] = await Promise.all([
+        db.from('profiles').select('*').order('full_name', { ascending: true }),
+        db.from('teaching_logs').select('*').order('class_date', { ascending: false })
+      ]);
+
+      allProfiles = (profiles || []).filter(p => p.role === 'educator' || p.role === 'admin');
+      allLogs = logs || [];
+      profileMap = {};
+      allProfiles.forEach(p => { profileMap[p.id] = p; });
+
+      // Populate educator filter
+      const select = document.getElementById('filter-educator');
+      const currentVal = select.value;
+      select.innerHTML = '<option value="ALL">All Educators</option>' +
+        allProfiles.map(p => `<option value="${p.id}">${escapeHtml(p.full_name || 'Unnamed Educator')}</option>`).join('');
+      if ([...select.options].some(o => o.value === currentVal)) select.value = currentVal;
+
+      renderDashboard();
+    }
+
+    function getFilteredLogs() {
+      const month = document.getElementById('filter-month').value;
+      const eduId = document.getElementById('filter-educator').value;
+      return allLogs.filter(l => {
+        const matchMonth = !month || (l.class_date && l.class_date.startsWith(month));
+        const matchEdu = eduId === 'ALL' || l.educator_id === eduId;
+        return matchMonth && matchEdu;
+      });
+    }
+
+    function getSummaryRows(filteredLogs) {
+      const grouped = {};
+      const eduFilter = document.getElementById('filter-educator').value;
+      allProfiles.forEach(p => {
+        if (eduFilter === 'ALL' || eduFilter === p.id) {
+          grouped[p.id] = {
+            id: p.id,
+            name: p.full_name || 'Unnamed Educator',
+            defaultRate: Number(p.hourly_rate || 0),
+            sessions: 0,
+            hours: 0,
+            payout: 0
+          };
+        }
+      });
+
+      filteredLogs.forEach(l => {
+        if (!grouped[l.educator_id]) {
+          grouped[l.educator_id] = {
+            id: l.educator_id,
+            name: 'Unknown Educator',
+            defaultRate: Number(l.hourly_rate || 0),
+            sessions: 0,
+            hours: 0,
+            payout: 0
+          };
+        }
+        grouped[l.educator_id].sessions += 1;
+        grouped[l.educator_id].hours += Number(l.hours || 0);
+        grouped[l.educator_id].payout += Number(l.earnings || (l.hours * l.hourly_rate));
+      });
+
+      return Object.values(grouped).sort((a, b) => b.payout - a.payout);
+    }
+
+    function renderDashboard() {
+      const filteredLogs = getFilteredLogs();
+      const summaryRows = getSummaryRows(filteredLogs);
+
+      let totalPayroll = 0, totalHours = 0;
+      filteredLogs.forEach(l => {
+        totalHours += Number(l.hours || 0);
+        totalPayroll += Number(l.earnings || (l.hours * l.hourly_rate));
+      });
+      const activeEducators = new Set(filteredLogs.map(l => l.educator_id)).size;
+
+      document.getElementById('kpi-payroll').textContent = `${currency} ${totalPayroll.toFixed(2)}`;
+      document.getElementById('kpi-hours').textContent = `${totalHours.toFixed(2)} hrs`;
+      document.getElementById('kpi-sessions').textContent = filteredLogs.length;
+      document.getElementById('kpi-educators').textContent = activeEducators;
+
+      // Render Summary Table
+      const sumBody = document.getElementById('summary-tbody');
+      if (!summaryRows.length) {
+        sumBody.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-[#6B543E]">No educators found.</td></tr>';
+      } else {
+        sumBody.innerHTML = summaryRows.map(r => `
+          <tr class="hover:bg-[#F6F2E7]/50">
+            <td class="px-5 py-3.5 font-bold text-[#3B2818]">${escapeHtml(r.name)}</td>
+            <td class="px-5 py-3.5">${currency} ${r.defaultRate.toFixed(2)}</td>
+            <td class="px-5 py-3.5">${r.sessions}</td>
+            <td class="px-5 py-3.5 font-semibold">${r.hours.toFixed(2)} hrs</td>
+            <td class="px-5 py-3.5 font-extrabold text-[#7B8932]">${currency} ${r.payout.toFixed(2)}</td>
+            <td class="px-5 py-3.5 text-right">
+              <button onclick="updateEducatorRate('${r.id}', '${escapeHtml(r.name)}', ${r.defaultRate})" class="px-3 py-1 rounded-lg bg-[#F6F2E7] hover:bg-[#D69422] hover:text-white text-[#3B2818] text-xs font-bold transition">
+                Edit Rate
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Render Detailed Logs Table
+      const detBody = document.getElementById('details-tbody');
+      if (!filteredLogs.length) {
+        detBody.innerHTML = '<tr><td colspan="8" class="px-5 py-8 text-center text-[#6B543E]">No teaching sessions logged for this filter.</td></tr>';
+      } else {
+        detBody.innerHTML = filteredLogs.map(l => {
+          const eduName = profileMap[l.educator_id]?.full_name || 'Unknown';
+          return `
+            <tr class="hover:bg-[#F6F2E7]/50">
+              <td class="px-5 py-3 whitespace-nowrap font-medium">${l.class_date}</td>
+              <td class="px-5 py-3 font-semibold text-[#8E4A1D]">${escapeHtml(eduName)}</td>
+              <td class="px-5 py-3 font-medium text-[#3B2818]">${escapeHtml(l.student_or_group)}</td>
+              <td class="px-5 py-3">${Number(l.hours).toFixed(2)}</td>
+              <td class="px-5 py-3">${currency} ${Number(l.hourly_rate).toFixed(2)}</td>
+              <td class="px-5 py-3 font-bold text-[#7B8932]">${currency} ${Number(l.earnings).toFixed(2)}</td>
+              <td class="px-5 py-3 text-xs text-[#6B543E]">${escapeHtml(l.notes || '—')}</td>
+              <td class="px-5 py-3 text-right">
+                <button onclick="deleteLog('${l.id}')" class="text-xs text-red-600 hover:underline font-semibold">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    window.updateEducatorRate = async (id, name, currentRate) => {
+      const input = prompt(`Enter new default hourly rate (${currency}) for ${name}:`, currentRate);
+      if (input === null) return;
+      const newRate = parseFloat(input);
+      if (isNaN(newRate) || newRate < 0) return alert('Please enter a valid number.');
+      const { error } = await db.from('profiles').update({ hourly_rate: newRate }).eq('id', id);
+      if (error) return alert('Error: ' + error.message);
+      await loadAllData();
+    };
+
+    window.deleteLog = async (id) => {
+      if (!confirm('Delete this teaching log entry?')) return;
+      await db.from('teaching_logs').delete().eq('id', id);
+      await loadAllData();
+    };
+
+    // Filters
+    document.getElementById('filter-month').addEventListener('change', renderDashboard);
+    document.getElementById('filter-educator').addEventListener('change', renderDashboard);
+    document.getElementById('btn-all-time').addEventListener('click', () => {
+      document.getElementById('filter-month').value = '';
+      renderDashboard();
+    });
+    document.getElementById('currency-select').addEventListener('change', (e) => {
+      currency = e.target.value;
+      localStorage.setItem('ie_currency', currency);
+      renderDashboard();
+    });
+
+    // CSV Exports
+    function downloadCsv(filename, headers, rows) {
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById('export-summary-btn').addEventListener('click', () => {
+      const period = document.getElementById('filter-month').value || 'AllTime';
+      const rows = getSummaryRows(getFilteredLogs()).map(r => [
+        `"${r.name.replace(/"/g, '""')}"`,
+        r.defaultRate.toFixed(2),
+        r.sessions,
+        r.hours.toFixed(2),
+        r.payout.toFixed(2)
+      ]);
+      downloadCsv(`IntegralEdu_Payroll_Summary_${period}.csv`, ['Educator', 'Default Rate', 'Sessions', 'Total Hours', 'Total Payout'], rows);
+    });
+
+    document.getElementById('export-details-btn').addEventListener('click', () => {
+      const period = document.getElementById('filter-month').value || 'AllTime';
+      const rows = getFilteredLogs().map(l => [
+        l.class_date,
+        `"${(profileMap[l.educator_id]?.full_name || 'Unknown').replace(/"/g, '""')}"`,
+        `"${(l.student_or_group || '').replace(/"/g, '""')}"`,
+        l.hours,
+        l.hourly_rate,
+        l.earnings,
+        `"${(l.notes || '').replace(/"/g, '""')}"`
+      ]);
+      downloadCsv(`IntegralEdu_Detailed_Logs_${period}.csv`, ['Date', 'Educator', 'Student/Group', 'Hours', 'Rate', 'Earnings', 'Notes'], rows);
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    // Check Session
+    db.auth.getSession().then(({ data: { session } }) => {
+      if (session) verifyAdmin(session.user);
+    });
+  </script>
+</body>
+</html>
