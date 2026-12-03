@@ -343,15 +343,30 @@
     });
 
     async function initEducator(user) {
+      const { data: profile, error } = await db
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+      // Role guard: only allow educators or admins
+      if (error || !profile || !['educator', 'admin'].includes(profile.role)) {
+        await db.auth.signOut();
+        const msg = document.getElementById('auth-msg');
+        msg.className = 'text-xs font-medium text-red-600';
+        msg.innerHTML = 'Access denied. This portal is for educators only. <a href="student.html" class="underline font-bold">Go to Student Portal →</a>';
+        msg.classList.remove('hidden');
+        return;
+      }
+
       currentUser = user;
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('logout-btn').classList.remove('hidden');
       document.getElementById('log-date').valueAsDate = new Date();
 
-      const { data: profile } = await db.from('profiles').select('*').eq('id', user.id).single();
-      const rate = profile?.hourly_rate ?? 250;
-      document.getElementById('educator-name').textContent = profile?.full_name || user.email;
+      const rate = profile.hourly_rate ?? 250;
+      document.getElementById('educator-name').textContent = profile.full_name || user.email;
       document.getElementById('default-rate-input').value = rate;
       document.getElementById('log-rate').value = rate;
 
@@ -508,6 +523,5 @@
     db.auth.getSession().then(({ data: { session } }) => {
       if (session) initEducator(session.user);
     });
-  </script>
-</body>
+  </script></body>
 </html>
