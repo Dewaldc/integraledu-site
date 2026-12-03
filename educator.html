@@ -96,10 +96,10 @@
 
     <!-- Dashboard Tabs -->
     <div class="mt-6 flex gap-2 border-b border-[#E5DEC9]">
-      <button id="tab-hours" class="px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
+      <button id="tab-hours" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
         ⏱ Hours, Rates & Earnings
       </button>
-      <button id="tab-materials" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+      <button id="tab-materials" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
         📚 Sync Study Materials
       </button>
     </div>
@@ -165,4 +165,349 @@
       <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
         <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
           <h2 class="text-lg font-bold text-[#3B2818]">Teaching Log & Payroll History</h2>
-          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027
+          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">
+            ⬇ Export CSV
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F6F2E7] text-xs uppercase text-[#6B543E]">
+              <tr>
+                <th class="px-5 py-3">Date</th>
+                <th class="px-5 py-3">Student / Group</th>
+                <th class="px-5 py-3">Hours</th>
+                <th class="px-5 py-3">Rate</th>
+                <th class="px-5 py-3">Total</th>
+                <th class="px-5 py-3">Notes</th>
+                <th class="px-5 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody" class="divide-y divide-[#E5DEC9]">
+              <tr><td colspan="7" class="px-5 py-6 text-center text-[#6B543E]">Loading sessions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: SYNC STUDY MATERIALS -->
+    <section id="panel-materials" class="hidden mt-6 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
+        <h2 class="text-lg font-bold text-[#3B2818]">Publish Study Material to Student Portal</h2>
+        <form id="mat-form" class="mt-4 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Material Title</label>
+            <input id="mat-title" type="text" required placeholder="e.g., Module 2 Pronunciation Worksheet" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">File / Resource URL</label>
+            <input id="mat-url" type="url" required placeholder="https://drive.google.com/..." class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Age Group</label>
+            <select id="mat-age" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white">
+              <option value="All Ages">All Ages</option>
+              <option value="Ages 6–9">Ages 6–9</option>
+              <option value="Ages 10–13">Ages 10–13</option>
+              <option value="Ages 14–18">Ages 14–18</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Subject</label>
+            <select id="mat-category" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white">
+              <option value="English">English</option>
+              <option value="Public Speaking">Public Speaking</option>
+              <option value="Pronunciation">Pronunciation</option>
+              <option value="Exam Prep">Exam Prep</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Short Description</label>
+            <input id="mat-desc" type="text" placeholder="Brief summary for students..." class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+              + Publish Material
+            </button>
+          </div>
+        </form>
+        <p id="mat-status" class="mt-3 text-xs font-semibold hidden"></p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
+        <h2 class="text-lg font-bold text-[#3B2818] mb-4">Synced Materials</h2>
+        <div id="materials-list" class="space-y-3 text-sm text-[#6B543E]">Loading...</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://tpcvwiliwkgzttwmpeti.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_aIjYplwxnBcqhcNuZmNXPw_YyMi9q_M';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let currentUser = null;
+    let isSignup = false;
+    let allLogs = [];
+
+    const modeLogin = document.getElementById('mode-login');
+    const modeSignup = document.getElementById('mode-signup');
+    const signupFields = document.getElementById('signup-fields');
+    const authSubmit = document.getElementById('auth-submit');
+
+    modeLogin.onclick = () => {
+      isSignup = false;
+      signupFields.classList.add('hidden');
+      authSubmit.textContent = 'Sign In';
+      modeLogin.className = 'flex-1 py-2 rounded-lg bg-white text-[#3B2818] shadow-sm';
+      modeSignup.className = 'flex-1 py-2 rounded-lg text-[#6B543E] hover:text-[#3B2818]';
+    };
+
+    modeSignup.onclick = () => {
+      isSignup = true;
+      signupFields.classList.remove('hidden');
+      authSubmit.textContent = 'Create Educator Account';
+      modeSignup.className = 'flex-1 py-2 rounded-lg bg-white text-[#3B2818] shadow-sm';
+      modeLogin.className = 'flex-1 py-2 rounded-lg text-[#6B543E] hover:text-[#3B2818]';
+    };
+
+    // Tabs
+    const tabHours = document.getElementById('tab-hours');
+    const tabMaterials = document.getElementById('tab-materials');
+    const panelHours = document.getElementById('panel-hours');
+    const panelMaterials = document.getElementById('panel-materials');
+
+    tabHours.onclick = () => {
+      panelHours.classList.remove('hidden');
+      panelMaterials.classList.add('hidden');
+      tabHours.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
+      tabMaterials.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
+    };
+
+    tabMaterials.onclick = () => {
+      panelMaterials.classList.remove('hidden');
+      panelHours.classList.add('hidden');
+      tabMaterials.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
+      tabHours.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
+    };
+
+    // Auth submit
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('auth-msg');
+      msg.className = 'text-xs font-medium text-[#6B543E]';
+      msg.textContent = 'Please wait...';
+      msg.classList.remove('hidden');
+
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      if (isSignup) {
+        const fullName = document.getElementById('auth-name').value.trim() || 'Educator';
+        const defaultRate = parseFloat(document.getElementById('auth-rate').value) || 250;
+        const { data, error } = await db.auth.signUp({ email, password });
+
+        if (error) {
+          msg.className = 'text-xs font-medium text-red-600';
+          msg.textContent = error.message;
+          return;
+        }
+        if (data.user) {
+          await db.from('profiles').upsert({
+            id: data.user.id,
+            full_name: fullName,
+            role: 'educator',
+            hourly_rate: defaultRate
+          });
+        }
+        if (!data.session) {
+          msg.className = 'text-xs font-medium text-[#7B8932]';
+          msg.textContent = 'Account created! Please check your email to confirm, then sign in.';
+          return;
+        }
+        initEducator(data.user);
+      } else {
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) {
+          msg.className = 'text-xs font-medium text-red-600';
+          msg.textContent = error.message;
+          return;
+        }
+        initEducator(data.user);
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await db.auth.signOut();
+      location.reload();
+    });
+
+    async function initEducator(user) {
+      currentUser = user;
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+      document.getElementById('log-date').valueAsDate = new Date();
+
+      const { data: profile } = await db.from('profiles').select('*').eq('id', user.id).single();
+      const rate = profile?.hourly_rate ?? 250;
+      document.getElementById('educator-name').textContent = profile?.full_name || user.email;
+      document.getElementById('default-rate-input').value = rate;
+      document.getElementById('log-rate').value = rate;
+
+      await Promise.all([loadLogs(), loadMaterials()]);
+    }
+
+    document.getElementById('save-rate-btn').onclick = async () => {
+      const rate = parseFloat(document.getElementById('default-rate-input').value) || 0;
+      await db.from('profiles').update({ hourly_rate: rate }).eq('id', currentUser.id);
+      document.getElementById('log-rate').value = rate;
+    };
+
+    document.getElementById('currency-select').onchange = renderLogs;
+
+    async function loadLogs() {
+      const { data } = await db.from('teaching_logs').select('*').eq('educator_id', currentUser.id).order('session_date', { ascending: false });
+      allLogs = data || [];
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const cur = document.getElementById('currency-select').value;
+      const now = new Date();
+      let monthHours = 0, monthEarnings = 0, totalEarnings = 0;
+
+      allLogs.forEach(l => {
+        const hrs = parseFloat(l.hours) || 0;
+        const amt = hrs * (parseFloat(l.rate) || 0);
+        totalEarnings += amt;
+        const d = new Date(l.session_date);
+        if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
+          monthHours += hrs;
+          monthEarnings += amt;
+        }
+      });
+
+      document.getElementById('stat-month-hours').textContent = `${monthHours.toFixed(2)} hrs`;
+      document.getElementById('stat-month-earnings').textContent = `${cur} ${monthEarnings.toFixed(2)}`;
+      document.getElementById('stat-total-earnings').textContent = `${cur} ${totalEarnings.toFixed(2)}`;
+
+      const tbody = document.getElementById('logs-tbody');
+      if (!allLogs.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-5 py-6 text-center text-[#6B543E]">No teaching sessions logged yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = allLogs.map(l => {
+        const total = (parseFloat(l.hours) * parseFloat(l.rate)).toFixed(2);
+        return `
+          <tr>
+            <td class="px-5 py-3">${escapeHtml(l.session_date)}</td>
+            <td class="px-5 py-3 font-semibold">${escapeHtml(l.student_name)}</td>
+            <td class="px-5 py-3">${l.hours}</td>
+            <td class="px-5 py-3">${cur} ${l.rate}</td>
+            <td class="px-5 py-3 font-bold text-[#7B8932]">${cur} ${total}</td>
+            <td class="px-5 py-3 text-xs text-[#6B543E]">${escapeHtml(l.notes || '')}</td>
+            <td class="px-5 py-3 text-right">
+              <button onclick="deleteLog('${l.id}')" class="text-xs text-red-600 hover:underline font-semibold">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('log-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('log-status');
+      const { error } = await db.from('teaching_logs').insert({
+        educator_id: currentUser.id,
+        session_date: document.getElementById('log-date').value,
+        student_name: document.getElementById('log-student').value.trim(),
+        hours: parseFloat(document.getElementById('log-hours').value),
+        rate: parseFloat(document.getElementById('log-rate').value),
+        notes: document.getElementById('log-notes').value.trim()
+      });
+      status.classList.remove('hidden');
+      if (error) {
+        status.className = 'mt-3 text-xs font-semibold text-red-600';
+        status.textContent = error.message;
+      } else {
+        status.className = 'mt-3 text-xs font-semibold text-[#7B8932]';
+        status.textContent = 'Session logged!';
+        document.getElementById('log-student').value = '';
+        document.getElementById('log-hours').value = '';
+        document.getElementById('log-notes').value = '';
+        loadLogs();
+      }
+    });
+
+    window.deleteLog = async (id) => {
+      await db.from('teaching_logs').delete().eq('id', id);
+      loadLogs();
+    };
+
+    document.getElementById('export-csv-btn').onclick = () => {
+      const rows = [['Date', 'Student', 'Hours', 'Rate', 'Total', 'Notes']];
+      allLogs.forEach(l => rows.push([l.session_date, l.student_name, l.hours, l.rate, (l.hours * l.rate).toFixed(2), l.notes || '']));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'integral-edu-teaching-log.csv';
+      a.click();
+    };
+
+    async function loadMaterials() {
+      const { data } = await db.from('materials').select('*').order('created_at', { ascending: false });
+      const list = document.getElementById('materials-list');
+      if (!data || !data.length) {
+        list.innerHTML = '<p>No study materials published yet.</p>';
+        return;
+      }
+      list.innerHTML = data.map(m => `
+        <div class="p-4 rounded-xl border border-[#E5DEC9] flex items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-[#3B2818]">${escapeHtml(m.title)}</p>
+            <p class="text-xs text-[#6B543E]">${escapeHtml(m.age_group)} • ${escapeHtml(m.category)}</p>
+          </div>
+          <button onclick="deleteMaterial('${m.id}')" class="text-xs text-red-600 hover:underline font-semibold">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('mat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('mat-status');
+      const { error } = await db.from('materials').insert({
+        title: document.getElementById('mat-title').value.trim(),
+        file_url: document.getElementById('mat-url').value.trim(),
+        age_group: document.getElementById('mat-age').value,
+        category: document.getElementById('mat-category').value,
+        description: document.getElementById('mat-desc').value.trim()
+      });
+      status.classList.remove('hidden');
+      if (error) {
+        status.className = 'mt-3 text-xs font-semibold text-red-600';
+        status.textContent = error.message;
+      } else {
+        status.className = 'mt-3 text-xs font-semibold text-[#7B8932]';
+        status.textContent = 'Material synced to Student Portal!';
+        e.target.reset();
+        loadMaterials();
+      }
+    });
+
+    window.deleteMaterial = async (id) => {
+      await db.from('materials').delete().eq('id', id);
+      loadMaterials();
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    db.auth.getSession().then(({ data: { session } }) => {
+      if (session) initEducator(session.user);
+    });
+  </script>
+</body>
+</html>
