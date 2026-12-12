@@ -29,6 +29,7 @@
         </div>
       </a>
       <div class="flex items-center gap-4 text-sm">
+        <a id="header-admin-link" href="admin.html" class="text-[#D69422] hover:text-[#FAF4E3] font-semibold transition">Admin Portal</a>
         <a href="index.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Main Site</a>
         <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-[#8E4A1D] hover:bg-red-700 text-white font-semibold transition">
           Sign Out
@@ -104,7 +105,13 @@
   <main id="dashboard-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5DEC9]">
       <div>
-        <h1 class="text-2xl font-extrabold text-[#3B2818]">Welcome, <span id="educator-name">Educator</span></h1>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-2xl font-extrabold text-[#3B2818]">Welcome, <span id="educator-name">Educator</span></h1>
+          <span id="educator-role-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#D69422]/25 text-[#8E4A1D] border border-[#D69422]/40">Admin</span>
+          <a id="profile-admin-link" href="admin.html" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#3B2818] hover:bg-[#8E4A1D] text-[#FAF4E3] text-xs font-bold transition">
+            &#128737; Admin Dashboard &rarr;
+          </a>
+        </div>
         <p class="text-sm text-[#5C4532]">Materials and live classroom links updated here sync immediately to the Student Portal.</p>
       </div>
       <div class="flex items-center gap-3">
@@ -641,6 +648,21 @@
 
       currentUser = user;
       currentRole = profile.role;
+
+      const roleBadge = document.getElementById('educator-role-badge');
+      const profileAdminLink = document.getElementById('profile-admin-link');
+      if (profile.role === 'admin') {
+        if (roleBadge) {
+          roleBadge.textContent = 'Admin';
+          roleBadge.classList.remove('hidden');
+        }
+        if (profileAdminLink) {
+          profileAdminLink.classList.remove('hidden');
+        }
+      } else {
+        if (roleBadge) roleBadge.classList.add('hidden');
+        if (profileAdminLink) profileAdminLink.classList.add('hidden');
+      }
 
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
