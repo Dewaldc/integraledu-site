@@ -127,6 +127,9 @@
       <button id="tab-classroom" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
         &#127909; Live Classroom Links
       </button>
+      <button id="tab-admin-access" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+        &#128737; Admin &amp; Teacher Setup
+      </button>
     </div>
 
     <!-- PANEL 1: HOURS & EARNINGS -->
@@ -445,6 +448,100 @@
         </div>
       </div>
     </section>
+
+    <!-- PANEL 4: ADMIN & TEACHER ONBOARDING / USER RIGHTS -->
+    <section id="panel-admin-access" class="hidden mt-6 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E5DEC9]">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#3B2818]">Create Teacher Profile &amp; Assign User Rights</h2>
+            <p class="text-xs text-[#5C4532] mt-0.5">Available to Admin accounts: provision a teacher manually with a password or send an email invite link, and assign user rights.</p>
+          </div>
+          <a href="admin.html" class="px-4 py-2 rounded-xl bg-[#3B2818] hover:bg-[#8E4A1D] text-[#FAF4E3] text-xs font-bold transition w-fit">
+            Open Full Admin Payroll &rarr;
+          </a>
+        </div>
+
+        <div id="edu-admin-locked-notice" class="p-4 rounded-xl bg-[#FAF4E3] border border-[#E5DEC9] text-xs text-[#5C4532]">
+          Sign in with an <strong>Admin</strong> account to create teacher profiles, send email links, or assign user rights.
+        </div>
+
+        <form id="edu-create-teacher-form" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="et-mode" class="block text-xs font-bold text-[#3B2818] mb-1">Setup Method *</label>
+            <select id="et-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-[#D69422]">
+              <option value="manual" selected>Manual Account (Password)</option>
+              <option value="invite">Send Email Invite Link</option>
+            </select>
+          </div>
+          <div>
+            <label for="et-name" class="block text-xs font-bold text-[#3B2818] mb-1">Full Name *</label>
+            <input id="et-name" type="text" required placeholder="e.g., Sarah Chen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="et-email" class="block text-xs font-bold text-[#3B2818] mb-1">Login Email *</label>
+            <input id="et-email" type="email" required placeholder="sarah@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div id="et-password-wrap">
+            <label for="et-password" class="block text-xs font-bold text-[#3B2818] mb-1">Temporary Password * (min 6 chars)</label>
+            <input id="et-password" type="text" required minlength="6" placeholder="e.g., Integral2026!" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="et-role" class="block text-xs font-bold text-[#3B2818] mb-1">User Rights / Role *</label>
+            <select id="et-role" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-[#D69422]">
+              <option value="educator" selected>Educator (Portal, Hours, Materials &amp; Live Links)</option>
+              <option value="admin">Admin (Full Admin + Educator Rights)</option>
+            </select>
+          </div>
+          <div>
+            <label for="et-rate" class="block text-xs font-bold text-[#3B2818] mb-1">Default Hourly Rate</label>
+            <input id="et-rate" type="number" step="0.01" min="0" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="et-phone" class="block text-xs font-bold text-[#3B2818] mb-1">Phone / WhatsApp (Optional)</label>
+            <input id="et-phone" type="text" placeholder="+27 ..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="et-subjects" class="block text-xs font-bold text-[#3B2818] mb-1">Subjects / Age Tracks (Optional)</label>
+            <input id="et-subjects" type="text" placeholder="e.g., Public Speaking, Business English, Ages 6–18+" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p id="et-msg" class="text-xs font-semibold hidden"></p>
+            <button id="et-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-sm font-extrabold transition">
+              + Create Teacher Account
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Staff Rights Management Table -->
+      <div id="edu-staff-table-wrap" class="hidden bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
+        <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-[#3B2818]">Staff User Rights &amp; Access Links</h3>
+            <p class="text-xs text-[#6B543E]">Change any user&rsquo;s role/rights or send a login/reset email link.</p>
+          </div>
+          <span id="et-staff-count" class="text-xs font-bold text-[#6B543E]">0 staff</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F5EEDB] text-xs uppercase text-[#6B543E] border-b border-[#E5DEC9]">
+              <tr>
+                <th class="px-5 py-3">Name</th>
+                <th class="px-5 py-3">Email</th>
+                <th class="px-5 py-3">User Rights</th>
+                <th class="px-5 py-3">Rate / Hr</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="et-staff-tbody" class="divide-y divide-[#E5DEC9]/60">
+              <tr><td colspan="5" class="px-5 py-6 text-center text-[#6B543E]">Loading staff...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -554,14 +651,15 @@
       document.getElementById('default-rate-input').value = rate;
       document.getElementById('log-rate').value = rate;
 
-      await Promise.all([loadLogs(), loadMaterials(), loadClassrooms()]);
+      await Promise.all([loadLogs(), loadMaterials(), loadClassrooms(), refreshEduAdminTab()]);
     }
 
     // Tabs
     const tabs = [
       { btn: document.getElementById('tab-hours'), panel: document.getElementById('panel-hours') },
       { btn: document.getElementById('tab-materials'), panel: document.getElementById('panel-materials') },
-      { btn: document.getElementById('tab-classroom'), panel: document.getElementById('panel-classroom') }
+      { btn: document.getElementById('tab-classroom'), panel: document.getElementById('panel-classroom') },
+      { btn: document.getElementById('tab-admin-access'), panel: document.getElementById('panel-admin-access') }
     ];
 
     tabs.forEach(({ btn, panel }) => {
@@ -1073,6 +1171,177 @@
       win.focus();
       win.print();
     });
+
+    // Admin & Teacher Setup Tab Logic
+    const etMode = document.getElementById('et-mode');
+    const etPwWrap = document.getElementById('et-password-wrap');
+    const etPwInput = document.getElementById('et-password');
+    const etSubmitBtn = document.getElementById('et-submit-btn');
+    const etForm = document.getElementById('edu-create-teacher-form');
+    const etLockedNotice = document.getElementById('edu-admin-locked-notice');
+    const etTableWrap = document.getElementById('edu-staff-table-wrap');
+
+    function syncEtFormMode() {
+      if (!etMode || !etPwWrap || !etPwInput || !etSubmitBtn) return;
+      const isInvite = etMode.value === 'invite';
+      if (isInvite) {
+        etPwWrap.classList.add('hidden');
+        etPwInput.required = false;
+        etPwInput.value = '';
+        etSubmitBtn.textContent = '✉ Send Email Invite Link';
+      } else {
+        etPwWrap.classList.remove('hidden');
+        etPwInput.required = true;
+        etSubmitBtn.textContent = '+ Create Teacher Account';
+      }
+    }
+    if (etMode) {
+      etMode.addEventListener('change', syncEtFormMode);
+      syncEtFormMode();
+    }
+
+    async function refreshEduAdminTab() {
+      const isAdmin = currentRole === 'admin';
+      if (etLockedNotice) {
+        etLockedNotice.classList.toggle('hidden', isAdmin);
+        if (!isAdmin) {
+          etLockedNotice.innerHTML = 'You are signed in as an <strong>Educator</strong>. Only <strong>Admin</strong> accounts can create teacher profiles, send invite links, or assign user rights.';
+        }
+      }
+      if (etForm) etForm.classList.toggle('hidden', !isAdmin);
+      if (etTableWrap) etTableWrap.classList.toggle('hidden', !isAdmin);
+      if (!isAdmin || !db) return;
+
+      const { data: staffRows } = await db
+        .from('profiles')
+        .select('*')
+        .order('full_name', { ascending: true });
+
+      const list = staffRows || [];
+      const countEl = document.getElementById('et-staff-count');
+      const tbody = document.getElementById('et-staff-tbody');
+      if (countEl) countEl.textContent = `${list.length} users`;
+      if (!tbody) return;
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center text-[#6B543E]">No profiles found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const roleVal = p.role || 'educator';
+        return `
+          <tr class="hover:bg-[#FAF4E3]/60">
+            <td class="px-5 py-3 font-bold text-[#3B2818]">${escapeHtml(p.full_name || 'Unnamed')}</td>
+            <td class="px-5 py-3 text-xs font-semibold text-[#8E4A1D]">${escapeHtml(p.email || '—')}</td>
+            <td class="px-5 py-3 text-xs">
+              <select onchange="etUpdateRights('${p.id}', this.value)" class="px-2.5 py-1 rounded-lg border border-[#E5DEC9] bg-white text-xs font-bold text-[#3B2818]">
+                <option value="educator" ${roleVal === 'educator' ? 'selected' : ''}>Educator</option>
+                <option value="admin" ${roleVal === 'admin' ? 'selected' : ''}>Admin</option>
+                <option value="student" ${roleVal === 'student' ? 'selected' : ''}>Student</option>
+              </select>
+            </td>
+            <td class="px-5 py-3 font-semibold">${currency} ${Number(p.hourly_rate || 0).toFixed(2)}</td>
+            <td class="px-5 py-3 text-right whitespace-nowrap">
+              ${p.email ? `<button type="button" onclick="etSendLink('${escapeHtml(p.email)}')" class="px-2.5 py-1 rounded-lg bg-[#FDF5E2] border border-[#E8C574] hover:bg-[#E0A12E] text-[#3B2818] text-xs font-bold transition">Send Email Link</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.etUpdateRights = async (id, nextRole) => {
+      if (currentRole !== 'admin') return alert('Admin rights required.');
+      const { error } = await db.from('profiles').update({ role: nextRole }).eq('id', id);
+      if (error) return alert('Error updating rights: ' + error.message);
+      await refreshEduAdminTab();
+    };
+
+    window.etSendLink = async (email) => {
+      if (currentRole !== 'admin') return alert('Admin rights required.');
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://integraledu.co.za/educator.html'
+      });
+      if (error) return alert('Could not send email link: ' + error.message);
+      alert(`Login / setup email link sent to ${email}!`);
+    };
+
+    if (etForm) {
+      etForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (currentRole !== 'admin') return;
+        const msg = document.getElementById('et-msg');
+        const mode = etMode.value;
+        const cleanEmail = document.getElementById('et-email').value.trim().toLowerCase();
+        const fullName = document.getElementById('et-name').value.trim();
+        const assignedRole = document.getElementById('et-role').value;
+        const rateVal = parseFloat(document.getElementById('et-rate').value) || 0;
+        const phoneVal = document.getElementById('et-phone').value.trim();
+        const subjectsVal = document.getElementById('et-subjects').value.trim();
+
+        etSubmitBtn.disabled = true;
+        etSubmitBtn.textContent = mode === 'invite' ? 'Sending link...' : 'Creating...';
+        msg.className = 'text-xs font-semibold text-[#6B543E]';
+        msg.textContent = mode === 'invite' ? 'Sending email invite link...' : 'Creating teacher profile...';
+        msg.classList.remove('hidden');
+
+        try {
+          if (mode === 'invite') {
+            const { error: otpErr } = await db.auth.signInWithOtp({
+              email: cleanEmail,
+              options: {
+                emailRedirectTo: 'https://integraledu.co.za/educator.html',
+                data: {
+                  full_name: fullName,
+                  role: assignedRole,
+                  hourly_rate: rateVal,
+                  phone: phoneVal || null,
+                  subjects: subjectsVal || null
+                }
+              }
+            });
+            if (otpErr) {
+              msg.className = 'text-xs font-semibold text-red-700';
+              msg.textContent = 'Invite error: ' + otpErr.message;
+              return;
+            }
+            msg.className = 'text-xs font-semibold text-[#5C6924]';
+            msg.textContent = `Invite link sent to ${cleanEmail} with role "${assignedRole}".`;
+          } else {
+            const { data, error } = await db.functions.invoke('admin-create-teacher', {
+              body: {
+                full_name: fullName,
+                email: cleanEmail,
+                password: etPwInput.value,
+                role: assignedRole,
+                hourly_rate: rateVal,
+                phone: phoneVal,
+                subjects: subjectsVal
+              }
+            });
+            if (error || data?.error) {
+              msg.className = 'text-xs font-semibold text-red-700';
+              msg.textContent = 'Error: ' + (data?.error || error.message);
+              return;
+            }
+            if (assignedRole === 'admin' && data?.teacher_id) {
+              await db.from('profiles').update({ role: 'admin', email: cleanEmail }).eq('id', data.teacher_id);
+            }
+            msg.className = 'text-xs font-semibold text-[#5C6924]';
+            msg.textContent = `Account created for ${data.email} with "${assignedRole}" rights!`;
+          }
+          etForm.reset();
+          syncEtFormMode();
+          await refreshEduAdminTab();
+        } catch (err) {
+          msg.className = 'text-xs font-semibold text-red-700';
+          msg.textContent = 'Unexpected error: ' + (err?.message || String(err));
+        } finally {
+          etSubmitBtn.disabled = false;
+          syncEtFormMode();
+        }
+      });
+    }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
