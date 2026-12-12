@@ -1,8 +1,13 @@
+# robots.txt for https://integraledu.co.za/
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /contacts.html
+
+# Exclude educator, student, and admin login portals from search indexing
 Disallow: /educator.html
+Disallow: /educator/
 Disallow: /student.html
+Disallow: /student/
+Disallow: /admin.html
+Disallow: /admin/
 
 Sitemap: https://integraledu.co.za/sitemap.xml
