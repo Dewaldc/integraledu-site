@@ -85,6 +85,21 @@
     html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+    html {
+      scroll-padding-top: 5.25rem;
+    }
+    @media (min-width: 768px) {
+      html {
+        scroll-snap-type: y proximity;
+      }
+      .snap-section {
+        scroll-snap-align: start;
+        scroll-margin-top: 5rem;
+      }
+      .snap-end-section {
+        scroll-snap-align: end;
+      }
+    }
     .soft-shadow {
       box-shadow: 0 12px 34px -12px rgba(74, 53, 37, 0.08), 0 4px 12px -4px rgba(74, 53, 37, 0.04);
     }
@@ -169,7 +184,7 @@
 
   <main>
     <!-- Soft Hero Banner Carousel (Directly Below Navbar) -->
-    <section aria-label="Featured Academy Banners" class="border-b border-[#ECE4D2] bg-gradient-to-b from-[#F7F1E3] to-[#FCF9F2] pt-5 pb-10 sm:pt-7 sm:pb-12">
+    <section id="banner-section" aria-label="Featured Academy Banners" class="snap-section border-b border-[#ECE4D2] bg-gradient-to-b from-[#F7F1E3] to-[#FCF9F2] pt-4 pb-8 sm:pt-6 sm:pb-10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Carousel Frame -->
@@ -186,10 +201,10 @@
           </svg>
 
           <!-- Sliding Track -->
-          <div id="carousel-track" class="carousel-track flex relative z-10">
+          <div id="carousel-track" class="carousel-track flex items-center relative z-10">
 
             <!-- SLIDE 1: Intimate English Teaching Facility & Prominent Logo Showcase -->
-            <div class="w-full shrink-0 bg-gradient-to-br from-[#FBF6EB] via-[#F7EFE0] to-[#F1E5CE] px-6 py-9 sm:px-12 sm:py-12 lg:px-14">
+            <div class="w-full shrink-0 bg-gradient-to-br from-[#FBF6EB] via-[#F7EFE0] to-[#F1E5CE] px-6 pt-7 pb-5 sm:px-12 sm:pt-8 sm:pb-6 lg:px-14">
               <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div class="lg:col-span-7 space-y-4">
                   <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E3D5BA] text-[#7A542E] text-xs font-semibold tracking-wide">
@@ -254,7 +269,7 @@
             </div>
 
             <!-- SLIDE 2: Business English Spotlight (Young Professionals & Senior Business Leaders) -->
-            <div class="w-full shrink-0 bg-gradient-to-br from-[#F8F3E8] via-[#F4EBDA] to-[#EFE2CA] px-6 py-10 sm:px-12 sm:py-14 lg:px-14">
+            <div class="w-full shrink-0 bg-gradient-to-br from-[#F8F3E8] via-[#F4EBDA] to-[#EFE2CA] px-6 pt-7 pb-5 sm:px-12 sm:pt-8 sm:pb-6 lg:px-14">
               <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div class="lg:col-span-6 space-y-4">
                   <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#E3D5BA] text-[#7A542E] text-xs font-semibold tracking-wide">
@@ -302,7 +317,7 @@
             </div>
 
             <!-- SLIDE 3: The Integral Edu Method -->
-            <div class="w-full shrink-0 bg-gradient-to-br from-[#F6F8F1] via-[#F9F5EA] to-[#F3ECD9] px-6 py-10 sm:px-12 sm:py-14 lg:px-14">
+            <div class="w-full shrink-0 bg-gradient-to-br from-[#F6F8F1] via-[#F9F5EA] to-[#F3ECD9] px-6 pt-7 pb-5 sm:px-12 sm:pt-8 sm:pb-6 lg:px-14">
               <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div class="lg:col-span-5 space-y-4">
                   <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#DCE3CB] text-[#536024] text-xs font-semibold tracking-wide">
@@ -347,7 +362,7 @@
             </div>
 
             <!-- SLIDE 4: Free Interactive Level Check & 60s Speaking Practice -->
-            <div class="w-full shrink-0 bg-gradient-to-br from-[#FCF5EC] via-[#F9EFE0] to-[#F3E5D0] px-6 py-10 sm:px-12 sm:py-14 lg:px-14">
+            <div class="w-full shrink-0 bg-gradient-to-br from-[#FCF5EC] via-[#F9EFE0] to-[#F3E5D0] px-6 pt-7 pb-5 sm:px-12 sm:pt-8 sm:pb-6 lg:px-14">
               <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div class="lg:col-span-7 space-y-4">
                   <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#EBD8C3] text-[#9A5628] text-xs font-semibold tracking-wide">
@@ -387,7 +402,7 @@
             </div>
 
             <!-- SLIDE 5: Speak English Fluently & Present with Confidence (All Ages 6+) -->
-            <div class="w-full shrink-0 bg-gradient-to-br from-[#FBF7EE] via-[#F7EFE0] to-[#F3E8D2] px-6 py-10 sm:px-12 sm:py-14 lg:px-14">
+            <div class="w-full shrink-0 bg-gradient-to-br from-[#FBF7EE] via-[#F7EFE0] to-[#F3E8D2] px-6 pt-7 pb-5 sm:px-12 sm:pt-8 sm:pb-6 lg:px-14">
               <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div class="lg:col-span-7 space-y-4">
                   <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#E5DAC2] text-[#7A542E] text-xs font-semibold tracking-wide">
@@ -441,7 +456,7 @@
           </div>
 
           <!-- Soft Carousel Controls Bar -->
-          <div class="relative z-20 px-6 sm:px-12 py-3.5 bg-white/70 backdrop-blur-sm border-t border-[#ECE3CE] flex flex-wrap items-center justify-between gap-3">
+          <div class="relative z-20 px-6 sm:px-12 py-2.5 bg-white/75 backdrop-blur-sm border-t border-[#ECE3CE] flex flex-wrap items-center justify-between gap-3">
             <!-- Slide Pill Tabs -->
             <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Banner Slides">
               <button type="button" data-slide="0" role="tab" aria-selected="true" class="carousel-dot px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#4A3525] text-[#FAF5E8] transition">
@@ -482,7 +497,7 @@
     </section>
 
     <!-- All Age-Group Courses (Ages 6+ through Senior Executives) -->
-    <section id="courses" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <section id="courses" class="snap-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-[#9A5628]">Structured Pathways &bull; Ages 6 Onwards</span>
         <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#4A3525]">Courses for Kids, Teens &amp; Business Leaders</h2>
@@ -577,7 +592,7 @@
     </section>
 
     <!-- Interactive Level Check & 60s Speaking Challenge -->
-    <section id="interactive-lab" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <section id="interactive-lab" class="snap-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
       <div class="grid lg:grid-cols-2 gap-6">
         <!-- 3-Question Audio English Level Check -->
         <div class="bg-white rounded-3xl border border-[#ECE4D2] p-6 sm:p-8 soft-shadow flex flex-col justify-between">
@@ -660,7 +675,7 @@
     </section>
 
     <!-- Why Us ("Human to Human") -->
-    <section id="why-us" class="border-y border-[#ECE4D2] bg-[#F7F2E6]/70 py-14 sm:py-16">
+    <section id="why-us" class="snap-section border-y border-[#ECE4D2] bg-[#F7F2E6]/70 py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-widest text-[#667530]">Our Philosophy</span>
@@ -696,7 +711,7 @@
     </section>
 
     <!-- Contact & Supabase Free Trial Booking -->
-    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <section id="contact" class="snap-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-5">
           <span class="text-xs font-bold uppercase tracking-widest text-[#9A5628]">Connect With Us</span>
@@ -810,7 +825,7 @@
   </main>
 
   <!-- Public Footer (Admin link intentionally omitted) -->
-  <footer class="border-t border-[#ECE4D2] bg-[#F7F2E6] text-xs text-[#644E3A]">
+  <footer class="snap-end-section border-t border-[#ECE4D2] bg-[#F7F2E6] text-xs text-[#644E3A]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
         <a href="student.html" class="hover:text-[#9A5628] font-semibold">Student Portal</a>
@@ -825,6 +840,15 @@
       </div>
     </div>
   </footer>
+
+  <!-- Subtle Section Snap Navigation Dots (Desktop) -->
+  <nav id="section-snap-nav" aria-label="Page Sections" class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-2.5 bg-white/80 backdrop-blur-md border border-[#E6DCC6] rounded-full py-3 px-2 soft-shadow">
+    <a href="#banner-section" data-snap-target="banner-section" title="Welcome &amp; Banners" aria-label="Jump to Welcome Banners" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#9A5628] scale-125 transition-all"></a>
+    <a href="#courses" data-snap-target="courses" title="Courses (Ages 6+ &amp; Business)" aria-label="Jump to Courses" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
+    <a href="#interactive-lab" data-snap-target="interactive-lab" title="Level Check &amp; Speech Timer" aria-label="Jump to Interactive Lab" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
+    <a href="#why-us" data-snap-target="why-us" title="Why Human to Human" aria-label="Jump to Why Us" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
+    <a href="#contact" data-snap-target="contact" title="Book Free Trial &amp; Contact" aria-label="Jump to Contact" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
+  </nav>
 
   <!-- Floating Quick-Chat Widget -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
@@ -852,6 +876,27 @@
     const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Section Snap Active Indicator
+    const snapSections = Array.from(document.querySelectorAll('.snap-section[id]'));
+    const snapDots = Array.from(document.querySelectorAll('.snap-dot'));
+    if ('IntersectionObserver' in window && snapSections.length && snapDots.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            snapDots.forEach(dot => {
+              const isMatch = dot.dataset.snapTarget === activeId;
+              dot.className = isMatch
+                ? 'snap-dot w-2.5 h-2.5 rounded-full bg-[#9A5628] scale-125 transition-all'
+                : 'snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all';
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 });
+      snapSections.forEach(sec => observer.observe(sec));
+    }
+
 
     // 1. Hero Banner Carousel (4 Slides: Auto-rotate, Pause on Hover & Touch Swipe)
     const carousel = document.getElementById('hero-carousel');
