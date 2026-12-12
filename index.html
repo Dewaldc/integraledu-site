@@ -3,10 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integral Edu | Human to Human — Online English & Public Speaking Academy</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Primary SEO -->
+  <title>Integral Edu | Online English & Public Speaking Academy (Ages 6–18)</title>
+  <meta name="description" content="Human to Human live online English and Public Speaking classes for learners aged 6–18 across Asia and South Africa. Try our free 2-minute audio level check and book a free trial class." />
+  <meta name="keywords" content="online English classes for kids, public speaking for teens, English academy Vietnam, online English tutor South Africa, IELTS speaking prep, CEFR English courses ages 6 to 18, Integral Edu" />
+  <meta name="author" content="Integral Edu" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://integraledu.co.za/" />
+  <meta name="theme-color" content="#3B2818" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="https://integraledu.co.za/logo.png" />
+  <link rel="apple-touch-icon" href="https://integraledu.co.za/logo.png" />
+
+  <!-- Open Graph (WhatsApp, Zalo, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Integral Edu" />
+  <meta property="og:url" content="https://integraledu.co.za/" />
+  <meta property="og:title" content="Integral Edu | Speak English Fluently. Present with Confidence." />
+  <meta property="og:description" content="Live online English & Public Speaking courses (Ages 6–18). Human to Human coaching, free 2-minute audio level check, and synced student study portal." />
+  <meta property="og:image" content="https://integraledu.co.za/logo.png" />
+  <meta property="og:locale" content="en_ZA" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Integral Edu | Online English & Public Speaking Academy" />
+  <meta name="twitter:description" content="Human to Human online English & Public Speaking for ages 6–18. Book a free trial class today." />
+  <meta name="twitter:image" content="https://integraledu.co.za/logo.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Integral Edu",
+    "alternateName": "Integral Edu — Human to Human",
+    "url": "https://integraledu.co.za/",
+    "logo": "https://integraledu.co.za/logo.png",
+    "description": "Live online English and Public Speaking academy for young learners and teens aged 6 to 18 across Asia and South Africa.",
+    "email": "trinitybotha@outlook.com",
+    "telephone": "+27-72-814-1986",
+    "areaServed": ["South Africa", "Vietnam", "Asia"],
+    "sameAs": [
+      "https://www.instagram.com/integral_edu__/"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Online English & Public Speaking Courses",
+      "itemListElement": [
+        {
+          "@type": "Course",
+          "name": "Junior Explorers (Ages 6–9)",
+          "description": "Phonics, clear pronunciation, everyday vocabulary, and playful storytelling for young beginners."
+        },
+        {
+          "@type": "Course",
+          "name": "Rising Speakers (Ages 10–13)",
+          "description": "Structured grammar, active conversation, and persuasive public speaking for pre-teens."
+        },
+        {
+          "@type": "Course",
+          "name": "Teen Achievers (Ages 14–18)",
+          "description": "Advanced presentation skills, debate, academic writing, and IELTS/TOEFL/Cambridge speaking prep."
+        }
+      ]
+    }
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -22,518 +89,735 @@
   <header class="sticky top-0 z-50 bg-[#FAF4E3]/95 backdrop-blur border-b border-[#E5DEC9]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="logo.png" alt="Integral Edu Logo" class="h-12 w-12 rounded-xl object-contain bg-[#FAF4E3]" />
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Integral Edu Home">
+        <img src="logo.png" alt="Integral Edu Logo" width="48" height="48" class="h-12 w-12 rounded-xl object-contain bg-[#FAF4E3]" />
         <div class="leading-tight">
-          <span class="block font-bold text-lg tracking-[0.14em] text-[#3B2818]">INTEGRAL EDU</span>
+          <span class="block font-bold text-base sm:text-lg tracking-[0.14em] text-[#3B2818]">INTEGRAL EDU</span>
           <span class="block text-[11px] tracking-[0.2em] text-[#6B543E]">Human to Human</span>
         </div>
       </a>
 
-      <!-- Center Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#523A20]">
-        <a href="#courses" class="hover:text-[#D69422] transition">Courses</a>
-        <a href="#interactive-tools" class="hover:text-[#D69422] transition">Interactive Level Check</a>
-        <a href="#interactive-tools" class="hover:text-[#D69422] transition">Speaking Timer</a>
-        <a href="#why-us" class="hover:text-[#D69422] transition">Why Us</a>
-        <a href="#contact" class="hover:text-[#D69422] transition">Contact</a>
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#523A20]">
+        <a href="#courses" class="hover:text-[#8E4A1D] transition">Courses</a>
+        <a href="#interactive-lab" class="hover:text-[#8E4A1D] transition">Level Check</a>
+        <a href="#interactive-lab" class="hover:text-[#8E4A1D] transition">Speaking Timer</a>
+        <a href="#why-us" class="hover:text-[#8E4A1D] transition">Why Us</a>
+        <a href="#contact" class="hover:text-[#8E4A1D] transition">Contact</a>
       </nav>
 
-      <!-- Portal & Trial Actions -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="educator.html" class="hidden sm:inline-block px-3 py-2 text-xs font-semibold text-[#523A20] hover:text-[#8E4A1D] transition">
+      <!-- Desktop Portal & CTA Buttons -->
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <a href="educator.html" class="px-3 py-2 text-xs font-bold text-[#523A20] hover:text-[#8E4A1D] transition">
           Educator Login
         </a>
-        <a href="student.html" class="px-4 py-2 rounded-lg bg-[#7B8932] hover:bg-[#647027] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        <a href="student.html" class="px-4 py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold shadow-sm transition">
           Student Portal
         </a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-[#D69422] hover:bg-[#8E4A1D] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        <a href="#contact" class="px-4 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold shadow-sm transition">
           Book Free Trial
+        </a>
+      </div>
+
+      <!-- Mobile Actions -->
+      <div class="flex lg:hidden items-center gap-2">
+        <a href="#contact" class="px-3.5 py-2 rounded-xl bg-[#D69422] text-[#3B2818] text-xs font-extrabold shadow-sm">
+          Free Trial
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="p-2 rounded-xl border border-[#E5DEC9] bg-white text-[#3B2818] hover:bg-[#F5EEDB] transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#E5DEC9] bg-[#FAF4E3] px-4 py-5 space-y-3 shadow-lg">
+      <div class="flex flex-col space-y-2.5 text-sm font-bold text-[#3B2818]">
+        <a href="#courses" class="mobile-nav-link py-1.5 hover:text-[#8E4A1D]">Courses (Ages 6&ndash;18)</a>
+        <a href="#interactive-lab" class="mobile-nav-link py-1.5 hover:text-[#8E4A1D]">2-Min Level Check &amp; Speech Timer</a>
+        <a href="#why-us" class="mobile-nav-link py-1.5 hover:text-[#8E4A1D]">Why Human to Human</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 hover:text-[#8E4A1D]">Book Free Trial &amp; Contact</a>
+      </div>
+      <div class="pt-3 border-t border-[#E5DEC9] grid grid-cols-2 gap-2.5">
+        <a href="student.html" class="text-center py-2.5 rounded-xl bg-[#5C6924] text-white text-xs font-bold">
+          Student Portal
+        </a>
+        <a href="educator.html" class="text-center py-2.5 rounded-xl bg-[#3B2818] text-[#FAF4E3] text-xs font-bold">
+          Educator Login
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden border-b border-[#E5DEC9] bg-gradient-to-b from-[#F5EEDB] to-[#FAF4E3]">
-    <!-- Subtle Decorative Botanical Corners -->
-    <svg class="pointer-events-none absolute -top-8 -right-8 w-64 h-64 text-[#C5A23E]/15" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
-      <path d="M170,20 C120,25 80,65 75,115 C125,110 165,70 170,20 Z" />
-      <path d="M190,70 C145,75 110,110 105,155 C150,150 185,115 190,70 Z" />
-    </svg>
-    <svg class="pointer-events-none absolute -bottom-10 -left-10 w-64 h-64 text-[#7B8932]/15" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
-      <path d="M30,180 C80,175 120,135 125,85 C75,90 35,130 30,180 Z" />
-      <path d="M10,130 C55,125 90,90 95,45 C50,50 15,85 10,130 Z" />
-    </svg>
+  <main>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-[#E5DEC9] bg-gradient-to-b from-[#F5EEDB] to-[#FAF4E3]">
+      <svg class="pointer-events-none absolute -top-8 -right-8 w-64 h-64 text-[#C5A23E]/15" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M170,20 C120,25 80,65 75,115 C125,110 165,70 170,20 Z" />
+        <path d="M190,70 C145,75 110,110 105,155 C150,150 185,115 190,70 Z" />
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-10 -left-10 w-64 h-64 text-[#7B8932]/15" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M30,180 C80,175 120,135 125,85 C75,90 35,130 30,180 Z" />
+        <path d="M10,130 C55,125 90,90 95,45 C50,50 15,85 10,130 Z" />
+      </svg>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center relative z-10">
-      <!-- Left Copy -->
-      <div class="lg:col-span-7 space-y-5">
-        <h1 class="serif-heading text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#3B2818] leading-[1.12]">
-          Speak English Fluently.<br />
-          Present with Confidence.
-        </h1>
-        <p class="text-base sm:text-lg font-semibold text-[#523A20]">
-          Human to Human &mdash; Live Online English &amp; Public Speaking Academy (Ages 6&ndash;18)
-        </p>
-        <p class="text-sm sm:text-base text-[#6B543E] max-w-xl leading-relaxed">
-          Structured online courses designed for young learners and teens across Asia and South Africa. Turning shy learners into confident global communicators.
-        </p>
-        <div class="pt-2 flex flex-wrap items-center gap-3.5">
-          <a href="#contact" class="px-6 py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm shadow-sm transition">
-            Book a Free Trial
-          </a>
-          <a href="#interactive-tools" class="px-5 py-3 rounded-xl bg-white hover:bg-[#F5EEDB] text-[#3B2818] border border-[#D8CEB5] font-bold text-sm shadow-sm transition flex items-center gap-2">
-            <span class="text-[#7B8932]">&#127807;</span> Try 2-Min Level Check
-          </a>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#3B2818] text-[#FAF4E3] text-xs font-bold tracking-wider uppercase">
+            Live Online Academy &bull; Ages 6&ndash;18
+          </span>
+          <h1 class="serif-heading text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#3B2818] leading-[1.12]">
+            Speak English Fluently.<br />
+            Present with Confidence.
+          </h1>
+          <p class="text-base sm:text-lg font-semibold text-[#523A20]">
+            Human to Human &mdash; Online English &amp; Public Speaking Academy
+          </p>
+          <p class="text-sm sm:text-base text-[#5C4532] max-w-xl leading-relaxed">
+            Structured online courses designed for young learners and teens across Asia and South Africa. Real mentors, small groups, and 1-on-1 coaching that turn shy learners into confident global communicators.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <a href="#contact" class="px-6 py-3.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm shadow-sm transition">
+              Book a Free Trial Class
+            </a>
+            <a href="#interactive-lab" class="px-5 py-3.5 rounded-xl bg-white hover:bg-[#F5EEDB] text-[#3B2818] border border-[#D8CEB5] font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span class="text-[#5C6924]">&#127807;</span> Try 2-Min Level Check
+            </a>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#523A20]">
+            <span><span class="text-[#5C6924] font-bold">&#10003;</span> 1-on-1 &amp; Small Groups</span>
+            <span><span class="text-[#5C6924] font-bold">&#10003;</span> CEFR-Aligned Curriculum</span>
+            <span><span class="text-[#5C6924] font-bold">&#10003;</span> Synced Student Study Hub</span>
+          </div>
         </div>
-      </div>
 
-      <!-- Right Visual Card -->
-      <div class="lg:col-span-5">
-        <div class="bg-white p-3.5 rounded-2xl border border-[#E5DEC9] shadow-md">
-          <div class="rounded-xl overflow-hidden bg-gradient-to-br from-[#EFE6CF] via-[#FAF4E3] to-[#E6DEC8] aspect-[16/10] flex flex-col items-center justify-center p-6 text-center relative">
-            <img src="logo.png" alt="Integral Edu Emblem" class="h-24 w-24 object-contain mb-3 drop-shadow-sm" />
-            <p class="font-bold tracking-[0.18em] text-sm text-[#3B2818]">INTEGRAL EDU</p>
-            <p class="text-xs tracking-[0.22em] text-[#8E4A1D] mt-0.5 uppercase">Live Interactive Classrooms</p>
-            <div class="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold">
-              <span class="px-2.5 py-1 rounded-full bg-[#7B8932]/15 text-[#7B8932]">1-on-1 Coaching</span>
-              <span class="px-2.5 py-1 rounded-full bg-[#D69422]/15 text-[#8E4A1D]">Small Groups</span>
-              <span class="px-2.5 py-1 rounded-full bg-[#3B2818]/10 text-[#3B2818]">Ages 6&ndash;18</span>
+        <!-- Method / Value Card (Swap inner block with a live teacher photo whenever ready) -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#3B2818] text-[#FAF4E3] p-6 sm:p-7 rounded-2xl border border-[#5A3E28] shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#D69422]/30 pb-3.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#D69422]">The Integral Edu Method</p>
+                <h2 class="text-xl font-extrabold text-[#FAF4E3] mt-0.5">Two Core Skills. One Academy.</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-[#D69422] text-[#3B2818] text-[11px] font-extrabold">Ages 6&ndash;18</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#2B1C10]/80 border border-[#D69422]/20">
+                <p class="font-bold text-[#FAF4E3] text-sm">1. Practical English Mastery</p>
+                <p class="mt-1 text-[#E5DEC9] leading-relaxed">Phonics, clear pronunciation, natural conversation, reading, and academic writing.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#2B1C10]/80 border border-[#D69422]/20">
+                <p class="font-bold text-[#FAF4E3] text-sm">2. Public Speaking &amp; Stage Skills</p>
+                <p class="mt-1 text-[#E5DEC9] leading-relaxed">Voice projection, storytelling, impromptu speaking, debate, and school presentations.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#2B1C10]/80 border border-[#D69422]/20">
+                <p class="font-bold text-[#FAF4E3] text-sm">3. Synced Student Study Hub</p>
+                <p class="mt-1 text-[#E5DEC9] leading-relaxed">Weekly worksheets, pronunciation audio drills, and speech prompts synced straight to your child&rsquo;s portal.</p>
+              </div>
             </div>
           </div>
-          <div class="pt-3 pb-1 px-1 flex items-center justify-center gap-2 text-xs font-semibold text-[#523A20]">
-            <span class="text-[#D69422]">&#128172;</span>
-            <span>Human to Human Connection &bull; Online &amp; Small Groups</span>
-          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Three Age-Group Courses -->
-  <section id="courses" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-xs font-bold uppercase tracking-widest text-[#8E4A1D]">Structured Pathways</span>
-      <h2 class="serif-heading mt-1.5 text-3xl font-bold text-[#3B2818]">Courses Tailored by Age &amp; Confidence Level</h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <!-- Card 1: Junior Explorers -->
-      <div class="bg-white rounded-2xl border border-[#E5DEC9] border-t-[6px] border-t-[#7B8932] p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#7B8932] bg-[#7B8932]/10 px-2.5 py-1 rounded-full">Foundation Track</span>
-          <h3 class="mt-3 text-xl font-extrabold text-[#3B2818]">Junior Explorers (Ages 6&ndash;9)</h3>
-          <p class="mt-2.5 text-sm text-[#6B543E] leading-relaxed">
-            Phonics, clear pronunciation, everyday vocabulary, and playful storytelling games that help young beginners speak without hesitation.
-          </p>
-          <ul class="mt-4 space-y-2 text-xs font-medium text-[#523A20]">
-            <li>&#10003; Interactive phonics &amp; sound building</li>
-            <li>&#10003; Show-and-tell confidence exercises</li>
-            <li>&#10003; Visual flashcards &amp; guided reading</li>
-          </ul>
-        </div>
-        <a href="#contact" class="mt-6 inline-block text-xs font-bold text-[#7B8932] hover:text-[#3B2818] transition">
-          Enquire for Ages 6&ndash;9 &rarr;
-        </a>
+    <!-- Three Age-Group Courses -->
+    <section id="courses" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#8E4A1D]">Structured Pathways</span>
+        <h2 class="serif-heading mt-1.5 text-3xl font-bold text-[#3B2818]">Courses Tailored by Age &amp; Confidence Level</h2>
+        <p class="mt-2 text-sm text-[#5C4532]">Click any track below to pre-select it in our free trial request form.</p>
       </div>
 
-      <!-- Card 2: Rising Speakers (Most Popular) -->
-      <div class="relative bg-white rounded-2xl border-2 border-[#D69422] border-t-[6px] border-t-[#D69422] p-6 shadow-md flex flex-col justify-between">
-        <span class="absolute -top-3.5 right-5 px-3 py-0.5 rounded-full bg-[#D69422] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
-          Most Popular
-        </span>
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/15 px-2.5 py-1 rounded-full">Core Fluency &amp; Speech</span>
-          <h3 class="mt-3 text-xl font-extrabold text-[#3B2818]">Rising Speakers (Ages 10&ndash;13)</h3>
-          <p class="mt-2.5 text-sm text-[#6B543E] leading-relaxed">
-            Structured grammar, active conversation, and persuasive public speaking designed to turn quiet students into expressive communicators.
-          </p>
-          <ul class="mt-4 space-y-2 text-xs font-medium text-[#523A20]">
-            <li>&#10003; Impromptu speaking &amp; speech structure</li>
-            <li>&#10003; Reading comprehension &amp; active debate</li>
-            <li>&#10003; Weekly synced study materials</li>
-          </ul>
-        </div>
-        <a href="#contact" class="mt-6 inline-block text-xs font-bold text-[#D69422] hover:text-[#8E4A1D] transition">
-          Enquire for Ages 10&ndash;13 &rarr;
-        </a>
-      </div>
-
-      <!-- Card 3: Teen Achievers -->
-      <div class="bg-white rounded-2xl border border-[#E5DEC9] border-t-[6px] border-t-[#8E4A1D] p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#8E4A1D]/10 px-2.5 py-1 rounded-full">Academic &amp; Leadership</span>
-          <h3 class="mt-3 text-xl font-extrabold text-[#3B2818]">Teen Achievers (Ages 14&ndash;18)</h3>
-          <p class="mt-2.5 text-sm text-[#6B543E] leading-relaxed">
-            Advanced presentation skills, critical thinking, essay writing, and global exam readiness (IELTS, TOEFL &amp; Cambridge speaking).
-          </p>
-          <ul class="mt-4 space-y-2 text-xs font-medium text-[#523A20]">
-            <li>&#10003; Keynote-style presentations &amp; rhetoric</li>
-            <li>&#10003; Interview &amp; university prep coaching</li>
-            <li>&#10003; Academic writing &amp; fluency mastery</li>
-          </ul>
-        </div>
-        <a href="#contact" class="mt-6 inline-block text-xs font-bold text-[#8E4A1D] hover:text-[#3B2818] transition">
-          Enquire for Ages 14&ndash;18 &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Level Check & Speaking Timer Banner -->
-  <section id="interactive-tools" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-    <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 shadow-sm">
-      <div class="grid lg:grid-cols-12 gap-6 items-center">
-        <!-- Intro Text -->
-        <div class="lg:col-span-4 space-y-2">
-          <div class="flex items-center gap-2.5 text-[#3B2818]">
-            <span class="text-xl text-[#8E4A1D]">&#127911;</span>
-            <h2 class="text-xl font-extrabold">Try Our Quick Level Check &amp; Speaking Timer</h2>
-          </div>
-          <p class="text-xs sm:text-sm text-[#6B543E] leading-relaxed">
-            Test your listening and speaking readiness right now—built on our Human to Human coaching approach.
-          </p>
-        </div>
-
-        <!-- Card A: Quick Level Check Trigger -->
-        <div class="lg:col-span-4 bg-[#3B2818] text-[#FAF4E3] rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-center gap-2 font-bold text-base">
-            <span class="text-[#D69422]">&#128266;</span>
-            <span>Quick Level Check</span>
-          </div>
-          <button id="toggle-quiz-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#6B543E] hover:bg-[#8E4A1D] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
-            <span>&#9654;</span> Play Audio &amp; Start Check
-          </button>
-        </div>
-
-        <!-- Card B: 60s Speech Timer -->
-        <div class="lg:col-span-4 bg-[#C59B38] text-white rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 font-bold text-base">
-              <span>&#9201;</span>
-              <span>Start Speech Timer</span>
-            </div>
-            <span id="hero-timer-display" class="font-mono text-lg font-extrabold bg-[#3B2818]/25 px-2.5 py-0.5 rounded-lg">01:00</span>
-          </div>
-          <div class="flex gap-2">
-            <button id="hero-timer-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-[#6B543E] hover:bg-[#3B2818] text-white text-xs sm:text-sm font-bold transition">
-              Start 60s Speech Timer
-            </button>
-            <button id="hero-timer-reset" type="button" class="py-2.5 px-3 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition" title="Reset Timer">
-              &#8635;
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Expandable Interactive Level Check & Topic Panel -->
-      <div id="interactive-drawer" class="hidden mt-6 pt-6 border-t border-[#E5DEC9] grid md:grid-cols-2 gap-6">
-        <!-- Mini Audio + Grammar Level Check -->
-        <div class="bg-[#FAF4E3] rounded-xl border border-[#E5DEC9] p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#7B8932]">2-Minute Placement Check</span>
-            <button id="speak-sample-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">
-              &#128266; Listen to Prompt
-            </button>
-          </div>
-          <p id="quiz-question" class="text-sm font-bold text-[#3B2818]">
-            1. Listen to the sentence and choose the best response: "Could you tell me why public speaking is important?"
-          </p>
-          <div id="quiz-options" class="space-y-2 text-xs">
-            <button type="button" data-level="Junior Explorers (Ages 6–9)" class="quiz-opt w-full text-left p-3 rounded-lg bg-white border border-[#E5DEC9] hover:border-[#D69422] font-medium transition">
-              A) Because I like to talk with my friends.
-            </button>
-            <button type="button" data-level="Rising Speakers (Ages 10–13)" class="quiz-opt w-full text-left p-3 rounded-lg bg-white border border-[#E5DEC9] hover:border-[#D69422] font-medium transition">
-              B) It helps us share ideas clearly and build confidence in front of others.
-            </button>
-            <button type="button" data-level="Teen Achievers (Ages 14–18)" class="quiz-opt w-full text-left p-3 rounded-lg bg-white border border-[#E5DEC9] hover:border-[#D69422] font-medium transition">
-              C) Effective public speaking bridges ideas and action, empowering leaders to persuade and inspire diverse audiences.
-            </button>
-          </div>
-          <div id="quiz-result" class="hidden p-3.5 rounded-lg bg-white border border-[#7B8932] text-xs text-[#3B2818]"></div>
-        </div>
-
-        <!-- Random Public Speaking Topic Generator -->
-        <div class="bg-[#3B2818] text-[#FAF4E3] rounded-xl p-5 flex flex-col justify-between space-y-4">
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1: Junior Explorers -->
+        <article class="bg-white rounded-2xl border border-[#E5DEC9] border-t-[6px] border-t-[#5C6924] p-6 shadow-sm flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#D69422]">Impromptu Topic Generator</span>
-            <h3 class="mt-1 text-base font-bold">Speak for 60 seconds on this topic:</h3>
-            <p id="speech-topic-text" class="mt-3 p-4 rounded-xl bg-[#2B1C10] border border-[#D69422]/30 text-sm font-semibold text-[#D69422]">
-              "Describe a skill you learned recently and how it changed your confidence."
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#5C6924] bg-[#7B8932]/15 px-2.5 py-1 rounded-full">Foundation Track</span>
+            <h3 class="mt-3 text-xl font-extrabold text-[#3B2818]">Junior Explorers (Ages 6&ndash;9)</h3>
+            <p class="mt-2.5 text-sm text-[#5C4532] leading-relaxed">
+              Phonics, clear pronunciation, everyday vocabulary, and playful storytelling games that help young beginners speak without hesitation.
             </p>
+            <ul class="mt-4 space-y-2 text-xs font-medium text-[#3B2818]">
+              <li>&#10003; Interactive phonics &amp; sound building</li>
+              <li>&#10003; Show-and-tell confidence exercises</li>
+              <li>&#10003; Visual flashcards &amp; guided reading</li>
+            </ul>
           </div>
-          <div class="flex items-center justify-between gap-3">
-            <button id="new-topic-btn" type="button" class="px-4 py-2 rounded-lg bg-[#8E4A1D] hover:bg-[#D69422] text-white text-xs font-bold transition">
-              &#127922; New Speech Topic
-            </button>
-            <span class="text-[11px] text-[#E5DEC9]">Tip: Structure as Hook &rarr; 2 Points &rarr; Conclusion</span>
+          <button type="button" onclick="selectTrack('Junior Explorers (Ages 6–9)')" class="mt-6 w-full py-2.5 rounded-xl bg-[#FAF4E3] hover:bg-[#5C6924] hover:text-white text-[#3B2818] border border-[#E5DEC9] text-xs font-bold transition">
+            Book Junior Trial &rarr;
+          </button>
+        </article>
+
+        <!-- Card 2: Rising Speakers (Most Popular) -->
+        <article class="relative bg-white rounded-2xl border-2 border-[#D69422] border-t-[6px] border-t-[#D69422] p-6 shadow-md flex flex-col justify-between">
+          <span class="absolute -top-3.5 right-5 px-3 py-0.5 rounded-full bg-[#D69422] text-[#3B2818] text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+            Most Popular
+          </span>
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/20 px-2.5 py-1 rounded-full">Core Fluency &amp; Speech</span>
+            <h3 class="mt-3 text-xl font-extrabold text-[#3B2818]">Rising Speakers (Ages 10&ndash;13)</h3>
+            <p class="mt-2.5 text-sm text-[#5C4532] leading-relaxed">
+              Structured grammar, active conversation, and persuasive public speaking designed to turn quiet students into expressive communicators.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs font-medium text-[#3B2818]">
+              <li>&#10003; Impromptu speaking &amp; speech structure</li>
+              <li>&#10003; Reading comprehension &amp; active debate</li>
+              <li>&#10003; Weekly synced study materials</li>
+            </ul>
           </div>
-        </div>
+          <button type="button" onclick="selectTrack('Rising Speakers (Ages 10–13)')" class="mt-6 w-full py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold transition">
+            Book Rising Trial &rarr;
+          </button>
+        </article>
+
+        <!-- Card 3: Teen Achievers -->
+        <article class="bg-white rounded-2xl border border-[#E5DEC9] border-t-[6px] border-t-[#8E4A1D] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#8E4A1D]/15 px-2.5 py-1 rounded-full">Academic &amp; Leadership</span>
+            <h3 class="mt-3 text-xl font-extrabold text-[#3B2818]">Teen Achievers (Ages 14&ndash;18)</h3>
+            <p class="mt-2.5 text-sm text-[#5C4532] leading-relaxed">
+              Advanced presentation skills, critical thinking, essay writing, and global exam readiness (IELTS, TOEFL &amp; Cambridge speaking).
+            </p>
+            <ul class="mt-4 space-y-2 text-xs font-medium text-[#3B2818]">
+              <li>&#10003; Keynote-style presentations &amp; rhetoric</li>
+              <li>&#10003; Interview &amp; university prep coaching</li>
+              <li>&#10003; Academic writing &amp; fluency mastery</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectTrack('Teen Achievers (Ages 14–18)')" class="mt-6 w-full py-2.5 rounded-xl bg-[#FAF4E3] hover:bg-[#8E4A1D] hover:text-white text-[#3B2818] border border-[#E5DEC9] text-xs font-bold transition">
+            Book Teen Trial &rarr;
+          </button>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Why Us ("Human to Human") -->
-  <section id="why-us" class="border-y border-[#E5DEC9] bg-[#F5EEDB]/70 py-14">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#7B8932]">Our Philosophy</span>
-        <h2 class="serif-heading mt-1 text-3xl font-bold text-[#3B2818]">Why Parents &amp; Learners Choose Integral Edu</h2>
-        <p class="mt-2 text-sm text-[#6B543E]">
-          We believe real fluency happens through genuine human connection—not robotic memorisation.
-        </p>
-      </div>
-
-      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <span class="text-2xl">&#129309;</span>
-          <h3 class="mt-3 font-bold text-[#3B2818]">Human to Human</h3>
-          <p class="mt-1.5 text-xs text-[#6B543E] leading-relaxed">Warm, patient educators who mentor every learner individually and build real trust.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <span class="text-2xl">&#127908;</span>
-          <h3 class="mt-3 font-bold text-[#3B2818]">Public Speaking Focus</h3>
-          <p class="mt-1.5 text-xs text-[#6B543E] leading-relaxed">Every lesson includes structured speaking, vocal clarity, and confident body language.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <span class="text-2xl">&#128218;</span>
-          <h3 class="mt-3 font-bold text-[#3B2818]">Synced Study Portal</h3>
-          <p class="mt-1.5 text-xs text-[#6B543E] leading-relaxed">Students log in anytime to download worksheets, audio drills, and speech prompts.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <span class="text-2xl">&#127759;</span>
-          <h3 class="mt-3 font-bold text-[#3B2818]">Cross-Time-Zone Ready</h3>
-          <p class="mt-1.5 text-xs text-[#6B543E] leading-relaxed">Flexible after-school and weekend slots tailored for learners in Vietnam, China, Korea, Japan &amp; South Africa.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact & Free Trial Booking -->
-  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <!-- Left: Direct Channels & Socials -->
-      <div class="lg:col-span-5 space-y-5">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#8E4A1D]">Connect With Us</span>
-        <h2 class="serif-heading text-3xl font-bold text-[#3B2818]">Start Your Child&rsquo;s Speaking Journey</h2>
-        <p class="text-sm text-[#6B543E] leading-relaxed">
-          Reach out directly on WhatsApp, Zalo, or email—or request a complimentary 1-on-1 level assessment and trial class.
-        </p>
-
-        <div class="space-y-3 pt-1 text-sm">
-          <!-- South Africa Phone / WhatsApp -->
-          <a href="https://wa.me/27728141986" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#7B8932] transition">
-            <div>
-              <span class="block text-xs font-bold uppercase text-[#7B8932]">South Africa (Phone / WhatsApp)</span>
-              <span class="font-bold text-[#3B2818]">+27 72 814 1986</span>
+    <!-- Interactive Level Check & 60s Speaking Challenge (Visible Immediately) -->
+    <section id="interactive-lab" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Left: 3-Question Audio English Level Check -->
+        <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#5C6924]">Free 2-Minute Placement Check</span>
+              <span id="q-progress" class="text-xs font-bold text-[#8E4A1D] bg-[#FAF4E3] px-2.5 py-1 rounded-full border border-[#E5DEC9]">Question 1 of 3</span>
             </div>
-            <span class="text-xs font-bold text-[#7B8932]">Chat &rarr;</span>
-          </a>
+            <h2 class="mt-2 text-2xl font-extrabold text-[#3B2818]">&#127911; Audio English Level Check</h2>
+            <p class="mt-1 text-xs text-[#5C4532]">Press Play Audio, listen carefully, and select the best answer for an instant track recommendation.</p>
 
-          <!-- Vietnam Zalo -->
-          <a href="https://zalo.me/84918506362" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#D69422] transition">
-            <div>
-              <span class="block text-xs font-bold uppercase text-[#8E4A1D]">Vietnam (Zalo Only)</span>
-              <span class="font-bold text-[#3B2818]">+84 91 850 6362</span>
+            <!-- Active Quiz View -->
+            <div id="quiz-active" class="mt-5 space-y-4">
+              <div class="p-4 rounded-xl bg-[#FAF4E3] border border-[#E5DEC9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p id="q-prompt" class="text-sm font-bold text-[#3B2818]">How does Maya usually get to school?</p>
+                <button id="play-audio-btn" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-[#3B2818] hover:bg-[#8E4A1D] text-[#FAF4E3] text-xs font-bold transition">
+                  &#128266; Play Audio
+                </button>
+              </div>
+              <div id="q-options" class="grid gap-2.5"></div>
             </div>
-            <span class="text-xs font-bold text-[#D69422]">Open Zalo &rarr;</span>
-          </a>
 
-          <!-- Email -->
-          <a href="mailto:trinitybotha@outlook.com" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#8E4A1D] transition">
-            <div>
-              <span class="block text-xs font-bold uppercase text-[#6B543E]">Email</span>
-              <span class="font-bold text-[#3B2818]">trinitybotha@outlook.com</span>
+            <!-- Quiz Result View -->
+            <div id="quiz-result" class="hidden mt-5 p-5 rounded-xl bg-[#FAF4E3] border-2 border-[#5C6924] space-y-3">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#5C6924]">Recommended Starting Level</p>
+              <h3 id="result-headline" class="text-xl font-extrabold text-[#3B2818]"></h3>
+              <p id="result-desc" class="text-xs text-[#5C4532] leading-relaxed"></p>
+              <div class="pt-2 flex flex-wrap gap-2.5">
+                <button id="use-result-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold transition">
+                  Book Trial with This Result &rarr;
+                </button>
+                <button id="reset-quiz-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-[#E5DEC9] hover:bg-[#F5EEDB] text-[#3B2818] text-xs font-bold transition">
+                  Try Again
+                </button>
+              </div>
             </div>
-            <span class="text-xs font-bold text-[#8E4A1D]">Email &rarr;</span>
-          </a>
+          </div>
         </div>
 
-        <!-- Social Platform Links -->
-        <div class="pt-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#6B543E] mb-2.5">Follow Integral Edu</p>
-          <div class="flex flex-wrap gap-2.5 text-xs font-bold">
-            <a href="https://www.facebook.com/search/top?q=Integral%20Edu" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">
-              Facebook &bull; Integral Edu
-            </a>
-            <a href="https://www.instagram.com/integral_edu__/" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">
-              Instagram &bull; @integral_edu__
-            </a>
-            <a href="https://www.linkedin.com/search/results/all/?keywords=Integral%20Edu" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">
-              LinkedIn &bull; Integral Edu
-            </a>
+        <!-- Right: 60-Second Public Speaking Timer & Topic Generator -->
+        <div class="bg-[#3B2818] text-[#FAF4E3] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#D69422]">Impromptu Speaking Practice</span>
+            <h2 class="mt-2 text-2xl font-extrabold">&#127908; 60-Second Speech Challenge</h2>
+            <p class="mt-1 text-xs text-[#E5DEC9]">Choose an age group, generate a topic, and speak smoothly for 60 seconds using <strong>Hook &rarr; 2 Points &rarr; Conclusion</strong>.</p>
+
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <select id="topic-age-select" aria-label="Select age group for speech topic" class="px-3.5 py-2.5 rounded-xl bg-[#2B1C10] border border-[#D69422]/40 text-xs font-bold text-[#FAF4E3] outline-none">
+                <option value="junior">Ages 6&ndash;9 (Junior)</option>
+                <option value="rising" selected>Ages 10&ndash;13 (Rising)</option>
+                <option value="teen">Ages 14&ndash;18 (Teen)</option>
+              </select>
+              <button id="new-topic-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#E5A93B] text-[#3B2818] text-xs font-extrabold transition">
+                &#127922; New Speech Topic
+              </button>
+            </div>
+
+            <div class="mt-4 p-5 rounded-xl bg-[#2B1C10] border border-[#D69422]/30 min-h-[5.5rem] flex items-center">
+              <p id="speech-topic-text" class="text-sm sm:text-base font-bold text-[#F3D185]">
+                "If you could invent a new school subject, what would it be and why?"
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#5A3E28] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-[#E5DEC9]/80">Speech Timer</p>
+              <p id="timer-display" class="font-mono text-3xl font-extrabold text-[#D69422]">01:00</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="timer-start-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">
+                Start 60s
+              </button>
+              <button id="timer-reset-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-[#FAF4E3] text-xs font-bold transition">
+                Reset
+              </button>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Right: Book Free Trial Form -->
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 shadow-sm">
-        <h3 class="text-xl font-extrabold text-[#3B2818]">Book a Free Trial Class</h3>
-        <p class="mt-1 text-xs text-[#6B543E]">Fill in your details below and we will confirm your trial slot via WhatsApp, Zalo, or email.</p>
+    <!-- Why Us ("Human to Human") & Educator Trust -->
+    <section id="why-us" class="border-y border-[#E5DEC9] bg-[#F5EEDB]/75 py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#5C6924]">Our Philosophy</span>
+          <h2 class="serif-heading mt-1 text-3xl font-bold text-[#3B2818]">Why Families Choose Integral Edu</h2>
+          <p class="mt-2 text-sm text-[#5C4532]">
+            Real fluency comes from genuine human connection&mdash;not passive videos or robotic memorisation.
+          </p>
+        </div>
 
-        <form id="trial-form" class="mt-5 grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Parent / Guardian Name</label>
-            <input id="trial-parent" type="text" required placeholder="e.g., Mrs. Nguyen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+            <span class="text-2xl" aria-hidden="true">&#129309;</span>
+            <h3 class="mt-3 font-extrabold text-[#3B2818]">Human to Human</h3>
+            <p class="mt-1.5 text-xs text-[#5C4532] leading-relaxed">Warm, patient educators who mentor every learner personally and build lasting confidence.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Student Name &amp; Age</label>
-            <input id="trial-student" type="text" required placeholder="e.g., Minh, Age 11" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+            <span class="text-2xl" aria-hidden="true">&#127908;</span>
+            <h3 class="mt-3 font-extrabold text-[#3B2818]">Public Speaking Built In</h3>
+            <p class="mt-1.5 text-xs text-[#5C4532] leading-relaxed">Every lesson trains vocal clarity, structured thinking, and calm stage presence.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Age Track</label>
-            <select id="trial-track" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm bg-white outline-none focus:ring-2 focus:ring-[#D69422]">
-              <option value="Junior Explorers (Ages 6–9)">Junior Explorers (Ages 6&ndash;9)</option>
-              <option value="Rising Speakers (Ages 10–13)" selected>Rising Speakers (Ages 10&ndash;13)</option>
-              <option value="Teen Achievers (Ages 14–18)">Teen Achievers (Ages 14&ndash;18)</option>
-            </select>
+          <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+            <span class="text-2xl" aria-hidden="true">&#128218;</span>
+            <h3 class="mt-3 font-extrabold text-[#3B2818]">Synced Study Portal</h3>
+            <p class="mt-1.5 text-xs text-[#5C4532] leading-relaxed">Students log in anytime to access teacher-uploaded worksheets, audio drills, and prompts.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">WhatsApp / Zalo / Email</label>
-            <input id="trial-contact" type="text" required placeholder="+84 ... or parent@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
+            <span class="text-2xl" aria-hidden="true">&#127759;</span>
+            <h3 class="mt-3 font-extrabold text-[#3B2818]">Asia &amp; SA Time-Zone Ready</h3>
+            <p class="mt-1.5 text-xs text-[#5C4532] leading-relaxed">Flexible after-school and weekend lessons for families in Vietnam, Asia, and South Africa.</p>
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Learning Goals (Optional)</label>
-            <textarea id="trial-notes" rows="2" placeholder="e.g., Build confidence in public speaking, school presentation prep..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]"></textarea>
-          </div>
-          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="submit" class="px-6 py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
-              Send Trial Request &rarr;
-            </button>
-            <span class="text-[11px] text-[#6B543E]">Opens your email client addressed to trinitybotha@outlook.com</span>
-          </div>
-        </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
+    <!-- Contact & Supabase Free Trial Booking -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Direct Contact Channels -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#8E4A1D]">Connect With Us</span>
+          <h2 class="serif-heading text-3xl font-bold text-[#3B2818]">Start Your Child&rsquo;s Speaking Journey</h2>
+          <p class="text-sm text-[#5C4532] leading-relaxed">
+            Book a complimentary 25-minute trial lesson using the form, or reach us directly on WhatsApp, Zalo, or email.
+          </p>
+
+          <div class="space-y-3 pt-1 text-sm">
+            <!-- South Africa Phone / WhatsApp -->
+            <a href="https://wa.me/27728141986?text=Hi%20Integral%20Edu%2C%20I%27d%20like%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#5C6924] transition">
+              <div>
+                <span class="block text-xs font-bold uppercase text-[#5C6924]">South Africa (Phone / WhatsApp)</span>
+                <span class="font-bold text-[#3B2818]">+27 72 814 1986</span>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-[#5C6924] text-white text-xs font-bold">WhatsApp</span>
+            </a>
+
+            <!-- Vietnam Zalo -->
+            <a href="https://zalo.me/84918506362" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#8E4A1D] transition">
+              <div>
+                <span class="block text-xs font-bold uppercase text-[#8E4A1D]">Vietnam (Zalo Only)</span>
+                <span class="font-bold text-[#3B2818]">+84 91 850 6362</span>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-[#8E4A1D] text-white text-xs font-bold">Open Zalo</span>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:trinitybotha@outlook.com" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#3B2818] transition">
+              <div>
+                <span class="block text-xs font-bold uppercase text-[#6B543E]">Email</span>
+                <span class="font-bold text-[#3B2818]">trinitybotha@outlook.com</span>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-[#FAF4E3] text-[#3B2818] text-xs font-bold border border-[#E5DEC9]">Email</span>
+            </a>
+          </div>
+
+          <!-- Social Links (Replace Facebook & LinkedIn hrefs with your exact direct page URLs) -->
+          <div class="pt-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#5C4532] mb-2.5">Follow Integral Edu</p>
+            <div class="flex flex-wrap gap-2.5 text-xs font-bold">
+              <a href="https://www.instagram.com/integral_edu__/" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">
+                Instagram &bull; @integral_edu__
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener" title="Replace with exact Integral Edu Facebook Page URL" class="px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">
+                Facebook &bull; Integral Edu
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="Replace with exact Integral Edu LinkedIn Page URL" class="px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">
+                LinkedIn &bull; Integral Edu
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Supabase-Wired Free Trial Form -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 shadow-sm">
+          <h3 class="text-xl font-extrabold text-[#3B2818]">Book a Free 25-Min Trial Class</h3>
+          <p class="mt-1 text-xs text-[#5C4532]">Submit your request below—we save it directly and follow up via your preferred channel.</p>
+
+          <form id="trial-form" class="mt-5 grid sm:grid-cols-2 gap-4">
+            <input id="trial-level-result" type="hidden" value="" />
+
+            <div>
+              <label for="trial-parent" class="block text-xs font-bold text-[#3B2818] mb-1">Parent / Guardian Name *</label>
+              <input id="trial-parent" type="text" required placeholder="e.g., Mrs. Nguyen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+            </div>
+            <div>
+              <label for="trial-student" class="block text-xs font-bold text-[#3B2818] mb-1">Student Name &amp; Age *</label>
+              <input id="trial-student" type="text" required placeholder="e.g., Minh, Age 11" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+            </div>
+            <div>
+              <label for="trial-track" class="block text-xs font-bold text-[#3B2818] mb-1">Age Track</label>
+              <select id="trial-track" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm bg-white outline-none focus:ring-2 focus:ring-[#D69422]">
+                <option value="Junior Explorers (Ages 6–9)">Junior Explorers (Ages 6&ndash;9)</option>
+                <option value="Rising Speakers (Ages 10–13)" selected>Rising Speakers (Ages 10&ndash;13)</option>
+                <option value="Teen Achievers (Ages 14–18)">Teen Achievers (Ages 14&ndash;18)</option>
+              </select>
+            </div>
+            <div>
+              <label for="trial-contact" class="block text-xs font-bold text-[#3B2818] mb-1">WhatsApp / Zalo / Email *</label>
+              <input id="trial-contact" type="text" required placeholder="+84 ... or parent@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="trial-notes" class="block text-xs font-bold text-[#3B2818] mb-1">Goals &amp; Preferred Time Zone (Optional)</label>
+              <textarea id="trial-notes" rows="2" placeholder="e.g., Build confidence in public speaking, GMT+7 weekday evenings..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]"></textarea>
+            </div>
+
+            <div class="sm:col-span-2 pt-1 space-y-3">
+              <button id="trial-submit-btn" type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm shadow-sm transition">
+                Request Free Trial Class &rarr;
+              </button>
+              <p id="trial-error" class="hidden text-xs font-semibold text-red-700"></p>
+            </div>
+          </form>
+
+          <!-- Instant Success Confirmation Box -->
+          <div id="trial-success" class="hidden mt-5 p-5 rounded-xl bg-[#FAF4E3] border-2 border-[#5C6924] space-y-3">
+            <p class="text-sm font-extrabold text-[#3B2818]">&#10003; Trial Request Received!</p>
+            <p class="text-xs text-[#5C4532] leading-relaxed">
+              Thank you! Your request has been saved to our academy desk. Want to confirm your slot even faster? Tap below to message us right now:
+            </p>
+            <div class="flex flex-wrap gap-2.5 text-xs font-bold">
+              <a id="wa-confirm-link" href="https://wa.me/27728141986" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white transition">
+                Message on WhatsApp (SA)
+              </a>
+              <a href="https://zalo.me/84918506362" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#8E4A1D] hover:bg-[#3B2818] text-white transition">
+                Message on Zalo (VN)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Public Footer (Admin link removed for security) -->
   <footer class="border-t border-[#E5DEC9] bg-[#F5EEDB] text-xs text-[#523A20]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="https://www.facebook.com/search/top?q=Integral%20Edu" target="_blank" rel="noopener" class="hover:text-[#D69422] font-semibold">Facebook</a>
-        <a href="https://www.instagram.com/integral_edu__/" target="_blank" rel="noopener" class="hover:text-[#D69422] font-semibold">Instagram</a>
-        <a href="https://www.linkedin.com/search/results/all/?keywords=Integral%20Edu" target="_blank" rel="noopener" class="hover:text-[#D69422] font-semibold">LinkedIn</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+        <a href="student.html" class="hover:text-[#8E4A1D] font-bold">Student Portal</a>
+        <a href="educator.html" class="hover:text-[#8E4A1D] font-bold">Educator Portal</a>
         <span>&bull;</span>
-        <a href="tel:+27728141986" class="hover:text-[#D69422]">+27 72 814 1986</a>
+        <a href="tel:+27728141986" class="hover:text-[#8E4A1D]">+27 72 814 1986</a>
         <span>&bull;</span>
-        <a href="mailto:trinitybotha@outlook.com" class="hover:text-[#D69422]">trinitybotha@outlook.com</a>
+        <a href="mailto:trinitybotha@outlook.com" class="hover:text-[#8E4A1D]">trinitybotha@outlook.com</a>
       </div>
-
-      <div class="flex items-center gap-4">
-        <a href="admin.html" class="text-[#6B543E] hover:text-[#3B2818]">Admin</a>
-        <span class="font-bold tracking-[0.12em] text-[#3B2818]">INTEGRAL EDU | <span class="font-normal">Human to Human</span></span>
+      <div class="font-bold tracking-[0.12em] text-[#3B2818]">
+        &copy; <span id="year"></span> INTEGRAL EDU | <span class="font-normal">Human to Human</span>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Scripts -->
+  <!-- Floating Quick-Chat Widget (WhatsApp + Zalo) -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+    <div id="chat-popover" class="hidden bg-white border border-[#E5DEC9] rounded-2xl shadow-xl p-3.5 w-64 space-y-2">
+      <div class="flex items-center justify-between border-b border-[#E5DEC9] pb-2">
+        <span class="text-xs font-extrabold text-[#3B2818]">Chat Human to Human</span>
+        <button id="chat-close-btn" type="button" aria-label="Close chat options" class="text-[#6B543E] hover:text-[#3B2818] font-bold text-base leading-none">&times;</button>
+      </div>
+      <a href="https://wa.me/27728141986?text=Hi%20Integral%20Edu%2C%20I%20have%20a%20question%20about%20classes." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">
+        WhatsApp (+27 72 814 1986)
+      </a>
+      <a href="https://zalo.me/84918506362" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-[#8E4A1D] hover:bg-[#3B2818] text-white text-xs font-bold transition">
+        Zalo Vietnam (+84 91 850 6362)
+      </a>
+    </div>
+    <button id="chat-toggle-btn" type="button" aria-label="Chat on WhatsApp or Zalo" class="px-4 py-3 rounded-full bg-[#3B2818] hover:bg-[#8E4A1D] text-[#FAF4E3] border border-[#D69422]/60 shadow-lg text-xs font-extrabold flex items-center gap-2 transition">
+      <span aria-hidden="true">&#128172;</span>
+      <span>Chat with Us</span>
+    </button>
+  </div>
+
   <script>
-    // 1. Toggle Level Check & Speech Drawer
-    const drawer = document.getElementById('interactive-drawer');
-    document.getElementById('toggle-quiz-btn').addEventListener('click', () => {
-      drawer.classList.toggle('hidden');
-      speakPrompt("Could you tell me why public speaking is important?");
+    // Supabase Init
+    const SUPABASE_URL = 'https://tpcvwiliwkgzttwmpeti.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_aIjYplwxnBcqhcNuZmNXPw_YyMi9q_M';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Mobile Navigation Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
     });
-
-    function speakPrompt(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = 0.95;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    document.getElementById('speak-sample-btn').addEventListener('click', () => {
-      speakPrompt("Could you tell me why public speaking is important?");
-    });
-
-    // 2. Level Check Answer Selection
-    document.querySelectorAll('.quiz-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const track = btn.getAttribute('data-level');
-        const res = document.getElementById('quiz-result');
-        res.innerHTML = `<strong>Recommended Track:</strong> ${track}. <a href="#contact" class="underline font-bold text-[#8E4A1D] ml-1">Book a free trial in this track &rarr;</a>`;
-        res.classList.remove('hidden');
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
       });
     });
 
-    // 3. 60-Second Speech Timer
+    // 2. Floating Chat Popover
+    const chatPopover = document.getElementById('chat-popover');
+    document.getElementById('chat-toggle-btn').addEventListener('click', () => {
+      chatPopover.classList.toggle('hidden');
+    });
+    document.getElementById('chat-close-btn').addEventListener('click', () => {
+      chatPopover.classList.add('hidden');
+    });
+
+    // 3. Course Card -> Pre-select Track & Scroll to Form
+    window.selectTrack = (trackName) => {
+      document.getElementById('trial-track').value = trackName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('trial-parent').focus(), 450);
+    };
+
+    // 4. 3-Question Audio English Level Check
+    const questions = [
+      {
+        audio: "Hello! My name is Maya, and I usually walk to school with my brother.",
+        prompt: "How does Maya usually get to school?",
+        options: ["By bus", "She walks with her brother", "Her dad drives her"],
+        answer: 1
+      },
+      {
+        audio: "Although the presentation was challenging, speaking slowly helped the audience understand every point.",
+        prompt: "What helped the audience understand the presentation?",
+        options: ["Speaking slowly", "Using more slides", "Finishing early"],
+        answer: 0
+      },
+      {
+        audio: "If we had practiced our debate rebuttal yesterday, we would feel much more prepared today.",
+        prompt: "What does this sentence mean?",
+        options: ["They practiced yesterday and feel ready.", "They did not practice yesterday.", "The debate is cancelled."],
+        answer: 1
+      }
+    ];
+
+    let qIdx = 0;
+    let score = 0;
+    let recommendedTrack = 'Rising Speakers (Ages 10–13)';
+    let recommendedSummary = '';
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderQuestion() {
+      const q = questions[qIdx];
+      document.getElementById('q-progress').textContent = `Question ${qIdx + 1} of ${questions.length}`;
+      document.getElementById('q-prompt').textContent = q.prompt;
+      const box = document.getElementById('q-options');
+      box.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" onclick="answerQuestion(${idx})" class="w-full text-left px-4 py-3 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#D69422] hover:bg-[#FAF4E3] text-sm font-semibold text-[#3B2818] transition">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    document.getElementById('play-audio-btn').addEventListener('click', () => {
+      speakText(questions[qIdx].audio);
+    });
+
+    window.answerQuestion = (choice) => {
+      if (choice === questions[qIdx].answer) score++;
+      qIdx++;
+      if (qIdx < questions.length) {
+        renderQuestion();
+      } else {
+        document.getElementById('quiz-active').classList.add('hidden');
+        const res = document.getElementById('quiz-result');
+        const headline = document.getElementById('result-headline');
+        const desc = document.getElementById('result-desc');
+
+        if (score <= 1) {
+          recommendedTrack = 'Junior Explorers (Ages 6–9)';
+          recommendedSummary = `Score ${score}/3 — Foundation (A1)`;
+          headline.textContent = `Score: ${score}/3 — Foundation Level (A1)`;
+          desc.textContent = 'Great start! Our Junior Explorers or Foundation English track builds strong pronunciation, core grammar, and speaking confidence.';
+        } else if (score === 2) {
+          recommendedTrack = 'Rising Speakers (Ages 10–13)';
+          recommendedSummary = `Score ${score}/3 — Intermediate (A2–B1)`;
+          headline.textContent = `Score: ${score}/3 — Intermediate Level (A2–B1)`;
+          desc.textContent = 'Well done! You are ready for Rising Speakers to sharpen fluency and build structured 2–3 minute speeches.';
+        } else {
+          recommendedTrack = 'Teen Achievers (Ages 14–18)';
+          recommendedSummary = `Score ${score}/3 — Upper-Intermediate / Advanced (B2+)`;
+          headline.textContent = `Score: ${score}/3 — Advanced Ready (B2+)`;
+          desc.textContent = 'Impressive! Teen Achievers & Debate will sharpen your persuasive rhetoric, academic English, and interview poise.';
+        }
+        document.getElementById('q-progress').textContent = 'Completed';
+        res.classList.remove('hidden');
+      }
+    };
+
+    document.getElementById('use-result-btn').addEventListener('click', () => {
+      document.getElementById('trial-level-result').value = recommendedSummary;
+      selectTrack(recommendedTrack);
+    });
+
+    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+      qIdx = 0;
+      score = 0;
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuestion();
+    });
+
+    renderQuestion();
+
+    // 5. 60-Second Speech Timer & Age-Tailored Topics (Auto-reset bug fixed)
+    const speechTopics = {
+      junior: [
+        "Tell us about your favorite animal and why it is special!",
+        "If you had a superpower for one day, what would you do?",
+        "Describe your favorite meal to eat with your family."
+      ],
+      rising: [
+        "If you could invent a new school subject, what would it be and why?",
+        "Should students have less homework and more sports or arts?",
+        "Describe a book, movie, or game that taught you something important."
+      ],
+      teen: [
+        "Does social media bring people closer together or push them apart?",
+        "What is one skill every teenager should learn before turning 18?",
+        "If you could address world leaders for two minutes, what would you say?"
+      ]
+    };
+
+    document.getElementById('new-topic-btn').addEventListener('click', () => {
+      const group = document.getElementById('topic-age-select').value;
+      const list = speechTopics[group];
+      const topic = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('speech-topic-text').textContent = `"${topic}"`;
+    });
+
     let secondsLeft = 60;
     let timerInterval = null;
-    const timerDisplay = document.getElementById('hero-timer-display');
-    const timerBtn = document.getElementById('hero-timer-btn');
+    const timerDisplay = document.getElementById('timer-display');
+    const timerStartBtn = document.getElementById('timer-start-btn');
 
-    function updateTimerUI() {
+    function updateTimerDisplay() {
       const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
       const s = String(secondsLeft % 60).padStart(2, '0');
       timerDisplay.textContent = `${m}:${s}`;
     }
 
-    timerBtn.addEventListener('click', () => {
-      drawer.classList.remove('hidden');
+    timerStartBtn.addEventListener('click', () => {
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
-        timerBtn.textContent = 'Resume 60s Timer';
+        timerStartBtn.textContent = 'Resume';
         return;
       }
-      timerBtn.textContent = 'Pause Timer';
+      if (secondsLeft <= 0) {
+        secondsLeft = 60;
+        updateTimerDisplay();
+      }
+      timerStartBtn.textContent = 'Pause';
       timerInterval = setInterval(() => {
         if (secondsLeft > 0) {
           secondsLeft--;
-          updateTimerUI();
+          updateTimerDisplay();
         } else {
           clearInterval(timerInterval);
           timerInterval = null;
-          timerDisplay.textContent = 'DONE!';
-          timerBtn.textContent = 'Start 60s Speech Timer';
+          timerDisplay.textContent = 'Great Job!';
+          timerStartBtn.textContent = 'Start Again';
         }
       }, 1000);
     });
 
-    document.getElementById('hero-timer-reset').addEventListener('click', () => {
+    document.getElementById('timer-reset-btn').addEventListener('click', () => {
       clearInterval(timerInterval);
       timerInterval = null;
       secondsLeft = 60;
-      updateTimerUI();
-      timerBtn.textContent = 'Start 60s Speech Timer';
+      updateTimerDisplay();
+      timerStartBtn.textContent = 'Start 60s';
     });
 
-    // 4. Impromptu Speech Topics
-    const topics = [
-      "Describe a skill you learned recently and how it changed your confidence.",
-      "If you could invent one rule for every school in the world, what would it be?",
-      "Tell a story about a person who inspired you to try something new.",
-      "Why is listening just as important as speaking in a conversation?",
-      "If you could travel anywhere tomorrow, where would you go and why?"
-    ];
-
-    document.getElementById('new-topic-btn').addEventListener('click', () => {
-      const randomTopic = topics[Math.floor(Math.random() * topics.length)];
-      document.getElementById('speech-topic-text').textContent = `"${randomTopic}"`;
-    });
-
-    // 5. Trial Booking Form Handler
-    document.getElementById('trial-form').addEventListener('submit', (e) => {
+    // 6. Supabase Free Trial Form Submission
+    document.getElementById('trial-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const parent = document.getElementById('trial-parent').value.trim();
-      const student = document.getElementById('trial-student').value.trim();
+      const btn = document.getElementById('trial-submit-btn');
+      const errBox = document.getElementById('trial-error');
+      const successBox = document.getElementById('trial-success');
+
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const parentName = document.getElementById('trial-parent').value.trim();
+      const studentInfo = document.getElementById('trial-student').value.trim();
       const track = document.getElementById('trial-track').value;
-      const contact = document.getElementById('trial-contact').value.trim();
+      const contactDetail = document.getElementById('trial-contact').value.trim();
+      const levelResult = document.getElementById('trial-level-result').value.trim();
       const notes = document.getElementById('trial-notes').value.trim();
 
-      const subject = encodeURIComponent(`Free Trial Request: ${student} (${track})`);
-      const body = encodeURIComponent(
-        `Parent/Guardian: ${parent}\n` +
-        `Student: ${student}\n` +
-        `Recommended Track: ${track}\n` +
-        `Preferred Contact (WhatsApp/Zalo/Email): ${contact}\n` +
-        `Notes: ${notes || 'None'}`
-      );
-      window.location.href = `mailto:trinitybotha@outlook.com?subject=${subject}&body=${body}`;
+      const { error } = await db.from('trial_bookings').insert({
+        parent_name: parentName,
+        student_info: studentInfo,
+        contact_detail: contactDetail,
+        track: track,
+        level_check_result: levelResult || null,
+        notes: notes || null
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Request Free Trial Class →';
+
+      if (error) {
+        errBox.innerHTML = `Could not submit online right now. Please message us directly on <a href="https://wa.me/27728141986" target="_blank" class="underline">WhatsApp</a> or email <a href="mailto:trinitybotha@outlook.com" class="underline">trinitybotha@outlook.com</a>.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const waMsg = encodeURIComponent(`Hi Integral Edu! I just submitted a free trial request for ${studentInfo} (${track}). Parent: ${parentName}.`);
+      document.getElementById('wa-confirm-link').href = `https://wa.me/27728141986?text=${waMsg}`;
+      document.getElementById('trial-form').reset();
+      document.getElementById('trial-level-result').value = '';
+      successBox.classList.remove('hidden');
     });
   </script>
 </body>
