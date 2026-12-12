@@ -77,11 +77,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body {
+    html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    .serif-heading {
-      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
     }
   </style>
 </head>
@@ -109,8 +106,8 @@
 
       <!-- Desktop Portal & CTA Buttons -->
       <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-        <a href="educator.html" class="px-3 py-2 text-xs font-bold text-[#523A20] hover:text-[#8E4A1D] transition">
-          Educator Login
+        <a href="educator.html" class="px-4 py-2.5 rounded-xl bg-[#8E4A1D] hover:bg-[#703815] text-white text-xs font-bold shadow-sm transition">
+          Educator Portal
         </a>
         <a href="student.html" class="px-4 py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold shadow-sm transition">
           Student Portal
@@ -142,11 +139,11 @@
         <a href="#contact" class="mobile-nav-link py-1.5 hover:text-[#8E4A1D]">Book Free Trial &amp; Contact</a>
       </div>
       <div class="pt-3 border-t border-[#E5DEC9] grid grid-cols-2 gap-2.5">
-        <a href="student.html" class="text-center py-2.5 rounded-xl bg-[#5C6924] text-white text-xs font-bold">
-          Student Portal
+        <a href="educator.html" class="text-center py-2.5 rounded-xl bg-[#8E4A1D] hover:bg-[#703815] text-white text-xs font-bold shadow-sm transition">
+          Educator Portal
         </a>
-        <a href="educator.html" class="text-center py-2.5 rounded-xl bg-[#3B2818] text-[#FAF4E3] text-xs font-bold">
-          Educator Login
+        <a href="student.html" class="text-center py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold shadow-sm transition">
+          Student Portal
         </a>
       </div>
     </div>
@@ -170,7 +167,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full bg-[#3B2818] text-[#FAF4E3] text-xs font-bold tracking-wider uppercase">
             Live Online Academy &bull; Ages 6&ndash;18
           </span>
-          <h1 class="serif-heading text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#3B2818] leading-[1.12]">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-[#3B2818] leading-[1.12]">
             Speak English Fluently.<br />
             Present with Confidence.
           </h1>
@@ -229,7 +226,7 @@
     <section id="courses" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-extrabold uppercase tracking-widest text-[#8E4A1D]">Structured Pathways</span>
-        <h2 class="serif-heading mt-1.5 text-3xl font-bold text-[#3B2818]">Courses Tailored by Age &amp; Confidence Level</h2>
+        <h2 class="mt-1.5 text-3xl font-extrabold tracking-tight text-[#3B2818]">Courses Tailored by Age &amp; Confidence Level</h2>
         <p class="mt-2 text-sm text-[#5C4532]">Click any track below to pre-select it in our free trial request form.</p>
       </div>
 
@@ -360,7 +357,7 @@
           <div class="mt-6 pt-4 border-t border-[#5A3E28] flex flex-wrap items-center justify-between gap-4">
             <div>
               <p class="text-[11px] uppercase tracking-wider text-[#E5DEC9]/80">Speech Timer</p>
-              <p id="timer-display" class="font-mono text-3xl font-extrabold text-[#D69422]">01:00</p>
+              <p id="timer-display" class="tabular-nums text-3xl font-extrabold text-[#D69422]">01:00</p>
             </div>
             <div class="flex gap-2">
               <button id="timer-start-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">
@@ -380,7 +377,7 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <span class="text-xs font-extrabold uppercase tracking-widest text-[#5C6924]">Our Philosophy</span>
-          <h2 class="serif-heading mt-1 text-3xl font-bold text-[#3B2818]">Why Families Choose Integral Edu</h2>
+          <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-[#3B2818]">Why Families Choose Integral Edu</h2>
           <p class="mt-2 text-sm text-[#5C4532]">
             Real fluency comes from genuine human connection&mdash;not passive videos or robotic memorisation.
           </p>
@@ -416,7 +413,7 @@
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-5">
           <span class="text-xs font-extrabold uppercase tracking-widest text-[#8E4A1D]">Connect With Us</span>
-          <h2 class="serif-heading text-3xl font-bold text-[#3B2818]">Start Your Child&rsquo;s Speaking Journey</h2>
+          <h2 class="text-3xl font-extrabold tracking-tight text-[#3B2818]">Start Your Child&rsquo;s Speaking Journey</h2>
           <p class="text-sm text-[#5C4532] leading-relaxed">
             Book a complimentary 25-minute trial lesson using the form, or reach us directly on WhatsApp, Zalo, or email.
           </p>
