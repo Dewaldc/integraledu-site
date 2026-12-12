@@ -40,7 +40,7 @@
   <main id="auth-section" class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
       <div class="text-center">
-        <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
+        <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto rounded-2xl object-contain bg-[#FAF4E3] p-1 mb-3" />
         <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/20 px-3 py-1 rounded-full">Authorized Staff Only</span>
         <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Educator Sign In</h1>
         <p class="mt-1 text-sm text-[#5C4532]">Sign in with your Integral Edu staff credentials to log hours, sync study materials, and manage live class links.</p>
@@ -133,7 +133,7 @@
           </div>
           <div class="lg:col-span-2">
             <label for="log-student" class="block text-xs font-bold text-[#6B543E] mb-1">Student / Group Name</label>
-            <input id="log-student" type="text" required placeholder="e.g., Leo (Ages 10–13) Public Speaking" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
+            <input id="log-student" type="text" required placeholder="e.g., Leo (Ages 10–13) or Mr. Tran (Business English)" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
             <label for="log-hours" class="block text-xs font-bold text-[#6B543E] mb-1">Hours</label>
@@ -192,22 +192,26 @@
         <form id="material-form" class="mt-5 grid sm:grid-cols-2 gap-4">
           <div>
             <label for="mat-title" class="block text-xs font-bold text-[#3B2818] mb-1">Material Title *</label>
-            <input id="mat-title" type="text" required placeholder="e.g., Week 4: Impromptu Speech Prompts" class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
+            <input id="mat-title" type="text" required placeholder="e.g., Week 4: Executive Negotiation Phrases or Impromptu Prompts" class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="mat-age" class="block text-xs font-bold text-[#3B2818] mb-1">Age Group</label>
               <select id="mat-age" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white">
-                <option value="Ages 6–9">Ages 6–9</option>
-                <option value="Ages 10–13" selected>Ages 10–13</option>
-                <option value="Ages 14–18">Ages 14–18</option>
-                <option value="All Ages">All Ages</option>
+                <option value="Ages 6–9">Junior Explorers (Ages 6–9)</option>
+                <option value="Ages 10–13" selected>Rising Speakers (Ages 10–13)</option>
+                <option value="Ages 14–18">Teen Achievers (Ages 14–18)</option>
+                <option value="Young Professionals (18+)">Business English — Young Professionals (18+)</option>
+                <option value="Senior Executives &amp; Businessmen">Business English — Senior Executives &amp; Businessmen</option>
+                <option value="All Ages (6+)">All Ages (6+)</option>
               </select>
             </div>
             <div>
               <label for="mat-category" class="block text-xs font-bold text-[#3B2818] mb-1">Category</label>
               <select id="mat-category" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white">
                 <option value="English">English</option>
+                <option value="Business English">Business English</option>
+                <option value="Executive Presentations">Executive Presentations</option>
                 <option value="Public Speaking">Public Speaking</option>
                 <option value="Pronunciation">Pronunciation</option>
                 <option value="Exam Prep">Exam Prep</option>
@@ -260,7 +264,9 @@
               <option value="Ages 6–9">Junior Explorers (Ages 6–9)</option>
               <option value="Ages 10–13" selected>Rising Speakers (Ages 10–13)</option>
               <option value="Ages 14–18">Teen Achievers (Ages 14–18)</option>
-              <option value="All Ages">All Ages (General Room)</option>
+              <option value="Young Professionals (18+)">Business English — Young Professionals (18+)</option>
+              <option value="Senior Executives &amp; Businessmen">Business English — Senior Executives &amp; Businessmen</option>
+              <option value="All Ages (6+)">All Ages (6+ General Room)</option>
             </select>
           </div>
           <div>
