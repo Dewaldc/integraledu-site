@@ -9,6 +9,7 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <style>
     html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -189,6 +190,112 @@
           </div>
         </form>
         <p id="log-status" class="mt-3 text-xs font-semibold hidden"></p>
+      </div>
+
+      <!-- Bulk CSV Upload to Update Lessons & Log Hours -->
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#3B2818]">Upload CSV to Log Hours &amp; Update Lessons</h2>
+            <p class="text-xs text-[#6B543E] mt-0.5">Upload a CSV with columns <code class="bg-[#FAF4E3] px-1.5 py-0.5 rounded border border-[#E5DEC9] font-semibold">class_date,student_or_group,hours,hourly_rate,notes</code> (or <code class="font-semibold">session_date,student_name,hours,rate,notes</code>). Leave rate blank to use your default rate.</p>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#7B8932]/15 text-[#5C6924] w-fit">Bulk Sync</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input id="edu-csv-file" type="file" accept=".csv,text/csv" class="flex-1 text-xs text-[#6B543E] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#FAF4E3] file:text-[#8E4A1D] hover:file:bg-[#E5DEC9]" />
+          <button id="edu-csv-upload-btn" type="button" disabled class="px-5 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] disabled:opacity-40 disabled:cursor-not-allowed text-[#3B2818] text-xs font-extrabold transition">
+            Import CSV &amp; Update Log
+          </button>
+        </div>
+
+        <p id="edu-csv-status" class="text-xs font-semibold hidden"></p>
+
+        <div id="edu-csv-preview-wrap" class="hidden border border-[#E5DEC9] rounded-xl overflow-hidden">
+          <div class="bg-[#F5EEDB] px-4 py-2 flex items-center justify-between text-xs font-bold text-[#3B2818]">
+            <span id="edu-csv-preview-title">Previewing 0 rows</span>
+            <button id="edu-csv-clear-btn" type="button" class="text-red-700 hover:underline">Clear</button>
+          </div>
+          <div class="overflow-x-auto max-h-56">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#FAF4E3] text-[#6B543E] uppercase border-b border-[#E5DEC9]">
+                <tr>
+                  <th class="px-3 py-2">Date</th>
+                  <th class="px-3 py-2">Student / Group</th>
+                  <th class="px-3 py-2">Hours</th>
+                  <th class="px-3 py-2">Rate</th>
+                  <th class="px-3 py-2">Lesson / Notes</th>
+                </tr>
+              </thead>
+              <tbody id="edu-csv-preview-tbody" class="divide-y divide-[#E5DEC9]/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Statement Generator -->
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#3B2818]">Monthly Statement</h2>
+            <p class="text-xs text-[#6B543E] mt-0.5">Select a month to pull your session statement, print/save PDF, or export the monthly CSV.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div>
+              <label for="statement-month" class="block text-[10px] font-bold uppercase text-[#6B543E]">Statement Month</label>
+              <input id="statement-month" type="month" class="px-3 py-1.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-xs font-bold text-[#3B2818]" />
+            </div>
+            <button id="print-statement-btn" type="button" class="px-4 py-2 rounded-xl bg-[#3B2818] hover:bg-[#8E4A1D] text-[#FAF4E3] text-xs font-bold transition">
+              &#128424; Print / Save Statement
+            </button>
+            <button id="export-month-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">
+              &#11015; Monthly CSV
+            </button>
+          </div>
+        </div>
+
+        <div id="monthly-statement-card" class="rounded-2xl border border-[#E5DEC9] bg-[#FAF4E3]/50 p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5DEC9] pb-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#8E4A1D]">Integral Edu &bull; Human to Human</p>
+              <h3 id="stmt-heading" class="text-base font-extrabold text-[#3B2818]">Monthly Educator Statement</h3>
+            </div>
+            <p id="stmt-educator-meta" class="text-xs text-[#6B543E] font-semibold"></p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-white rounded-xl border border-[#E5DEC9] p-3">
+              <p class="text-[11px] font-bold uppercase text-[#6B543E]">Sessions</p>
+              <p id="stmt-sessions" class="mt-0.5 text-lg font-extrabold text-[#3B2818]">0</p>
+            </div>
+            <div class="bg-white rounded-xl border border-[#E5DEC9] p-3">
+              <p class="text-[11px] font-bold uppercase text-[#6B543E]">Month Hours</p>
+              <p id="stmt-hours" class="mt-0.5 text-lg font-extrabold text-[#3B2818]">0.00 hrs</p>
+            </div>
+            <div class="bg-white rounded-xl border border-[#E5DEC9] p-3">
+              <p class="text-[11px] font-bold uppercase text-[#6B543E]">Month Total</p>
+              <p id="stmt-total" class="mt-0.5 text-lg font-extrabold text-[#5C6924]">R 0.00</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white rounded-xl border border-[#E5DEC9]">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F5EEDB] uppercase text-[#6B543E] border-b border-[#E5DEC9]">
+                <tr>
+                  <th class="px-4 py-2.5">Date</th>
+                  <th class="px-4 py-2.5">Student / Group</th>
+                  <th class="px-4 py-2.5">Hours</th>
+                  <th class="px-4 py-2.5">Rate</th>
+                  <th class="px-4 py-2.5">Earnings</th>
+                  <th class="px-4 py-2.5">Lesson / Notes</th>
+                </tr>
+              </thead>
+              <tbody id="stmt-tbody" class="divide-y divide-[#E5DEC9]/60">
+                <tr><td colspan="6" class="px-4 py-5 text-center text-[#6B543E]">No sessions recorded for this month.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
@@ -537,6 +644,7 @@
       document.getElementById('stat-month-hours').textContent = `${monthHours.toFixed(2)} hrs`;
       document.getElementById('stat-month-earnings').textContent = `${currency} ${monthEarnings.toFixed(2)}`;
       document.getElementById('stat-total-earnings').textContent = `${currency} ${totalEarnings.toFixed(2)}`;
+      renderMonthlyStatement();
 
       if (!cachedLogs.length) {
         tbody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-[#6B543E]">No classes logged yet.</td></tr>';
@@ -725,6 +833,246 @@
       await db.from('classroom_links').delete().eq('id', id);
       loadClassrooms();
     };
+
+    // Initialize statement month to current month
+    const stmtMonthInput = document.getElementById('statement-month');
+    if (stmtMonthInput && !stmtMonthInput.value) {
+      stmtMonthInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    // Simple CSV fallback parser if PapaParse CDN is unavailable
+    function fallbackParseCsv(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) return [];
+      const splitLine = (line) => {
+        const out = [];
+        let cur = '';
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (ch === ',' && !inQ) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const headers = splitLine(lines[0]).map(h => h.toLowerCase());
+      return lines.slice(1).map(line => {
+        const vals = splitLine(line);
+        const row = {};
+        headers.forEach((h, idx) => { row[h] = vals[idx] ?? ''; });
+        return row;
+      });
+    }
+
+    function normalizeCsvRow(raw) {
+      const classDate = String(raw.class_date || raw.session_date || raw.date || '').trim();
+      const studentOrGroup = String(raw.student_or_group || raw.student_name || raw.student || raw.group || '').trim();
+      const hoursVal = parseFloat(String(raw.hours || '').trim());
+      const defaultRate = parseFloat(document.getElementById('log-rate')?.value || document.getElementById('default-rate-input')?.value || 0) || 0;
+      const rawRateStr = String(raw.hourly_rate ?? raw.rate ?? '').trim();
+      const rateVal = rawRateStr !== '' ? parseFloat(rawRateStr) : defaultRate;
+      const notes = String(raw.notes || raw.lesson || raw.lesson_notes || '').trim();
+
+      return {
+        class_date: classDate,
+        student_or_group: studentOrGroup,
+        hours: hoursVal,
+        hourly_rate: rateVal,
+        notes: notes || null
+      };
+    }
+
+    let eduParsedRows = [];
+
+    function resetEduCsv() {
+      eduParsedRows = [];
+      const fileEl = document.getElementById('edu-csv-file');
+      if (fileEl) fileEl.value = '';
+      document.getElementById('edu-csv-preview-wrap').classList.add('hidden');
+      document.getElementById('edu-csv-upload-btn').disabled = true;
+    }
+
+    document.getElementById('edu-csv-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const statusEl = document.getElementById('edu-csv-status');
+      statusEl.classList.add('hidden');
+      if (!file) { resetEduCsv(); return; }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = String(reader.result || '');
+        let rawRows = [];
+        if (window.Papa) {
+          const res = window.Papa.parse(content, {
+            header: true,
+            skipEmptyLines: true,
+            transformHeader: h => h.trim().toLowerCase()
+          });
+          rawRows = res.data || [];
+        } else {
+          rawRows = fallbackParseCsv(content);
+        }
+
+        eduParsedRows = rawRows
+          .map(normalizeCsvRow)
+          .filter(r => r.class_date && r.student_or_group && !isNaN(r.hours) && r.hours > 0 && !isNaN(r.hourly_rate) && r.hourly_rate >= 0);
+
+        if (!eduParsedRows.length) {
+          statusEl.className = 'text-xs font-semibold text-red-700';
+          statusEl.textContent = 'No valid rows found. Check that your CSV has date, student/group, and positive hours.';
+          statusEl.classList.remove('hidden');
+          resetEduCsv();
+          return;
+        }
+
+        document.getElementById('edu-csv-preview-title').textContent = `Ready to import ${eduParsedRows.length} session(s) from ${file.name}`;
+        document.getElementById('edu-csv-preview-tbody').innerHTML = eduParsedRows.slice(0, 15).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap font-medium">${escapeHtml(r.class_date)}</td>
+            <td class="px-3 py-2 font-semibold text-[#3B2818]">${escapeHtml(r.student_or_group)}</td>
+            <td class="px-3 py-2">${Number(r.hours).toFixed(2)}</td>
+            <td class="px-3 py-2">${currency} ${Number(r.hourly_rate).toFixed(2)}</td>
+            <td class="px-3 py-2 text-[#6B543E]">${escapeHtml(r.notes || '—')}</td>
+          </tr>
+        `).join('');
+        document.getElementById('edu-csv-preview-wrap').classList.remove('hidden');
+        document.getElementById('edu-csv-upload-btn').disabled = false;
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('edu-csv-clear-btn').addEventListener('click', resetEduCsv);
+
+    document.getElementById('edu-csv-upload-btn').addEventListener('click', async () => {
+      if (!eduParsedRows.length || !currentUser) return;
+      const btn = document.getElementById('edu-csv-upload-btn');
+      const statusEl = document.getElementById('edu-csv-status');
+      btn.disabled = true;
+      btn.textContent = 'Importing...';
+      statusEl.className = 'text-xs font-semibold text-[#6B543E]';
+      statusEl.textContent = 'Saving CSV sessions and updating your lessons...';
+      statusEl.classList.remove('hidden');
+
+      const payloads = eduParsedRows.map(r => ({
+        educator_id: currentUser.id,
+        class_date: r.class_date,
+        student_or_group: r.student_or_group,
+        hours: r.hours,
+        hourly_rate: r.hourly_rate,
+        notes: r.notes
+      }));
+
+      const { error } = await db.from('teaching_logs').insert(payloads);
+      btn.textContent = 'Import CSV & Update Log';
+
+      if (error) {
+        btn.disabled = false;
+        statusEl.className = 'text-xs font-semibold text-red-700';
+        statusEl.textContent = 'Import error: ' + error.message;
+        return;
+      }
+
+      statusEl.className = 'text-xs font-semibold text-[#5C6924]';
+      statusEl.textContent = `Imported ${payloads.length} session(s) and updated your teaching log & monthly statement!`;
+      resetEduCsv();
+      await loadLogs();
+    });
+
+    // Monthly Statement Renderer & Exports
+    function getStatementLogs() {
+      const m = document.getElementById('statement-month')?.value || '';
+      if (!m) return cachedLogs;
+      return cachedLogs.filter(l => l.class_date && l.class_date.startsWith(m));
+    }
+
+    function renderMonthlyStatement() {
+      const m = document.getElementById('statement-month')?.value || 'All Months';
+      const rows = getStatementLogs();
+      const eduName = document.getElementById('educator-name')?.textContent?.trim() || 'Educator';
+
+      let hrs = 0, total = 0;
+      rows.forEach(l => {
+        hrs += Number(l.hours || 0);
+        total += Number(l.earnings || (l.hours * l.hourly_rate));
+      });
+
+      document.getElementById('stmt-heading').textContent = `Monthly Statement — ${m}`;
+      document.getElementById('stmt-educator-meta').textContent = `Educator: ${eduName}`;
+      document.getElementById('stmt-sessions').textContent = String(rows.length);
+      document.getElementById('stmt-hours').textContent = `${hrs.toFixed(2)} hrs`;
+      document.getElementById('stmt-total').textContent = `${currency} ${total.toFixed(2)}`;
+
+      const tbody = document.getElementById('stmt-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-5 text-center text-[#6B543E]">No sessions recorded for this month.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(l => {
+        const earn = Number(l.earnings || (l.hours * l.hourly_rate));
+        return `
+          <tr>
+            <td class="px-4 py-2.5 whitespace-nowrap font-medium">${l.class_date}</td>
+            <td class="px-4 py-2.5 font-semibold text-[#3B2818]">${escapeHtml(l.student_or_group)}</td>
+            <td class="px-4 py-2.5">${Number(l.hours).toFixed(2)}</td>
+            <td class="px-4 py-2.5">${currency} ${Number(l.hourly_rate).toFixed(2)}</td>
+            <td class="px-4 py-2.5 font-bold text-[#5C6924]">${currency} ${earn.toFixed(2)}</td>
+            <td class="px-4 py-2.5 text-[#6B543E]">${escapeHtml(l.notes || '—')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('statement-month').addEventListener('change', renderMonthlyStatement);
+    document.getElementById('currency-select').addEventListener('change', renderMonthlyStatement);
+
+    document.getElementById('export-month-csv-btn').addEventListener('click', () => {
+      const m = document.getElementById('statement-month')?.value || 'AllMonths';
+      const rows = getStatementLogs();
+      if (!rows.length) return alert('No sessions for the selected month.');
+      const headers = ['Date', 'Student/Group', 'Hours', 'Hourly Rate', 'Earnings', 'Lesson/Notes'];
+      const csvRows = rows.map(l => [
+        l.class_date,
+        `"${(l.student_or_group || '').replace(/"/g, '""')}"`,
+        Number(l.hours).toFixed(2),
+        Number(l.hourly_rate).toFixed(2),
+        Number(l.earnings || (l.hours * l.hourly_rate)).toFixed(2),
+        `"${(l.notes || '').replace(/"/g, '""')}"`
+      ]);
+      const csv = [headers.join(','), ...csvRows.map(r => r.join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `IntegralEdu_Statement_${m}.csv`;
+      a.click();
+    });
+
+    document.getElementById('print-statement-btn').addEventListener('click', () => {
+      const cardHtml = document.getElementById('monthly-statement-card').innerHTML;
+      const win = window.open('', '_blank', 'width=850,height=650');
+      if (!win) return alert('Please allow pop-ups to print your statement.');
+      win.document.write(`
+        <!DOCTYPE html><html><head><title>Monthly Statement</title>
+        <style>
+          body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; color: #3B2818; }
+          table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
+          th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+          th { background: #FAF4E3; }
+          .grid { display: flex; gap: 12px; margin: 12px 0; }
+          .grid > div { flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 10px; text-align: center; }
+        </style></head><body>${cardHtml}</body></html>
+      `);
+      win.document.close();
+      win.focus();
+      win.print();
+    });
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
