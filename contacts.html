@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Directory | Integral Edu</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  </style>
+</head>
+<body class="bg-[#FAF4E3] text-[#3B2818] antialiased min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="bg-[#3B2818] text-[#FAF4E3] border-b border-[#5A3E28]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="Integral Edu Logo" class="h-10 w-10 rounded-lg object-contain bg-[#FAF4E3] p-0.5" />
+        <div class="leading-tight">
+          <span class="font-bold text-lg text-[#FAF4E3]">Integral<span class="text-[#D69422]">Edu</span> <span class="text-xs font-semibold uppercase tracking-wider bg-[#D69422]/20 text-[#D69422] border border-[#D69422]/40 px-2 py-0.5 rounded ml-2">Contacts</span></span>
+          <span class="block text-[10px] tracking-widest uppercase text-[#D69422]">Human to Human</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="admin.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Payroll</a>
+        <a href="educator.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Educator</a>
+        <a href="index.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Main Site</a>
+        <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-[#8E4A1D] hover:bg-red-700 text-white font-semibold transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Login -->
+  <main id="auth-section" class="max-w-md mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
+      <div class="text-center">
+        <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/15 px-3 py-1 rounded-full">Admin Only</span>
+        <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Contact Directory Sign In</h1>
+        <p class="mt-1 text-sm text-[#6B543E]">Sign in with your Admin account to manage contacts.</p>
+      </div>
+      <form id="auth-form" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Admin Email</label>
+          <input id="auth-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Password</label>
+          <input id="auth-password" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+        <p id="auth-msg" class="text-xs font-semibold text-red-600 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Directory Main View -->
+  <main id="directory-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Header & Action Bar -->
+    <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-[#3B2818]">Interactive Contact List</h1>
+        <p class="text-xs text-[#6B543E] mt-0.5">Search, filter, message on WhatsApp or Zalo, or export your academy contacts.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="open-add-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white text-xs font-bold transition">
+          + Add Contact
+        </button>
+        <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">
+          &#11015; Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div class="relative flex-1 max-w-md">
+        <input id="search-input" type="text" placeholder="Search name, phone, email, Zalo/WeChat, or notes..." class="w-full pl-4 pr-4 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+      </div>
+      <div id="category-pills" class="flex flex-wrap gap-2 text-xs font-bold">
+        <button data-cat="ALL" class="cat-pill px-3.5 py-2 rounded-xl bg-[#3B2818] text-[#FAF4E3] transition">All</button>
+        <button data-cat="Parent" class="cat-pill px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">Parents</button>
+        <button data-cat="Student" class="cat-pill px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">Students</button>
+        <button data-cat="Educator" class="cat-pill px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">Educators</button>
+        <button data-cat="Lead" class="cat-pill px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">Leads</button>
+        <button data-cat="Partner" class="cat-pill px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition">Partners</button>
+      </div>
+    </div>
+
+    <!-- Contact Cards Grid -->
+    <div id="contacts-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <p class="text-sm text-[#6B543E]">Loading contacts...</p>
+    </div>
+  </main>
+
+  <!-- Add / Edit Contact Modal -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E5DEC9]">
+        <h2 id="modal-title" class="text-lg font-extrabold text-[#3B2818]">Add New Contact</h2>
+        <button id="close-modal-btn" type="button" class="text-[#6B543E] hover:text-[#3B2818] text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="contact-form" class="mt-4 space-y-3.5">
+        <input id="c-id" type="hidden" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#3B2818] mb-1">Full Name *</label>
+            <input id="c-name" type="text" required placeholder="e.g., Mrs. Mei Lin" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3B2818] mb-1">Category</label>
+            <select id="c-category" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white outline-none focus:ring-2 focus:ring-[#D69422]">
+              <option value="Parent">Parent</option>
+              <option value="Student">Student</option>
+              <option value="Educator">Educator</option>
+              <option value="Lead">Lead</option>
+              <option value="Partner">Partner</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#3B2818] mb-1">Phone Number</label>
+            <input id="c-phone" type="text" placeholder="e.g., +27 72 814 1986" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3B2818] mb-1">WhatsApp (with country code)</label>
+            <input id="c-whatsapp" type="text" placeholder="e.g., +27 72 814 1986" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#3B2818] mb-1">Email Address</label>
+            <input id="c-email" type="email" placeholder="name@example.com" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3B2818] mb-1">Zalo / WeChat / Line ID</label>
+            <input id="c-wechat" type="text" placeholder="e.g., +84 91 850 6362" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Time Zone / Location</label>
+          <input id="c-timezone" type="text" placeholder="e.g., Ho Chi Minh City (GMT+7)" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#3B2818] mb-1">Notes</label>
+          <textarea id="c-notes" rows="2" placeholder="e.g., Mother of Leo (Ages 10–13), prefers Tuesday evenings" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]"></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-[#FAF4E3] text-[#3B2818] text-xs font-bold hover:bg-[#E5DEC9]">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white text-xs font-bold transition">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://tpcvwiliwkgzttwmpeti.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_aIjYplwxnBcqhcNuZmNXPw_YyMi9q_M';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allContacts = [];
+    let activeCategory = 'ALL';
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('auth-msg');
+      msg.classList.add('hidden');
+      const { data, error } = await db.auth.signInWithPassword({
+        email: document.getElementById('auth-email').value.trim(),
+        password: document.getElementById('auth-password').value
+      });
+      if (error) {
+        msg.textContent = error.message;
+        msg.classList.remove('hidden');
+        return;
+      }
+      verifyAdmin(data.user);
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await db.auth.signOut();
+      location.reload();
+    });
+
+    async function verifyAdmin(user) {
+      const msg = document.getElementById('auth-msg');
+      const { data: profile } = await db.from('profiles').select('role').eq('id', user.id).single();
+      if (!profile || profile.role !== 'admin') {
+        await db.auth.signOut();
+        msg.textContent = 'Access denied: Admin account required.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('directory-section').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+      loadContacts();
+    }
+
+    async function loadContacts() {
+      const { data } = await db.from('contacts').select('*').order('full_name', { ascending: true });
+      allContacts = data || [];
+      renderContacts();
+    }
+
+    function getFilteredContacts() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      return allContacts.filter(c => {
+        const matchCat = activeCategory === 'ALL' || c.category === activeCategory;
+        const haystack = [c.full_name, c.phone, c.whatsapp, c.email, c.wechat_or_handle, c.timezone, c.notes]
+          .filter(Boolean).join(' ').toLowerCase();
+        return matchCat && (!q || haystack.includes(q));
+      });
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById('contacts-grid');
+      const list = getFilteredContacts();
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 p-10 text-center bg-white rounded-2xl border border-[#E5DEC9] text-[#6B543E] text-sm">No contacts found. Click <strong>+ Add Contact</strong> to create one.</div>';
+        return;
+      }
+
+      const badgeColors = {
+        Parent: 'bg-[#7B8932]/15 text-[#7B8932]',
+        Student: 'bg-[#D69422]/20 text-[#8E4A1D]',
+        Educator: 'bg-[#3B2818]/10 text-[#3B2818]',
+        Lead: 'bg-amber-100 text-amber-800',
+        Partner: 'bg-stone-200 text-stone-700'
+      };
+
+      grid.innerHTML = list.map(c => {
+        const waDigits = (c.whatsapp || c.phone || '').replace(/[^\d]/g, '');
+        const zaloDigits = (c.wechat_or_handle || '').replace(/[^\d]/g, '');
+        return `
+          <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${badgeColors[c.category] || 'bg-[#FAF4E3] text-[#3B2818]'}">${escapeHtml(c.category)}</span>
+                  <h3 class="mt-2 text-base font-extrabold text-[#3B2818]">${escapeHtml(c.full_name)}</h3>
+                </div>
+                <div class="flex gap-2 text-xs">
+                  <button onclick="openEditModal('${c.id}')" class="text-[#8E4A1D] hover:underline font-bold">Edit</button>
+                  <button onclick="deleteContact('${c.id}')" class="text-red-600 hover:underline font-bold">Delete</button>
+                </div>
+              </div>
+
+              <div class="mt-3 space-y-1.5 text-xs text-[#6B543E]">
+                ${c.phone ? `<p>&#128222; <strong class="text-[#3B2818]">${escapeHtml(c.phone)}</strong> <button onclick="copyText('${escapeHtml(c.phone)}')" class="ml-1 text-[10px] text-[#8E4A1D] hover:underline">Copy</button></p>` : ''}
+                ${c.email ? `<p>&#9993; <strong class="text-[#3B2818]">${escapeHtml(c.email)}</strong></p>` : ''}
+                ${c.wechat_or_handle ? `<p>&#128172; Zalo/WeChat: <strong class="text-[#3B2818]">${escapeHtml(c.wechat_or_handle)}</strong></p>` : ''}
+                ${c.timezone ? `<p>&#127757; ${escapeHtml(c.timezone)}</p>` : ''}
+                ${c.notes ? `<p class="mt-2 p-2.5 rounded-xl bg-[#FAF4E3] text-[#3B2818] leading-relaxed">${escapeHtml(c.notes)}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#E5DEC9] flex flex-wrap gap-2 text-xs font-bold">
+              ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white transition">WhatsApp</a>` : ''}
+              ${zaloDigits.length >= 9 ? `<a href="https://zalo.me/${zaloDigits}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl bg-[#8E4A1D] hover:bg-[#3B2818] text-white transition">Zalo</a>` : ''}
+              ${c.phone ? `<a href="tel:${escapeHtml(c.phone)}" class="flex-1 text-center py-2 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] transition">Call</a>` : ''}
+              ${c.email ? `<a href="mailto:${escapeHtml(c.email)}" class="flex-1 text-center py-2 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white transition">Email</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderContacts);
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.className = 'cat-pill px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-[#3B2818] hover:border-[#D69422] transition';
+        });
+        btn.className = 'cat-pill px-3.5 py-2 rounded-xl bg-[#3B2818] text-[#FAF4E3] transition';
+        renderContacts();
+      });
+    });
+
+    const modal = document.getElementById('contact-modal');
+    const form = document.getElementById('contact-form');
+
+    document.getElementById('open-add-btn').onclick = () => {
+      form.reset();
+      document.getElementById('c-id').value = '';
+      document.getElementById('modal-title').textContent = 'Add New Contact';
+      modal.classList.remove('hidden');
+    };
+
+    const closeModal = () => modal.classList.add('hidden');
+    document.getElementById('close-modal-btn').onclick = closeModal;
+    document.getElementById('cancel-modal-btn').onclick = closeModal;
+
+    window.openEditModal = (id) => {
+      const c = allContacts.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('c-id').value = c.id;
+      document.getElementById('c-name').value = c.full_name || '';
+      document.getElementById('c-category').value = c.category || 'Parent';
+      document.getElementById('c-phone').value = c.phone || '';
+      document.getElementById('c-whatsapp').value = c.whatsapp || '';
+      document.getElementById('c-email').value = c.email || '';
+      document.getElementById('c-wechat').value = c.wechat_or_handle || '';
+      document.getElementById('c-timezone').value = c.timezone || '';
+      document.getElementById('c-notes').value = c.notes || '';
+      document.getElementById('modal-title').textContent = 'Edit Contact';
+      modal.classList.remove('hidden');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('c-id').value;
+      const payload = {
+        full_name: document.getElementById('c-name').value.trim(),
+        category: document.getElementById('c-category').value,
+        phone: document.getElementById('c-phone').value.trim(),
+        whatsapp: document.getElementById('c-whatsapp').value.trim(),
+        email: document.getElementById('c-email').value.trim(),
+        wechat_or_handle: document.getElementById('c-wechat').value.trim(),
+        timezone: document.getElementById('c-timezone').value.trim(),
+        notes: document.getElementById('c-notes').value.trim()
+      };
+
+      const { error } = id
+        ? await db.from('contacts').update(payload).eq('id', id)
+        : await db.from('contacts').insert(payload);
+
+      if (error) return alert('Error saving contact: ' + error.message);
+      closeModal();
+      loadContacts();
+    });
+
+    window.deleteContact = async (id) => {
+      if (!confirm('Delete this contact?')) return;
+      await db.from('contacts').delete().eq('id', id);
+      loadContacts();
+    };
+
+    window.copyText = (txt) => {
+      navigator.clipboard.writeText(txt);
+      alert('Copied: ' + txt);
+    };
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const list = getFilteredContacts();
+      if (!list.length) return alert('No contacts to export.');
+      const headers = ['Name', 'Category', 'Phone', 'WhatsApp', 'Email', 'Zalo/WeChat', 'Timezone', 'Notes'];
+      const rows = list.map(c => [
+        c.full_name, c.category, c.phone, c.whatsapp, c.email, c.wechat_or_handle, c.timezone, c.notes
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`));
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `IntegralEdu_Contacts_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    db.auth.getSession().then(({ data: { session } }) => {
+      if (session) verifyAdmin(session.user);
+    });
+  </script>
+</body>
+</html>
