@@ -1156,24 +1156,58 @@
       }
     });
 
-    // Download Sample CSV for Educators
-    document.getElementById('download-sample-csv-btn').addEventListener('click', () => {
-      const sampleEmail = currentUser?.email || 'teacher@integraledu.co.za';
-      const sampleName = document.getElementById('educator-name')?.textContent?.trim() || 'Educator';
-      const rateVal = Number(document.getElementById('default-rate-input')?.value || 250).toFixed(2);
-      const today = new Date().toISOString().slice(0, 10);
-
-      const sampleRows = [
-        ['teacher_email', 'teacher_name', 'class_date', 'student_or_group', 'hours', 'hourly_rate', 'notes'],
-        [sampleEmail, `"${sampleName.replace(/"/g, '""')}"`, today, '"Minh (Ages 10-13)"', '1.0', rateVal, '"Public speaking & pronunciation"'],
-        [sampleEmail, `"${sampleName.replace(/"/g, '""')}"`, today, '"Mr. Tran (Business English)"', '1.5', rateVal, '"Executive presentation coaching"']
-      ];
-      const csv = sampleRows.map(r => r.join(',')).join('\n');
+    // Download Sample CSV for Educators (DOM-attached + data URI fallback)
+    function triggerCsvDownload(csvText, filename) {
+      const bomCsv = '\uFEFF' + csvText;
+      const blob = new Blob([bomCsv], { type: 'text/csv;charset=utf-8;' });
+      if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') {
+        window.navigator.msSaveOrOpenBlob(blob, filename);
+        return;
+      }
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = 'IntegralEdu_Educator_Sample_Hours.csv';
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
       a.click();
-    });
+      setTimeout(() => {
+        try {
+          if (a.parentNode) a.parentNode.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (_) {}
+      }, 1500);
+    }
+
+    const sampleCsvBtn = document.getElementById('download-sample-csv-btn');
+    if (sampleCsvBtn) {
+      sampleCsvBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const sampleEmail = currentUser?.email || 'teacher@integraledu.co.za';
+        const sampleName = document.getElementById('educator-name')?.textContent?.trim() || 'Educator';
+        const rateVal = Number(document.getElementById('default-rate-input')?.value || 250).toFixed(2);
+        const today = new Date().toISOString().slice(0, 10);
+
+        const sampleRows = [
+          ['teacher_email', 'teacher_name', 'class_date', 'student_or_group', 'hours', 'hourly_rate', 'notes'],
+          [sampleEmail, `"${sampleName.replace(/"/g, '""')}"`, today, '"Minh (Ages 10-13)"', '1.0', rateVal, '"Public speaking & pronunciation"'],
+          [sampleEmail, `"${sampleName.replace(/"/g, '""')}"`, today, '"Mr. Tran (Business English)"', '1.5', rateVal, '"Executive presentation coaching"']
+        ];
+        const csv = sampleRows.map(r => r.join(',')).join('\n');
+        try {
+          triggerCsvDownload(csv, 'IntegralEdu_Educator_Sample_Hours.csv');
+        } catch (_) {
+          const uri = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv);
+          const fallbackA = document.createElement('a');
+          fallbackA.href = uri;
+          fallbackA.download = 'IntegralEdu_Educator_Sample_Hours.csv';
+          document.body.appendChild(fallbackA);
+          fallbackA.click();
+          setTimeout(() => fallbackA.remove(), 500);
+        }
+      });
+    }
 
     if (db) {
       db.auth.onAuthStateChange((event) => {
