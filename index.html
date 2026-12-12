@@ -88,16 +88,21 @@
     html {
       scroll-padding-top: 5.25rem;
     }
-    @media (min-width: 768px) {
-      html {
-        scroll-snap-type: y proximity;
-      }
-      .snap-section {
-        scroll-snap-align: start;
-        scroll-margin-top: 5rem;
-      }
-      .snap-end-section {
-        scroll-snap-align: end;
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
     }
     .soft-shadow {
@@ -119,6 +124,10 @@
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-50 bg-[#FCF9F2]/95 backdrop-blur-md border-b border-[#ECE4D2]">
+    <!-- Scroll Reading Progress Bar -->
+    <div aria-hidden="true" class="h-[3px] w-full bg-transparent overflow-hidden">
+      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#667530] via-[#E0A12E] to-[#9A5628] transition-[width] duration-100 ease-out"></div>
+    </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Integral Edu Home">
         <img src="logo.png" alt="Integral Edu Logo" width="46" height="46" class="h-11 w-11 rounded-2xl object-contain bg-[#FAF5E8] p-0.5" />
@@ -184,7 +193,7 @@
 
   <main>
     <!-- Soft Hero Banner Carousel (Directly Below Navbar) -->
-    <section id="banner-section" aria-label="Featured Academy Banners" class="snap-section border-b border-[#ECE4D2] bg-gradient-to-b from-[#F7F1E3] to-[#FCF9F2] pt-4 pb-8 sm:pt-6 sm:pb-10">
+    <section id="banner-section" aria-label="Featured Academy Banners" class="border-b border-[#ECE4D2] bg-gradient-to-b from-[#F7F1E3] to-[#FCF9F2] pt-4 pb-8 sm:pt-6 sm:pb-10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Carousel Frame -->
@@ -497,7 +506,7 @@
     </section>
 
     <!-- All Age-Group Courses (Ages 6+ through Senior Executives) -->
-    <section id="courses" class="snap-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <section id="courses" class="reveal-on-scroll max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-[#9A5628]">Structured Pathways &bull; Ages 6 Onwards</span>
         <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#4A3525]">Courses for Kids, Teens &amp; Business Leaders</h2>
@@ -506,7 +515,7 @@
 
       <div class="grid md:grid-cols-2 gap-6">
         <!-- Track 1: Ages 6-9 -->
-        <article class="bg-white rounded-3xl border border-[#ECE4D2] border-t-4 border-t-[#7A8B3B] p-7 soft-shadow flex flex-col justify-between">
+        <article class="reveal-on-scroll bg-white rounded-3xl border border-[#ECE4D2] border-t-4 border-t-[#7A8B3B] p-7 soft-shadow flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-semibold tracking-wide text-[#536024] bg-[#F3F6E9] px-3 py-1 rounded-full">Foundation Track &bull; Ages 6&ndash;9</span>
             <h3 class="mt-3.5 text-xl font-bold text-[#4A3525]">Junior Explorers</h3>
@@ -525,7 +534,7 @@
         </article>
 
         <!-- Track 2: Ages 10-13 -->
-        <article class="relative bg-white rounded-3xl border border-[#E8C574] border-t-4 border-t-[#E0A12E] p-7 soft-shadow flex flex-col justify-between">
+        <article class="reveal-on-scroll relative bg-white rounded-3xl border border-[#E8C574] border-t-4 border-t-[#E0A12E] p-7 soft-shadow flex flex-col justify-between">
           <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#E0A12E] text-[#3E2B1C] text-[11px] font-bold tracking-wide shadow-sm">
             Most Popular
           </span>
@@ -547,7 +556,7 @@
         </article>
 
         <!-- Track 3: Ages 14-18 -->
-        <article class="bg-white rounded-3xl border border-[#ECE4D2] border-t-4 border-t-[#B06A3B] p-7 soft-shadow flex flex-col justify-between">
+        <article class="reveal-on-scroll bg-white rounded-3xl border border-[#ECE4D2] border-t-4 border-t-[#B06A3B] p-7 soft-shadow flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-semibold tracking-wide text-[#9A5628] bg-[#FBF2EC] px-3 py-1 rounded-full">Academic &amp; Leadership &bull; Ages 14&ndash;18</span>
             <h3 class="mt-3.5 text-xl font-bold text-[#4A3525]">Teen Achievers</h3>
@@ -566,7 +575,7 @@
         </article>
 
         <!-- Track 4: Business English (Young Professionals & Senior Businessmen) -->
-        <article class="bg-white rounded-3xl border border-[#E2D6C0] border-t-4 border-t-[#4A3525] p-7 soft-shadow flex flex-col justify-between">
+        <article class="reveal-on-scroll bg-white rounded-3xl border border-[#E2D6C0] border-t-4 border-t-[#4A3525] p-7 soft-shadow flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-semibold tracking-wide text-[#4A3525] bg-[#F4EFE6] px-3 py-1 rounded-full">Business English &bull; Young Professionals &amp; Executives</span>
             <h3 class="mt-3.5 text-xl font-bold text-[#4A3525]">Business English &amp; Executive Coaching</h3>
@@ -592,7 +601,7 @@
     </section>
 
     <!-- Interactive Level Check & 60s Speaking Challenge -->
-    <section id="interactive-lab" class="snap-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+    <section id="interactive-lab" class="reveal-on-scroll max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
       <div class="grid lg:grid-cols-2 gap-6">
         <!-- 3-Question Audio English Level Check -->
         <div class="bg-white rounded-3xl border border-[#ECE4D2] p-6 sm:p-8 soft-shadow flex flex-col justify-between">
@@ -675,7 +684,7 @@
     </section>
 
     <!-- Why Us ("Human to Human") -->
-    <section id="why-us" class="snap-section border-y border-[#ECE4D2] bg-[#F7F2E6]/70 py-14 sm:py-16">
+    <section id="why-us" class="reveal-on-scroll border-y border-[#ECE4D2] bg-[#F7F2E6]/70 py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-widest text-[#667530]">Our Philosophy</span>
@@ -711,7 +720,7 @@
     </section>
 
     <!-- Contact & Supabase Free Trial Booking -->
-    <section id="contact" class="snap-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <section id="contact" class="reveal-on-scroll max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-5">
           <span class="text-xs font-bold uppercase tracking-widest text-[#9A5628]">Connect With Us</span>
@@ -748,16 +757,48 @@
 
           <!-- Social Links -->
           <div class="pt-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#6E5A47] mb-2.5">Follow Integral Edu</p>
-            <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
-              <a href="https://www.instagram.com/integral_edu__/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white border border-[#ECE4D2] text-[#4A3525] hover:border-[#E0A12E] transition">
-                Instagram &bull; @integral_edu__
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#6E5A47]">Join Our Community</p>
+              <span class="text-[11px] font-semibold text-[#9A5628]">Clips &bull; Speaking Tips &bull; News</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/integral_edu__/" target="_blank" rel="noopener" class="group flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#ECE4D2] hover:border-[#E1306C]/50 hover:-translate-y-0.5 soft-shadow transition-all duration-200">
+                <span class="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </span>
+                <div class="min-w-0 leading-tight">
+                  <span class="block text-xs font-bold text-[#4A3525] group-hover:text-[#DD2A7B] transition">Instagram</span>
+                  <span class="block text-[11px] text-[#7D6854] truncate">@integral_edu__</span>
+                </div>
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61595794185715" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white border border-[#ECE4D2] text-[#4A3525] hover:border-[#E0A12E] transition">
-                Facebook &bull; Integral Edu
+
+              <!-- Facebook -->
+              <a href="https://www.facebook.com/profile.php?id=61595794185715" target="_blank" rel="noopener" class="group flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#ECE4D2] hover:border-[#1877F2]/50 hover:-translate-y-0.5 soft-shadow transition-all duration-200">
+                <span class="shrink-0 w-9 h-9 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                  </svg>
+                </span>
+                <div class="min-w-0 leading-tight">
+                  <span class="block text-xs font-bold text-[#4A3525] group-hover:text-[#1877F2] transition">Facebook</span>
+                  <span class="block text-[11px] text-[#7D6854] truncate">Integral Edu</span>
+                </div>
               </a>
-              <a href="https://www.linkedin.com/company/integral-edu/about/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white border border-[#ECE4D2] text-[#4A3525] hover:border-[#E0A12E] transition">
-                LinkedIn &bull; Integral Edu
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/company/integral-edu/about/" target="_blank" rel="noopener" class="group flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#ECE4D2] hover:border-[#0A66C2]/50 hover:-translate-y-0.5 soft-shadow transition-all duration-200">
+                <span class="shrink-0 w-9 h-9 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </span>
+                <div class="min-w-0 leading-tight">
+                  <span class="block text-xs font-bold text-[#4A3525] group-hover:text-[#0A66C2] transition">LinkedIn</span>
+                  <span class="block text-[11px] text-[#7D6854] truncate">Integral Edu</span>
+                </div>
               </a>
             </div>
           </div>
@@ -825,7 +866,7 @@
   </main>
 
   <!-- Public Footer (Admin link intentionally omitted) -->
-  <footer class="snap-end-section border-t border-[#ECE4D2] bg-[#F7F2E6] text-xs text-[#644E3A]">
+  <footer class="border-t border-[#ECE4D2] bg-[#F7F2E6] text-xs text-[#644E3A]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
         <a href="student.html" class="hover:text-[#9A5628] font-semibold">Student Portal</a>
@@ -840,15 +881,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Subtle Section Snap Navigation Dots (Desktop) -->
-  <nav id="section-snap-nav" aria-label="Page Sections" class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-2.5 bg-white/80 backdrop-blur-md border border-[#E6DCC6] rounded-full py-3 px-2 soft-shadow">
-    <a href="#banner-section" data-snap-target="banner-section" title="Welcome &amp; Banners" aria-label="Jump to Welcome Banners" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#9A5628] scale-125 transition-all"></a>
-    <a href="#courses" data-snap-target="courses" title="Courses (Ages 6+ &amp; Business)" aria-label="Jump to Courses" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
-    <a href="#interactive-lab" data-snap-target="interactive-lab" title="Level Check &amp; Speech Timer" aria-label="Jump to Interactive Lab" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
-    <a href="#why-us" data-snap-target="why-us" title="Why Human to Human" aria-label="Jump to Why Us" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
-    <a href="#contact" data-snap-target="contact" title="Book Free Trial &amp; Contact" aria-label="Jump to Contact" class="snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all"></a>
-  </nav>
 
   <!-- Floating Quick-Chat Widget -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
@@ -877,24 +909,55 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Section Snap Active Indicator
-    const snapSections = Array.from(document.querySelectorAll('.snap-section[id]'));
-    const snapDots = Array.from(document.querySelectorAll('.snap-dot'));
-    if ('IntersectionObserver' in window && snapSections.length && snapDots.length) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+    // Scroll-Triggered Reveal Animations, Reading Progress Bar & Active Nav Highlight
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+    const trackedSections = ['courses', 'interactive-lab', 'why-us', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const desktopNavLinks = Array.from(document.querySelectorAll('header nav[aria-label="Main Navigation"] a'));
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollProgressBar && docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        scrollProgressBar.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      let activeSectionId = '';
+      for (const sec of trackedSections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160 && rect.bottom >= 140) {
+          activeSectionId = sec.id;
+          break;
+        }
+      }
+      desktopNavLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const isCurrent = activeSectionId && href === `#${activeSectionId}`;
+        link.className = isCurrent
+          ? 'text-[#9A5628] font-bold underline decoration-[#E0A12E] decoration-2 underline-offset-8 transition'
+          : 'hover:text-[#9A5628] transition';
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    const revealItems = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+    if ('IntersectionObserver' in window && revealItems.length) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
-            const activeId = entry.target.id;
-            snapDots.forEach(dot => {
-              const isMatch = dot.dataset.snapTarget === activeId;
-              dot.className = isMatch
-                ? 'snap-dot w-2.5 h-2.5 rounded-full bg-[#9A5628] scale-125 transition-all'
-                : 'snap-dot w-2.5 h-2.5 rounded-full bg-[#D8CCB4] hover:bg-[#9A5628] transition-all';
-            });
+            entry.target.style.transitionDelay = `${Math.min(idx * 65, 260)}ms`;
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 });
-      snapSections.forEach(sec => observer.observe(sec));
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revealItems.forEach(el => revealObserver.observe(el));
+    } else {
+      revealItems.forEach(el => el.classList.add('is-visible'));
     }
 
 
