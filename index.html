@@ -89,14 +89,14 @@
       box-shadow: 0 12px 34px -12px rgba(74, 53, 37, 0.08), 0 4px 12px -4px rgba(74, 53, 37, 0.04);
     }
     .carousel-track {
-      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes progressFill {
       from { width: 0%; }
       to { width: 100%; }
     }
     .progress-anim {
-      animation: progressFill 7s linear forwards;
+      animation: progressFill 3.8s linear forwards;
     }
   </style>
 </head>
@@ -836,7 +836,7 @@
     function startCarousel() {
       stopCarousel();
       restartProgress();
-      carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 7000);
+      carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 3800);
     }
 
     function stopCarousel() {
@@ -877,6 +877,12 @@
     }, { passive: true });
 
     startCarousel();
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!carouselTimer) startCarousel();
+    });
+    window.addEventListener('load', () => {
+      if (!carouselTimer) startCarousel();
+    });
 
     // 2. Mobile Navigation Toggle
     const mobileBtn = document.getElementById('mobile-menu-btn');
