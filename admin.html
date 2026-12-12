@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Payroll &amp; Leads | Integral Edu</title>
+  <title>Admin Operations, Teachers &amp; Payroll | Integral Edu</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <style>
     html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -45,7 +46,7 @@
         <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
         <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/20 px-3 py-1 rounded-full">Restricted Admin Access</span>
         <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Admin Sign In</h1>
-        <p class="mt-1 text-sm text-[#5C4532]">Manage incoming trial leads, educator rates &amp; monthly payroll.</p>
+        <p class="mt-1 text-sm text-[#5C4532]">Manage teachers, CSV payroll imports, trial leads &amp; payouts.</p>
       </div>
       <form id="auth-form" class="mt-6 space-y-4">
         <div>
@@ -66,19 +67,26 @@
 
   <!-- Admin Dashboard -->
   <main id="dashboard-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Tabs -->
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DEC9]">
-      <div class="flex gap-2">
-        <button id="tab-leads" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
-          &#128233; Trial Requests <span id="new-leads-badge" class="ml-1.5 px-2 py-0.5 rounded-full bg-[#D69422] text-[#3B2818] text-[11px] font-extrabold">0</span>
+      <div class="flex flex-wrap gap-1 sm:gap-2">
+        <button data-tab="leads" class="admin-tab px-4 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
+          &#128233; Trial Requests <span id="new-leads-badge" class="ml-1 px-2 py-0.5 rounded-full bg-[#D69422] text-[#3B2818] text-[11px] font-extrabold">0</span>
         </button>
-        <button id="tab-payroll" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+        <button data-tab="teachers" class="admin-tab px-4 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+          &#128105;&#8205;&#127979; Teachers
+        </button>
+        <button data-tab="csv" class="admin-tab px-4 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+          &#128228; CSV Import
+        </button>
+        <button data-tab="payroll" class="admin-tab px-4 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
           &#128176; Payroll &amp; Hours
         </button>
       </div>
     </div>
 
     <!-- PANEL 1: TRIAL BOOKING LEADS -->
-    <section id="panel-leads" class="space-y-4">
+    <section id="panel-leads" class="admin-panel space-y-4">
       <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
         <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
           <div>
@@ -109,8 +117,166 @@
       </div>
     </section>
 
-    <!-- PANEL 2: PAYROLL & HOURS -->
-    <section id="panel-payroll" class="hidden space-y-6">
+    <!-- PANEL 2: TEACHERS (CREATE & MANAGE PROFILES) -->
+    <section id="panel-teachers" class="admin-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E5DEC9]">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#3B2818]">Create New Teacher Profile</h2>
+            <p class="text-xs text-[#5C4532] mt-0.5">Provisions a confirmed Educator Portal login directly via your Supabase backend without signing you out.</p>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#5C6924]/15 text-[#5C6924] w-fit">Admin Backend API</span>
+        </div>
+
+        <form id="create-teacher-form" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="t-name" class="block text-xs font-bold text-[#3B2818] mb-1">Full Name *</label>
+            <input id="t-name" type="text" required placeholder="e.g., Sarah Chen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="t-email" class="block text-xs font-bold text-[#3B2818] mb-1">Login Email *</label>
+            <input id="t-email" type="email" required placeholder="sarah@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="t-password" class="block text-xs font-bold text-[#3B2818] mb-1">Temporary Password * (min 6 chars)</label>
+            <input id="t-password" type="text" required minlength="6" placeholder="e.g., Integral2026!" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="t-rate" class="block text-xs font-bold text-[#3B2818] mb-1">Default Hourly Rate</label>
+            <input id="t-rate" type="number" step="0.01" min="0" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="t-phone" class="block text-xs font-bold text-[#3B2818] mb-1">Phone / WhatsApp (Optional)</label>
+            <input id="t-phone" type="text" placeholder="+27 ..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="t-subjects" class="block text-xs font-bold text-[#3B2818] mb-1">Subjects / Age Tracks (Optional)</label>
+            <input id="t-subjects" type="text" placeholder="e.g., Public Speaking, Ages 10–18" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p id="create-teacher-msg" class="text-xs font-semibold hidden"></p>
+            <button id="create-teacher-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-sm font-extrabold transition">
+              + Create Teacher Account
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Teachers Directory Table -->
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
+        <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#3B2818]">Active Teachers &amp; Staff</h3>
+            <p class="text-xs text-[#5C4532]">CSV uploads match rows using the exact Email shown below.</p>
+          </div>
+          <span id="teacher-count" class="text-xs font-bold text-[#6B543E]">0 staff</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F5EEDB] text-xs uppercase text-[#6B543E] border-b border-[#E5DEC9]">
+              <tr>
+                <th class="px-5 py-3">Name</th>
+                <th class="px-5 py-3">Email (CSV Match Key)</th>
+                <th class="px-5 py-3">Role</th>
+                <th class="px-5 py-3">Default Rate</th>
+                <th class="px-5 py-3">Subjects / Phone</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="teachers-tbody" class="divide-y divide-[#E5DEC9]/60">
+              <tr><td colspan="7" class="px-5 py-8 text-center text-[#6B543E]">Loading staff profiles...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: CSV IMPORT -->
+    <section id="panel-csv" class="admin-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5DEC9] pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#3B2818]">Bulk Import Teacher Hours &amp; Rates (CSV)</h2>
+            <p class="text-xs text-[#5C4532] mt-0.5">Upload your standard payroll CSV. Files are archived privately in Supabase and written straight into Payroll &amp; Hours.</p>
+          </div>
+          <button id="download-template-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] border border-[#E5DEC9] text-xs font-bold transition w-fit">
+            &#11015; Download Standard CSV Template
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#FAF4E3] border border-[#E5DEC9] text-xs text-[#5C4532] space-y-1">
+          <p class="font-bold text-[#3B2818]">Required CSV Columns:</p>
+          <p><code class="bg-white px-1.5 py-0.5 rounded border border-[#E5DEC9] text-[#8E4A1D] font-bold">teacher_email, teacher_name, class_date, student_or_group, hours, hourly_rate, notes</code></p>
+          <p>Use <code class="font-bold">YYYY-MM-DD</code> for dates. Leave <code class="font-bold">hourly_rate</code> blank on any row to automatically apply that teacher&rsquo;s default rate.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <input id="csv-file-input" type="file" accept=".csv,text/csv" class="flex-1 text-xs text-[#5C4532] file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-[#3B2818] file:text-[#FAF4E3] hover:file:bg-[#8E4A1D]" />
+          <button id="csv-upload-btn" type="button" disabled class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] disabled:opacity-40 disabled:cursor-not-allowed text-[#3B2818] text-sm font-extrabold transition">
+            Import to Backend &rarr;
+          </button>
+        </div>
+
+        <div id="csv-feedback" class="hidden p-4 rounded-xl text-xs space-y-1.5"></div>
+
+        <!-- Preview Table -->
+        <div id="csv-preview-wrap" class="hidden border border-[#E5DEC9] rounded-xl overflow-hidden">
+          <div class="bg-[#F5EEDB] px-4 py-2.5 flex items-center justify-between text-xs font-bold text-[#3B2818]">
+            <span id="csv-preview-title">Previewing 0 rows</span>
+            <button id="csv-clear-btn" type="button" class="text-red-700 hover:underline">Clear</button>
+          </div>
+          <div class="overflow-x-auto max-h-72">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#FAF4E3] text-[#6B543E] uppercase border-b border-[#E5DEC9]">
+                <tr>
+                  <th class="px-3 py-2">Teacher Email</th>
+                  <th class="px-3 py-2">Date</th>
+                  <th class="px-3 py-2">Student / Group</th>
+                  <th class="px-3 py-2">Hours</th>
+                  <th class="px-3 py-2">Rate</th>
+                  <th class="px-3 py-2">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="csv-preview-tbody" class="divide-y divide-[#E5DEC9]/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Import Batch Audit History -->
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
+        <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#3B2818]">CSV Import History</h3>
+            <p class="text-xs text-[#5C4532]">Rolling back a batch deletes every teaching session imported in that file.</p>
+          </div>
+          <button id="refresh-batches-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] text-xs font-bold border border-[#E5DEC9]">
+            &#8635; Refresh
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F5EEDB] text-xs uppercase text-[#6B543E] border-b border-[#E5DEC9]">
+              <tr>
+                <th class="px-5 py-3">Uploaded</th>
+                <th class="px-5 py-3">Filename</th>
+                <th class="px-5 py-3">Imported</th>
+                <th class="px-5 py-3">Skipped</th>
+                <th class="px-5 py-3 text-right">Rollback</th>
+              </tr>
+            </thead>
+            <tbody id="batches-tbody" class="divide-y divide-[#E5DEC9]/60">
+              <tr><td colspan="5" class="px-5 py-8 text-center text-[#6B543E]">No CSV imports yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: PAYROLL & HOURS -->
+    <section id="panel-payroll" class="admin-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h2 class="text-xl font-extrabold text-[#3B2818]">Payroll Overview</h2>
@@ -192,7 +358,7 @@
         <div class="p-5 border-b border-[#E5DEC9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="text-lg font-extrabold text-[#3B2818]">Detailed Teaching Session Logs</h3>
-            <p class="text-xs text-[#5C4532]">Every individual class logged during the selected period.</p>
+            <p class="text-xs text-[#5C4532]">Includes both educator-logged classes and bulk CSV imports.</p>
           </div>
           <button id="export-details-btn" type="button" class="px-4 py-2 rounded-xl bg-[#3B2818] hover:bg-[#8E4A1D] text-[#FAF4E3] text-xs font-bold transition w-fit">
             &#11015; Export Detailed CSV
@@ -229,31 +395,29 @@
     let allProfiles = [];
     let allLogs = [];
     let profileMap = {};
+    let parsedCsvRows = [];
+    let rawCsvContent = '';
+    let selectedCsvFile = null;
     let currency = localStorage.getItem('ie_currency') || 'R';
 
     const now = new Date();
     document.getElementById('filter-month').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     document.getElementById('currency-select').value = currency;
 
-    const tabLeads = document.getElementById('tab-leads');
-    const tabPayroll = document.getElementById('tab-payroll');
-    const panelLeads = document.getElementById('panel-leads');
-    const panelPayroll = document.getElementById('panel-payroll');
+    // Tab Navigation
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          b.className = 'admin-tab px-4 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
+        });
+        btn.className = 'admin-tab px-4 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
+        document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+      });
+    });
 
-    tabLeads.onclick = () => {
-      panelLeads.classList.remove('hidden');
-      panelPayroll.classList.add('hidden');
-      tabLeads.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
-      tabPayroll.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
-    };
-
-    tabPayroll.onclick = () => {
-      panelPayroll.classList.remove('hidden');
-      panelLeads.classList.add('hidden');
-      tabPayroll.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
-      tabLeads.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
-    };
-
+    // Auth
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = document.getElementById('auth-msg');
@@ -287,9 +451,12 @@
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('logout-btn').classList.remove('hidden');
-      await Promise.all([loadLeads(), loadPayrollData()]);
+      await Promise.all([loadLeads(), loadPayrollData(), loadImportBatches()]);
     }
 
+    // -----------------------------------------------------------------
+    // PANEL 1: TRIAL LEADS
+    // -----------------------------------------------------------------
     async function loadLeads() {
       const tbody = document.getElementById('leads-tbody');
       const { data: leads, error } = await db.from('trial_bookings').select('*').order('created_at', { ascending: false });
@@ -297,7 +464,6 @@
         tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-red-700">Error loading leads: ${escapeHtml(error.message)}</td></tr>`;
         return;
       }
-
       const newCount = (leads || []).filter(l => l.status === 'New').length;
       document.getElementById('new-leads-badge').textContent = newCount;
 
@@ -337,18 +503,248 @@
     }
 
     document.getElementById('refresh-leads-btn').addEventListener('click', loadLeads);
-
     window.updateLeadStatus = async (id, status) => {
       await db.from('trial_bookings').update({ status }).eq('id', id);
       loadLeads();
     };
-
     window.deleteLead = async (id) => {
       if (!confirm('Delete this trial request?')) return;
       await db.from('trial_bookings').delete().eq('id', id);
       loadLeads();
     };
 
+    // -----------------------------------------------------------------
+    // PANEL 2: CREATE & MANAGE TEACHERS
+    // -----------------------------------------------------------------
+    document.getElementById('create-teacher-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('create-teacher-btn');
+      const msg = document.getElementById('create-teacher-msg');
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+      msg.className = 'text-xs font-semibold text-[#6B543E]';
+      msg.textContent = 'Calling Supabase backend...';
+      msg.classList.remove('hidden');
+
+      const payload = {
+        full_name: document.getElementById('t-name').value.trim(),
+        email: document.getElementById('t-email').value.trim().toLowerCase(),
+        password: document.getElementById('t-password').value,
+        hourly_rate: parseFloat(document.getElementById('t-rate').value) || 0,
+        phone: document.getElementById('t-phone').value.trim(),
+        subjects: document.getElementById('t-subjects').value.trim()
+      };
+
+      const { data, error } = await db.functions.invoke('admin-create-teacher', { body: payload });
+      btn.disabled = false;
+      btn.textContent = '+ Create Teacher Account';
+
+      if (error || data?.error) {
+        msg.className = 'text-xs font-semibold text-red-700';
+        msg.textContent = 'Error: ' + (data?.error || error.message);
+        return;
+      }
+
+      msg.className = 'text-xs font-semibold text-[#5C6924]';
+      msg.textContent = `Teacher account created for ${data.email}! They can sign in immediately on educator.html.`;
+      document.getElementById('create-teacher-form').reset();
+      await loadPayrollData();
+    });
+
+    function renderTeachersTable() {
+      const tbody = document.getElementById('teachers-tbody');
+      document.getElementById('teacher-count').textContent = `${allProfiles.length} staff`;
+      if (!allProfiles.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-[#6B543E]">No teachers found. Create one above.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = allProfiles.map(p => {
+        const active = p.is_active !== false;
+        return `
+          <tr class="hover:bg-[#FAF4E3]/60">
+            <td class="px-5 py-3 font-bold text-[#3B2818]">${escapeHtml(p.full_name || 'Unnamed')}</td>
+            <td class="px-5 py-3 text-xs font-semibold text-[#8E4A1D]">${escapeHtml(p.email || '— (run SQL backfill)')}</td>
+            <td class="px-5 py-3 text-xs uppercase font-bold text-[#5C4532]">${escapeHtml(p.role)}</td>
+            <td class="px-5 py-3 font-bold">${currency} ${Number(p.hourly_rate || 0).toFixed(2)}</td>
+            <td class="px-5 py-3 text-xs text-[#5C4532]">
+              ${p.subjects ? `<div>${escapeHtml(p.subjects)}</div>` : ''}
+              ${p.phone ? `<div class="text-[#6B543E]">${escapeHtml(p.phone)}</div>` : (!p.subjects ? '—' : '')}
+            </td>
+            <td class="px-5 py-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${active ? 'bg-[#5C6924]/15 text-[#5C6924]' : 'bg-stone-200 text-stone-600'}">
+                ${active ? 'Active' : 'Inactive'}
+              </span>
+            </td>
+            <td class="px-5 py-3 text-right space-x-2 whitespace-nowrap">
+              <button onclick="updateEducatorRate('${p.id}', '${escapeHtml(p.full_name || 'Educator')}', ${Number(p.hourly_rate || 0)})" class="px-2.5 py-1 rounded-lg bg-[#FAF4E3] border border-[#E5DEC9] hover:bg-[#3B2818] hover:text-[#FAF4E3] text-xs font-bold transition">Edit Rate</button>
+              ${p.role !== 'admin' ? `<button onclick="toggleTeacherActive('${p.id}', ${!active})" class="text-xs font-bold text-[#8E4A1D] hover:underline">${active ? 'Deactivate' : 'Activate'}</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.toggleTeacherActive = async (id, nextState) => {
+      const { error } = await db.from('profiles').update({ is_active: nextState }).eq('id', id);
+      if (error) return alert('Error updating status: ' + error.message);
+      await loadPayrollData();
+    };
+
+    // -----------------------------------------------------------------
+    // PANEL 3: CSV IMPORT
+    // -----------------------------------------------------------------
+    document.getElementById('download-template-btn').addEventListener('click', () => {
+      const sampleEmail = allProfiles[0]?.email || 'teacher@integraledu.co.za';
+      const sampleName = allProfiles[0]?.full_name || 'Teacher Name';
+      const today = new Date().toISOString().slice(0, 10);
+      const csv = [
+        'teacher_email,teacher_name,class_date,student_or_group,hours,hourly_rate,notes',
+        `${sampleEmail},"${sampleName}",${today},"Minh (Ages 10-13)",1.5,250.00,"Public speaking module 3"`,
+        `${sampleEmail},"${sampleName}",${today},"Junior Explorers Group A",2.0,,"Blank rate uses teacher default"`
+      ].join('
+');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'IntegralEdu_Payroll_Import_Template.csv';
+      a.click();
+    });
+
+    document.getElementById('csv-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const feedback = document.getElementById('csv-feedback');
+      feedback.classList.add('hidden');
+
+      if (!file) {
+        resetCsvPreview();
+        return;
+      }
+      selectedCsvFile = file;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        rawCsvContent = reader.result || '';
+        const parsed = Papa.parse(rawCsvContent, {
+          header: true,
+          skipEmptyLines: true,
+          transformHeader: h => h.trim().toLowerCase()
+        });
+        parsedCsvRows = parsed.data || [];
+
+        if (!parsedCsvRows.length) {
+          feedback.className = 'p-4 rounded-xl text-xs bg-red-50 border border-red-200 text-red-700 font-semibold';
+          feedback.textContent = 'No data rows found in this CSV file.';
+          feedback.classList.remove('hidden');
+          resetCsvPreview();
+          return;
+        }
+
+        document.getElementById('csv-preview-title').textContent =
+          `Previewing ${Math.min(15, parsedCsvRows.length)} of ${parsedCsvRows.length} rows (${file.name})`;
+
+        document.getElementById('csv-preview-tbody').innerHTML = parsedCsvRows.slice(0, 15).map(r => `
+          <tr>
+            <td class="px-3 py-2 font-semibold text-[#8E4A1D]">${escapeHtml(r.teacher_email || '')}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.class_date || '')}</td>
+            <td class="px-3 py-2">${escapeHtml(r.student_or_group || '')}</td>
+            <td class="px-3 py-2">${escapeHtml(r.hours || '')}</td>
+            <td class="px-3 py-2">${escapeHtml(r.hourly_rate || '(default)')}</td>
+            <td class="px-3 py-2 text-[#6B543E]">${escapeHtml(r.notes || '')}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('csv-preview-wrap').classList.remove('hidden');
+        document.getElementById('csv-upload-btn').disabled = false;
+      };
+      reader.readAsText(file);
+    });
+
+    function resetCsvPreview() {
+      parsedCsvRows = [];
+      rawCsvContent = '';
+      selectedCsvFile = null;
+      document.getElementById('csv-file-input').value = '';
+      document.getElementById('csv-preview-wrap').classList.add('hidden');
+      document.getElementById('csv-upload-btn').disabled = true;
+    }
+
+    document.getElementById('csv-clear-btn').addEventListener('click', resetCsvPreview);
+
+    document.getElementById('csv-upload-btn').addEventListener('click', async () => {
+      if (!parsedCsvRows.length || !selectedCsvFile) return;
+      const btn = document.getElementById('csv-upload-btn');
+      const feedback = document.getElementById('csv-feedback');
+
+      btn.disabled = true;
+      btn.textContent = 'Importing...';
+      feedback.className = 'p-4 rounded-xl text-xs bg-[#FAF4E3] border border-[#E5DEC9] text-[#3B2818] font-semibold';
+      feedback.textContent = 'Validating rows and archiving CSV to backend...';
+      feedback.classList.remove('hidden');
+
+      const { data, error } = await db.functions.invoke('admin-import-csv', {
+        body: {
+          filename: selectedCsvFile.name,
+          rawCsv: rawCsvContent,
+          rows: parsedCsvRows
+        }
+      });
+
+      btn.textContent = 'Import to Backend →';
+
+      if (error || data?.error) {
+        btn.disabled = false;
+        feedback.className = 'p-4 rounded-xl text-xs bg-red-50 border border-red-200 text-red-700 font-semibold';
+        feedback.textContent = 'Import failed: ' + (data?.error || error.message);
+        return;
+      }
+
+      const errHtml = (data.errors && data.errors.length)
+        ? `<ul class="mt-2 list-disc pl-5 text-red-700 font-normal space-y-0.5">${data.errors.slice(0, 10).map(er => `<li>${escapeHtml(er)}</li>`).join('')}</ul>`
+        : '';
+
+      feedback.className = 'p-4 rounded-xl text-xs bg-[#FAF4E3] border-2 border-[#5C6924] text-[#3B2818]';
+      feedback.innerHTML = `<p class="font-extrabold text-[#5C6924]">&#10003; Import complete: ${data.imported} row(s) imported, ${data.skipped} skipped.</p>${errHtml}`;
+
+      resetCsvPreview();
+      await Promise.all([loadPayrollData(), loadImportBatches()]);
+    });
+
+    async function loadImportBatches() {
+      const tbody = document.getElementById('batches-tbody');
+      const { data, error } = await db.from('import_batches').select('*').order('created_at', { ascending: false });
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-6 text-center text-xs text-[#6B543E]">Run supabase_backend_upgrade.sql to enable CSV batch tracking.</td></tr>`;
+        return;
+      }
+      if (!data || !data.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-8 text-center text-[#6B543E]">No CSV imports yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map(b => `
+        <tr class="hover:bg-[#FAF4E3]/60">
+          <td class="px-5 py-3 text-xs text-[#6B543E] whitespace-nowrap">${new Date(b.created_at).toLocaleString()}</td>
+          <td class="px-5 py-3 font-bold text-[#3B2818]">${escapeHtml(b.filename)}</td>
+          <td class="px-5 py-3 font-bold text-[#5C6924]">${b.rows_imported}</td>
+          <td class="px-5 py-3 text-[#8E4A1D]">${b.rows_skipped}</td>
+          <td class="px-5 py-3 text-right">
+            <button onclick="rollbackBatch('${b.id}', '${escapeHtml(b.filename)}')" class="text-xs text-red-700 hover:underline font-bold">Rollback Batch</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('refresh-batches-btn').addEventListener('click', loadImportBatches);
+
+    window.rollbackBatch = async (id, filename) => {
+      if (!confirm(`Rollback "${filename}"? This will permanently delete all teaching sessions imported from this file.`)) return;
+      const { error } = await db.from('import_batches').delete().eq('id', id);
+      if (error) return alert('Rollback error: ' + error.message);
+      await Promise.all([loadImportBatches(), loadPayrollData()]);
+    };
+
+    // -----------------------------------------------------------------
+    // PANEL 4: PAYROLL & HOURS
+    // -----------------------------------------------------------------
     async function loadPayrollData() {
       const [{ data: profiles }, { data: logs }] = await Promise.all([
         db.from('profiles').select('*').in('role', ['educator', 'admin']).order('full_name', { ascending: true }),
@@ -366,6 +762,7 @@
         allProfiles.map(p => `<option value="${p.id}">${escapeHtml(p.full_name || 'Unnamed Educator')}</option>`).join('');
       if ([...select.options].some(o => o.value === prev)) select.value = prev;
 
+      renderTeachersTable();
       renderPayroll();
     }
 
@@ -496,6 +893,7 @@
     document.getElementById('currency-select').addEventListener('change', (e) => {
       currency = e.target.value;
       localStorage.setItem('ie_currency', currency);
+      renderTeachersTable();
       renderPayroll();
     });
 
