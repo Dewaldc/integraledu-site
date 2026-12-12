@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Educator Portal | Integral Edu</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -33,122 +34,115 @@
     </div>
   </header>
 
-  <!-- Auth View -->
+  <!-- Locked-Down Sign-In Only View -->
   <main id="auth-section" class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
       <div class="text-center">
         <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
-        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/15 px-3 py-1 rounded-full">Educators Only</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/20 px-3 py-1 rounded-full">Authorized Staff Only</span>
         <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Educator Sign In</h1>
-        <p class="mt-1 text-sm text-[#6B543E]">Sync study materials, log hours &amp; calculate earnings.</p>
-      </div>
-
-      <div class="mt-6 flex rounded-xl bg-[#FAF4E3] p-1 text-sm font-semibold">
-        <button id="mode-login" type="button" class="flex-1 py-2 rounded-lg bg-white text-[#3B2818] shadow-sm">Sign In</button>
-        <button id="mode-signup" type="button" class="flex-1 py-2 rounded-lg text-[#6B543E] hover:text-[#3B2818]">Create Account</button>
+        <p class="mt-1 text-sm text-[#5C4532]">Sign in with your Integral Edu staff credentials to log hours, sync study materials, and manage live class links.</p>
       </div>
 
       <form id="auth-form" class="mt-6 space-y-4">
-        <div id="signup-fields" class="hidden space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Full Name</label>
-            <input id="auth-name" type="text" placeholder="e.g., Sarah Chen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Default Hourly Rate</label>
-            <input id="auth-rate" type="number" step="0.01" min="0" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
-          </div>
+        <div>
+          <label for="auth-email" class="block text-xs font-bold text-[#3B2818] mb-1">Staff Email Address</label>
+          <input id="auth-email" type="email" required placeholder="teacher@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Email Address</label>
-          <input id="auth-email" type="email" required placeholder="teacher@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
+          <label for="auth-password" class="block text-xs font-bold text-[#3B2818] mb-1">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Password</label>
-          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm focus:ring-2 focus:ring-[#D69422] outline-none" />
-        </div>
+        <p id="auth-msg" class="text-xs font-semibold hidden"></p>
 
-        <p id="auth-msg" class="text-xs font-medium hidden"></p>
-
-        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
-          Sign In
+        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm transition">
+          Sign In to Educator Portal
         </button>
       </form>
+
+      <div class="mt-6 pt-4 border-t border-[#E5DEC9] text-center space-y-1.5 text-xs text-[#6B543E]">
+        <p>Educator accounts are provisioned by the Academy Admin.</p>
+        <p>Looking for student homework? <a href="student.html" class="font-bold text-[#5C6924] hover:underline">Go to Student Portal &rarr;</a></p>
+      </div>
     </div>
   </main>
 
-  <!-- Dashboard View -->
+  <!-- Educator Dashboard View -->
   <main id="dashboard-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5DEC9]">
       <div>
         <h1 class="text-2xl font-extrabold text-[#3B2818]">Welcome, <span id="educator-name">Educator</span></h1>
-        <p class="text-sm text-[#6B543E]">Materials uploaded here sync immediately to the Student Portal.</p>
+        <p class="text-sm text-[#5C4532]">Materials and live classroom links updated here sync immediately to the Student Portal.</p>
       </div>
       <div class="flex items-center gap-3">
-        <label class="text-xs font-semibold text-[#6B543E]">Currency:</label>
-        <select id="currency-select" class="px-3 py-1.5 rounded-lg border border-[#E5DEC9] bg-white text-sm font-semibold text-[#3B2818]">
+        <label for="currency-select" class="text-xs font-bold text-[#6B543E]">Currency:</label>
+        <select id="currency-select" class="px-3 py-1.5 rounded-lg border border-[#E5DEC9] bg-white text-sm font-bold text-[#3B2818]">
           <option value="R">ZAR (R)</option>
           <option value="$">USD ($)</option>
         </select>
       </div>
     </div>
 
-    <div class="mt-6 flex gap-2 border-b border-[#E5DEC9]">
-      <button id="tab-hours" class="px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
+    <!-- Navigation Tabs -->
+    <div class="mt-6 flex flex-wrap gap-2 border-b border-[#E5DEC9]">
+      <button id="tab-hours" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]">
         &#9201; Hours, Rates &amp; Earnings
       </button>
-      <button id="tab-materials" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+      <button id="tab-materials" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
         &#128218; Sync Study Materials
+      </button>
+      <button id="tab-classroom" type="button" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]">
+        &#127909; Live Classroom Links
       </button>
     </div>
 
     <!-- PANEL 1: HOURS & EARNINGS -->
     <section id="panel-hours" class="mt-6 space-y-6">
-      <div class="grid sm:grid-cols-4 gap-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <p class="text-xs font-semibold text-[#6B543E] uppercase">This Month Hours</p>
+          <p class="text-xs font-bold text-[#6B543E] uppercase">This Month Hours</p>
           <p id="stat-month-hours" class="mt-1 text-2xl font-extrabold text-[#3B2818]">0.00 hrs</p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <p class="text-xs font-semibold text-[#6B543E] uppercase">This Month Earnings</p>
-          <p id="stat-month-earnings" class="mt-1 text-2xl font-extrabold text-[#7B8932]">R 0.00</p>
+          <p class="text-xs font-bold text-[#6B543E] uppercase">This Month Earnings</p>
+          <p id="stat-month-earnings" class="mt-1 text-2xl font-extrabold text-[#5C6924]">R 0.00</p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <p class="text-xs font-semibold text-[#6B543E] uppercase">All-Time Earnings</p>
+          <p class="text-xs font-bold text-[#6B543E] uppercase">All-Time Earnings</p>
           <p id="stat-total-earnings" class="mt-1 text-2xl font-extrabold text-[#8E4A1D]">R 0.00</p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9]">
-          <p class="text-xs font-semibold text-[#6B543E] uppercase">Default Rate / Hr</p>
+          <p class="text-xs font-bold text-[#6B543E] uppercase">Default Rate / Hr</p>
           <div class="mt-1 flex items-center gap-2">
-            <input id="default-rate-input" type="number" step="0.01" class="w-24 px-2 py-1 rounded-lg border border-[#E5DEC9] text-sm font-bold text-[#3B2818]" />
-            <button id="save-rate-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#3B2818] text-[#FAF4E3] text-xs font-semibold hover:bg-[#D69422] transition">Save</button>
+            <input id="default-rate-input" type="number" step="0.01" min="0" class="w-24 px-2 py-1 rounded-lg border border-[#E5DEC9] text-sm font-bold text-[#3B2818]" />
+            <button id="save-rate-btn" type="button" class="px-3 py-1 rounded-lg bg-[#3B2818] text-[#FAF4E3] text-xs font-bold hover:bg-[#8E4A1D] transition">Save</button>
           </div>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
-        <h2 class="text-lg font-bold text-[#3B2818]">Log a Teaching Session</h2>
+        <h2 class="text-lg font-extrabold text-[#3B2818]">Log a Teaching Session</h2>
         <form id="log-form" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
           <div>
-            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Date</label>
+            <label for="log-date" class="block text-xs font-bold text-[#6B543E] mb-1">Date</label>
             <input id="log-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div class="lg:col-span-2">
-            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Student / Group Name</label>
+            <label for="log-student" class="block text-xs font-bold text-[#6B543E] mb-1">Student / Group Name</label>
             <input id="log-student" type="text" required placeholder="e.g., Leo (Ages 10–13) Public Speaking" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Hours</label>
+            <label for="log-hours" class="block text-xs font-bold text-[#6B543E] mb-1">Hours</label>
             <input id="log-hours" type="number" step="0.25" min="0.25" required placeholder="1.0" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#6B543E] mb-1">Rate / Hr</label>
+            <label for="log-rate" class="block text-xs font-bold text-[#6B543E] mb-1">Rate / Hr</label>
             <input id="log-rate" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm transition">
               + Log Class
             </button>
           </div>
@@ -161,8 +155,8 @@
 
       <div class="bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden">
         <div class="p-5 border-b border-[#E5DEC9] flex items-center justify-between">
-          <h2 class="text-lg font-bold text-[#3B2818]">Teaching Log &amp; Payroll History</h2>
-          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">
+          <h2 class="text-lg font-extrabold text-[#3B2818]">Teaching Log &amp; Payroll History</h2>
+          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">
             &#11015; Export CSV
           </button>
         </div>
@@ -190,17 +184,17 @@
     <!-- PANEL 2: STUDY MATERIALS SYNC -->
     <section id="panel-materials" class="hidden mt-6 space-y-6">
       <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
-        <h2 class="text-lg font-bold text-[#3B2818]">Upload &amp; Sync Study Material</h2>
-        <p class="text-xs text-[#6B543E] mt-1">Upload a PDF/worksheet/audio file OR paste an external link. Students in that age group see it immediately.</p>
+        <h2 class="text-lg font-extrabold text-[#3B2818]">Upload &amp; Sync Study Material</h2>
+        <p class="text-xs text-[#5C4532] mt-1">Upload a PDF/worksheet/audio file OR paste an external link. Students in that age group see it immediately.</p>
 
         <form id="material-form" class="mt-5 grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Material Title</label>
+            <label for="mat-title" class="block text-xs font-bold text-[#3B2818] mb-1">Material Title *</label>
             <input id="mat-title" type="text" required placeholder="e.g., Week 4: Impromptu Speech Prompts" class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-[#3B2818] mb-1">Age Group</label>
+              <label for="mat-age" class="block text-xs font-bold text-[#3B2818] mb-1">Age Group</label>
               <select id="mat-age" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white">
                 <option value="Ages 6–9">Ages 6–9</option>
                 <option value="Ages 10–13" selected>Ages 10–13</option>
@@ -209,7 +203,7 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#3B2818] mb-1">Category</label>
+              <label for="mat-category" class="block text-xs font-bold text-[#3B2818] mb-1">Category</label>
               <select id="mat-category" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white">
                 <option value="English">English</option>
                 <option value="Public Speaking">Public Speaking</option>
@@ -220,23 +214,23 @@
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Short Description / Instructions</label>
+            <label for="mat-desc" class="block text-xs font-bold text-[#3B2818] mb-1">Short Description / Instructions</label>
             <input id="mat-desc" type="text" placeholder="e.g., Read pages 1–3 aloud before Thursday's class." class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Upload File (PDF, DOCX, PPTX, MP3, Image)</label>
-            <input id="mat-file" type="file" class="w-full text-xs text-[#6B543E] file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#FAF4E3] file:text-[#8E4A1D] hover:file:bg-[#E5DEC9]" />
+            <label for="mat-file" class="block text-xs font-bold text-[#3B2818] mb-1">Upload File (PDF, DOCX, PPTX, MP3, Image)</label>
+            <input id="mat-file" type="file" class="w-full text-xs text-[#6B543E] file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FAF4E3] file:text-[#8E4A1D] hover:file:bg-[#E5DEC9]" />
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">OR Paste External Link (optional if uploading file)</label>
+            <label for="mat-url" class="block text-xs font-bold text-[#3B2818] mb-1">OR Paste External Link (optional if uploading file)</label>
             <input id="mat-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-sm" />
           </div>
 
           <div class="sm:col-span-2 flex items-center justify-between pt-2">
             <p id="mat-status" class="text-xs font-semibold"></p>
-            <button id="mat-submit" type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+            <button id="mat-submit" type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm transition">
               Sync to Student Portal
             </button>
           </div>
@@ -244,9 +238,59 @@
       </div>
 
       <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
-        <h2 class="text-lg font-bold text-[#3B2818] mb-4">Synced Study Library</h2>
+        <h2 class="text-lg font-extrabold text-[#3B2818] mb-4">Synced Study Library</h2>
         <div id="materials-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <p class="text-sm text-[#6B543E]">Loading materials...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LIVE CLASSROOM LINKS -->
+    <section id="panel-classroom" class="hidden mt-6 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
+        <h2 class="text-lg font-extrabold text-[#3B2818]">Set Live Classroom Link (Zoom / Google Meet / VooV)</h2>
+        <p class="text-xs text-[#5C4532] mt-1">Saving a link for an age group updates the <strong>Join Live Classroom</strong> button inside the Student Portal instantly.</p>
+
+        <form id="classroom-form" class="mt-5 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cls-age" class="block text-xs font-bold text-[#3B2818] mb-1">Age Group</label>
+            <select id="cls-age" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm bg-white">
+              <option value="Ages 6–9">Junior Explorers (Ages 6–9)</option>
+              <option value="Ages 10–13" selected>Rising Speakers (Ages 10–13)</option>
+              <option value="Ages 14–18">Teen Achievers (Ages 14–18)</option>
+              <option value="All Ages">All Ages (General Room)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cls-platform" class="block text-xs font-bold text-[#3B2818] mb-1">Platform</label>
+            <select id="cls-platform" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm bg-white">
+              <option value="Zoom">Zoom</option>
+              <option value="Google Meet">Google Meet</option>
+              <option value="VooV Meeting">VooV Meeting (China / Asia)</option>
+              <option value="Microsoft Teams">Microsoft Teams</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="cls-url" class="block text-xs font-bold text-[#3B2818] mb-1">Live Meeting URL *</label>
+            <input id="cls-url" type="url" required placeholder="https://zoom.us/j/... or https://meet.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="cls-note" class="block text-xs font-bold text-[#3B2818] mb-1">Schedule / Passcode Note (Optional)</label>
+            <input id="cls-note" type="text" placeholder="e.g., Tuesdays & Thursdays 18:00 GMT+7 | Passcode: 1234" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm" />
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between pt-1">
+            <p id="cls-status" class="text-xs font-semibold"></p>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm transition">
+              Save Live Classroom Link
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
+        <h2 class="text-lg font-extrabold text-[#3B2818] mb-4">Active Live Classrooms</h2>
+        <div id="classrooms-list" class="grid sm:grid-cols-2 gap-4">
+          <p class="text-sm text-[#6B543E]">Loading classroom links...</p>
         </div>
       </div>
     </section>
@@ -258,77 +302,31 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = null;
+    let currentRole = null;
     let cachedLogs = [];
-    let isSignup = false;
     let currency = localStorage.getItem('ie_currency') || 'R';
 
     document.getElementById('currency-select').value = currency;
     document.getElementById('log-date').valueAsDate = new Date();
 
-    const modeLogin = document.getElementById('mode-login');
-    const modeSignup = document.getElementById('mode-signup');
-    const signupFields = document.getElementById('signup-fields');
-    const authSubmit = document.getElementById('auth-submit');
-
-    modeLogin.onclick = () => {
-      isSignup = false;
-      signupFields.classList.add('hidden');
-      authSubmit.textContent = 'Sign In';
-      modeLogin.className = 'flex-1 py-2 rounded-lg bg-white text-[#3B2818] shadow-sm';
-      modeSignup.className = 'flex-1 py-2 rounded-lg text-[#6B543E] hover:text-[#3B2818]';
-    };
-
-    modeSignup.onclick = () => {
-      isSignup = true;
-      signupFields.classList.remove('hidden');
-      authSubmit.textContent = 'Create Educator Account';
-      modeSignup.className = 'flex-1 py-2 rounded-lg bg-white text-[#3B2818] shadow-sm';
-      modeLogin.className = 'flex-1 py-2 rounded-lg text-[#6B543E] hover:text-[#3B2818]';
-    };
-
+    // Sign-In Only Form Handler
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = document.getElementById('auth-msg');
-      msg.className = 'text-xs font-medium text-[#6B543E]';
-      msg.textContent = 'Please wait...';
+      msg.className = 'text-xs font-semibold text-[#6B543E]';
+      msg.textContent = 'Verifying staff credentials...';
       msg.classList.remove('hidden');
 
       const email = document.getElementById('auth-email').value.trim();
       const password = document.getElementById('auth-password').value;
 
-      if (isSignup) {
-        const fullName = document.getElementById('auth-name').value.trim() || 'Educator';
-        const rate = parseFloat(document.getElementById('auth-rate').value) || 0;
-        const { data, error } = await db.auth.signUp({ email, password });
-
-        if (error) {
-          msg.className = 'text-xs font-medium text-red-600';
-          msg.textContent = error.message;
-          return;
-        }
-        if (data.user) {
-          await db.from('profiles').upsert({
-            id: data.user.id,
-            full_name: fullName,
-            role: 'educator',
-            hourly_rate: rate
-          });
-        }
-        if (!data.session) {
-          msg.className = 'text-xs font-medium text-[#7B8932]';
-          msg.textContent = 'Account created! Please check your email to confirm your account, then sign in.';
-          return;
-        }
-        initDashboard(data.user);
-      } else {
-        const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error) {
-          msg.className = 'text-xs font-medium text-red-600';
-          msg.textContent = error.message;
-          return;
-        }
-        initDashboard(data.user);
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        msg.className = 'text-xs font-semibold text-red-700';
+        msg.textContent = error.message;
+        return;
       }
+      await initEducator(data.user);
     });
 
     document.getElementById('logout-btn').addEventListener('click', async () => {
@@ -336,24 +334,55 @@
       location.reload();
     });
 
-    const tabHours = document.getElementById('tab-hours');
-    const tabMaterials = document.getElementById('tab-materials');
-    const panelHours = document.getElementById('panel-hours');
-    const panelMaterials = document.getElementById('panel-materials');
+    // Strict Role-Guarded Init
+    async function initEducator(user) {
+      const { data: profile, error } = await db
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
 
-    tabHours.onclick = () => {
-      panelHours.classList.remove('hidden');
-      panelMaterials.classList.add('hidden');
-      tabHours.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
-      tabMaterials.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
-    };
+      if (error || !profile || !['educator', 'admin'].includes(profile.role)) {
+        await db.auth.signOut();
+        const msg = document.getElementById('auth-msg');
+        msg.className = 'text-xs font-semibold text-red-700';
+        msg.innerHTML = 'Access denied. This portal is for authorized educators only. <a href="student.html" class="underline font-bold">Go to Student Portal &rarr;</a>';
+        msg.classList.remove('hidden');
+        return;
+      }
 
-    tabMaterials.onclick = () => {
-      panelMaterials.classList.remove('hidden');
-      panelHours.classList.add('hidden');
-      tabMaterials.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
-      tabHours.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
-    };
+      currentUser = user;
+      currentRole = profile.role;
+
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+
+      const rate = profile.hourly_rate ?? 0;
+      document.getElementById('educator-name').textContent = profile.full_name || user.email;
+      document.getElementById('default-rate-input').value = rate;
+      document.getElementById('log-rate').value = rate;
+
+      await Promise.all([loadLogs(), loadMaterials(), loadClassrooms()]);
+    }
+
+    // Tabs
+    const tabs = [
+      { btn: document.getElementById('tab-hours'), panel: document.getElementById('panel-hours') },
+      { btn: document.getElementById('tab-materials'), panel: document.getElementById('panel-materials') },
+      { btn: document.getElementById('tab-classroom'), panel: document.getElementById('panel-classroom') }
+    ];
+
+    tabs.forEach(({ btn, panel }) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.panel.classList.add('hidden');
+          t.btn.className = 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-[#6B543E] hover:text-[#3B2818]';
+        });
+        panel.classList.remove('hidden');
+        btn.className = 'px-5 py-3 text-sm font-bold border-b-2 border-[#D69422] text-[#8E4A1D]';
+      });
+    });
 
     document.getElementById('currency-select').addEventListener('change', (e) => {
       currency = e.target.value;
@@ -361,28 +390,10 @@
       renderLogs();
     });
 
-    async function initDashboard(user) {
-      currentUser = user;
-      document.getElementById('auth-section').classList.add('hidden');
-      document.getElementById('dashboard-section').classList.remove('hidden');
-      document.getElementById('logout-btn').classList.remove('hidden');
-
-      const { data: profile } = await db.from('profiles').select('*').eq('id', user.id).single();
-      if (profile) {
-        document.getElementById('educator-name').textContent = profile.full_name || user.email;
-        document.getElementById('default-rate-input').value = profile.hourly_rate || 0;
-        document.getElementById('log-rate').value = profile.hourly_rate || 0;
-      } else {
-        document.getElementById('educator-name').textContent = user.email;
-      }
-
-      loadLogs();
-      loadMaterials();
-    }
-
     document.getElementById('save-rate-btn').addEventListener('click', async () => {
       const rate = parseFloat(document.getElementById('default-rate-input').value) || 0;
-      await db.from('profiles').upsert({ id: currentUser.id, role: 'educator', hourly_rate: rate });
+      const { error } = await db.from('profiles').update({ hourly_rate: rate }).eq('id', currentUser.id);
+      if (error) return alert('Error saving rate: ' + error.message);
       document.getElementById('log-rate').value = rate;
       alert('Default hourly rate saved!');
     });
@@ -401,10 +412,10 @@
 
       const { error } = await db.from('teaching_logs').insert(payload);
       if (error) {
-        status.className = 'mt-3 text-xs font-semibold text-red-600';
+        status.className = 'mt-3 text-xs font-semibold text-red-700';
         status.textContent = 'Error: ' + error.message;
       } else {
-        status.className = 'mt-3 text-xs font-semibold text-[#7B8932]';
+        status.className = 'mt-3 text-xs font-semibold text-[#5C6924]';
         status.textContent = 'Class logged & earnings calculated!';
         document.getElementById('log-student').value = '';
         document.getElementById('log-hours').value = '';
@@ -449,15 +460,15 @@
       }
 
       tbody.innerHTML = cachedLogs.map(log => `
-        <tr class="hover:bg-[#FAF4E3]/50">
+        <tr class="hover:bg-[#FAF4E3]/60">
           <td class="px-5 py-3 font-medium whitespace-nowrap">${log.class_date}</td>
           <td class="px-5 py-3 font-semibold text-[#3B2818]">${escapeHtml(log.student_or_group)}</td>
           <td class="px-5 py-3">${Number(log.hours).toFixed(2)}</td>
           <td class="px-5 py-3">${currency} ${Number(log.hourly_rate).toFixed(2)}</td>
-          <td class="px-5 py-3 font-bold text-[#7B8932]">${currency} ${Number(log.earnings || (log.hours * log.hourly_rate)).toFixed(2)}</td>
+          <td class="px-5 py-3 font-bold text-[#5C6924]">${currency} ${Number(log.earnings || (log.hours * log.hourly_rate)).toFixed(2)}</td>
           <td class="px-5 py-3 text-[#6B543E] text-xs">${escapeHtml(log.notes || '—')}</td>
           <td class="px-5 py-3 text-right">
-            <button onclick="deleteLog('${log.id}')" class="text-xs text-red-600 hover:underline font-semibold">Delete</button>
+            <button onclick="deleteLog('${log.id}')" class="text-xs text-red-700 hover:underline font-bold">Delete</button>
           </td>
         </tr>
       `).join('');
@@ -480,13 +491,15 @@
         l.earnings || (l.hours * l.hourly_rate),
         `"${(l.notes || '').replace(/"/g, '""')}"`
       ]);
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('
+');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = `IntegralEdu_Teaching_Log_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     });
 
+    // Study Materials Sync
     document.getElementById('material-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = document.getElementById('mat-status');
@@ -503,7 +516,7 @@
         const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
         const { error: uploadErr } = await db.storage.from('study-materials').upload(cleanName, file);
         if (uploadErr) {
-          status.className = 'text-xs font-semibold text-red-600';
+          status.className = 'text-xs font-semibold text-red-700';
           status.textContent = 'Upload failed: ' + uploadErr.message;
           btn.disabled = false;
           return;
@@ -513,7 +526,7 @@
       }
 
       if (!finalUrl) {
-        status.className = 'text-xs font-semibold text-red-600';
+        status.className = 'text-xs font-semibold text-red-700';
         status.textContent = 'Please select a file or paste a link.';
         btn.disabled = false;
         return;
@@ -530,10 +543,10 @@
 
       btn.disabled = false;
       if (error) {
-        status.className = 'text-xs font-semibold text-red-600';
+        status.className = 'text-xs font-semibold text-red-700';
         status.textContent = 'Error: ' + error.message;
       } else {
-        status.className = 'text-xs font-semibold text-[#7B8932]';
+        status.className = 'text-xs font-semibold text-[#5C6924]';
         status.textContent = 'Synced! Students can now access this material.';
         document.getElementById('material-form').reset();
         loadMaterials();
@@ -551,15 +564,15 @@
         <div class="p-4 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/60 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#7B8932]/15 text-[#7B8932] font-bold">${escapeHtml(m.age_group)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#7B8932]/15 text-[#5C6924] font-bold">${escapeHtml(m.age_group)}</span>
               <span class="text-[#8E4A1D] font-semibold">${escapeHtml(m.category)}</span>
             </div>
             <h3 class="mt-2 font-bold text-[#3B2818] text-sm">${escapeHtml(m.title)}</h3>
-            <p class="mt-1 text-xs text-[#6B543E]">${escapeHtml(m.description || 'No description')}</p>
+            <p class="mt-1 text-xs text-[#5C4532]">${escapeHtml(m.description || 'No description')}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-[#E5DEC9] flex items-center justify-between text-xs">
             <a href="${m.file_url}" target="_blank" rel="noopener" class="text-[#8E4A1D] font-bold hover:underline">Open / Download &rarr;</a>
-            ${m.uploaded_by === currentUser.id ? `<button onclick="deleteMaterial('${m.id}')" class="text-red-600 hover:underline font-semibold">Delete</button>` : ''}
+            ${(m.uploaded_by === currentUser.id || currentRole === 'admin') ? `<button onclick="deleteMaterial('${m.id}')" class="text-red-700 hover:underline font-bold">Delete</button>` : ''}
           </div>
         </div>
       `).join('');
@@ -571,12 +584,71 @@
       loadMaterials();
     };
 
+    // Live Classroom Links Management
+    document.getElementById('classroom-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('cls-status');
+      status.className = 'text-xs font-semibold text-[#6B543E]';
+      status.textContent = 'Saving live classroom link...';
+
+      const payload = {
+        age_group: document.getElementById('cls-age').value,
+        platform: document.getElementById('cls-platform').value,
+        meeting_url: document.getElementById('cls-url').value.trim(),
+        schedule_note: document.getElementById('cls-note').value.trim(),
+        updated_by: currentUser.id,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await db.from('classroom_links').upsert(payload, { onConflict: 'age_group' });
+      if (error) {
+        status.className = 'text-xs font-semibold text-red-700';
+        status.textContent = 'Error: ' + error.message;
+      } else {
+        status.className = 'text-xs font-semibold text-[#5C6924]';
+        status.textContent = 'Live classroom link synced to Student Portal!';
+        document.getElementById('classroom-form').reset();
+        loadClassrooms();
+      }
+    });
+
+    async function loadClassrooms() {
+      const { data } = await db.from('classroom_links').select('*').order('age_group', { ascending: true });
+      const list = document.getElementById('classrooms-list');
+      if (!data || !data.length) {
+        list.innerHTML = '<p class="text-sm text-[#6B543E]">No live classroom links set yet.</p>';
+        return;
+      }
+      list.innerHTML = data.map(c => `
+        <div class="p-4 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/60 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#3B2818] text-[#FAF4E3] font-bold">${escapeHtml(c.age_group)}</span>
+              <span class="font-bold text-[#8E4A1D]">${escapeHtml(c.platform)}</span>
+            </div>
+            <p class="mt-2 text-xs text-[#5C4532] break-all">${escapeHtml(c.meeting_url)}</p>
+            ${c.schedule_note ? `<p class="mt-1 text-xs font-semibold text-[#3B2818]">&#128337; ${escapeHtml(c.schedule_note)}</p>` : ''}
+          </div>
+          <div class="pt-2 border-t border-[#E5DEC9] flex items-center justify-between text-xs">
+            <a href="${c.meeting_url}" target="_blank" rel="noopener" class="font-bold text-[#5C6924] hover:underline">Test Room Link &rarr;</a>
+            <button onclick="deleteClassroom('${c.id}')" class="text-red-700 hover:underline font-bold">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.deleteClassroom = async (id) => {
+      if (!confirm('Remove this live classroom link?')) return;
+      await db.from('classroom_links').delete().eq('id', id);
+      loadClassrooms();
+    };
+
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
     db.auth.getSession().then(({ data: { session } }) => {
-      if (session) initDashboard(session.user);
+      if (session) initEducator(session.user);
     });
   </script>
 </body>

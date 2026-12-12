@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Student Portal | Integral Edu</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -38,9 +39,9 @@
     <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
       <div class="text-center">
         <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
-        <span class="text-xs font-bold uppercase tracking-wider text-[#7B8932] bg-[#7B8932]/15 px-3 py-1 rounded-full">Student Study Hub</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#5C6924] bg-[#7B8932]/15 px-3 py-1 rounded-full">Student Study Hub</span>
         <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Student Sign In</h1>
-        <p class="mt-1 text-sm text-[#6B543E]">Access your synced lessons, worksheets &amp; speaking practice.</p>
+        <p class="mt-1 text-sm text-[#5C4532]">Access your live class links, synced worksheets &amp; speaking practice.</p>
       </div>
 
       <div class="mt-6 flex rounded-xl bg-[#FAF4E3] p-1 text-sm font-semibold">
@@ -51,11 +52,11 @@
       <form id="auth-form" class="mt-6 space-y-4">
         <div id="signup-fields" class="hidden space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Student Name</label>
+            <label for="auth-name" class="block text-xs font-bold text-[#3B2818] mb-1">Student Name</label>
             <input id="auth-name" type="text" placeholder="e.g., Mei Lin" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#3B2818] mb-1">Age Group</label>
+            <label for="auth-age" class="block text-xs font-bold text-[#3B2818] mb-1">Age Group</label>
             <select id="auth-age" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm bg-white outline-none focus:ring-2 focus:ring-[#D69422]">
               <option value="Ages 6–9">Junior Explorers (Ages 6–9)</option>
               <option value="Ages 10–13" selected>Rising Speakers (Ages 10–13)</option>
@@ -65,18 +66,18 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Email Address</label>
+          <label for="auth-email" class="block text-xs font-bold text-[#3B2818] mb-1">Email Address</label>
           <input id="auth-email" type="email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Password</label>
+          <label for="auth-password" class="block text-xs font-bold text-[#3B2818] mb-1">Password</label>
           <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
 
-        <p id="auth-msg" class="text-xs font-medium hidden"></p>
+        <p id="auth-msg" class="text-xs font-semibold hidden"></p>
 
-        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm transition">
           Sign In
         </button>
       </form>
@@ -85,21 +86,20 @@
 
   <!-- Student Dashboard -->
   <main id="dashboard-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <!-- Banner -->
     <div class="bg-gradient-to-r from-[#3B2818] to-[#5A3E28] text-[#FAF4E3] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
       <div>
         <span id="student-track-badge" class="inline-block px-3 py-1 rounded-full bg-[#D69422] text-[#3B2818] text-xs font-extrabold uppercase">Ages 10–13</span>
         <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold">Hello, <span id="student-name">Student</span>!</h1>
-        <p class="mt-1 text-sm text-[#E5DEC9]">Your study materials from your Integral Edu teachers are synced below.</p>
+        <p class="mt-1 text-sm text-[#E5DEC9]">Your study materials and live class links from your Integral Edu teachers are synced below.</p>
       </div>
-      <div class="flex items-center gap-2">
-        <select id="filter-age" class="px-3 py-2 rounded-xl bg-white/15 border border-[#E5DEC9]/25 text-[#FAF4E3] text-xs font-bold outline-none">
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filter-age" aria-label="Filter by age group" class="px-3 py-2 rounded-xl bg-white/15 border border-[#E5DEC9]/25 text-[#FAF4E3] text-xs font-bold outline-none">
           <option value="ALL" class="text-[#3B2818]">All Age Groups</option>
           <option value="Ages 6–9" class="text-[#3B2818]">Ages 6–9</option>
           <option value="Ages 10–13" class="text-[#3B2818]">Ages 10–13</option>
           <option value="Ages 14–18" class="text-[#3B2818]">Ages 14–18</option>
         </select>
-        <select id="filter-category" class="px-3 py-2 rounded-xl bg-white/15 border border-[#E5DEC9]/25 text-[#FAF4E3] text-xs font-bold outline-none">
+        <select id="filter-category" aria-label="Filter by subject" class="px-3 py-2 rounded-xl bg-white/15 border border-[#E5DEC9]/25 text-[#FAF4E3] text-xs font-bold outline-none">
           <option value="ALL" class="text-[#3B2818]">All Subjects</option>
           <option value="English" class="text-[#3B2818]">English</option>
           <option value="Public Speaking" class="text-[#3B2818]">Public Speaking</option>
@@ -108,6 +108,12 @@
         </select>
       </div>
     </div>
+
+    <!-- Live Classroom Banner -->
+    <section id="live-classroom-section" class="hidden">
+      <h2 class="text-lg font-extrabold text-[#3B2818] mb-3">&#127909; Join Live Classroom</h2>
+      <div id="live-classroom-grid" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
 
     <!-- Synced Materials -->
     <section>
@@ -119,31 +125,29 @@
 
     <!-- Interactive Practice Tools -->
     <section class="grid md:grid-cols-2 gap-6 pt-4">
-      <!-- Pronunciation Helper -->
       <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#7B8932]">Speaking Practice</p>
-        <h3 class="mt-1 text-lg font-bold text-[#3B2818]">&#128266; Pronunciation Helper</h3>
-        <p class="mt-1 text-xs text-[#6B543E]">Type any English word or sentence from your homework and listen to clear pronunciation.</p>
-        <textarea id="pronounce-text" rows="2" placeholder="Type a word or sentence here..." class="mt-4 w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#7B8932]"></textarea>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[#5C6924]">Speaking Practice</p>
+        <h3 class="mt-1 text-lg font-extrabold text-[#3B2818]">&#128266; Pronunciation Helper</h3>
+        <p class="mt-1 text-xs text-[#5C4532]">Type any English word or sentence from your homework and listen to clear pronunciation.</p>
+        <textarea id="pronounce-text" rows="2" placeholder="Type a word or sentence here..." class="mt-4 w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#5C6924]"></textarea>
         <div class="mt-3 flex gap-2">
-          <button id="pronounce-normal" type="button" class="px-4 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">&#9654; Normal Speed</button>
-          <button id="pronounce-slow" type="button" class="px-4 py-2 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] text-xs font-bold transition">&#128034; Slow &amp; Clear</button>
+          <button id="pronounce-normal" type="button" class="px-4 py-2 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">&#9654; Normal Speed</button>
+          <button id="pronounce-slow" type="button" class="px-4 py-2 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] border border-[#E5DEC9] text-xs font-bold transition">&#128034; Slow &amp; Clear</button>
         </div>
       </div>
 
-      <!-- Impromptu Speech Practice -->
       <div class="bg-[#3B2818] text-[#FAF4E3] rounded-2xl p-6">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#D69422]">Public Speaking Coach</p>
-        <h3 class="mt-1 text-lg font-bold">&#127908; 60-Second Speech Challenge</h3>
-        <p id="prompt-box" class="mt-3 p-4 rounded-xl bg-[#2B1C10] border border-[#D69422]/25 text-sm font-semibold text-[#D69422] min-h-[4.5rem]">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[#D69422]">Public Speaking Coach</p>
+        <h3 class="mt-1 text-lg font-extrabold">&#127908; 60-Second Speech Challenge</h3>
+        <p id="prompt-box" class="mt-3 p-4 rounded-xl bg-[#2B1C10] border border-[#D69422]/25 text-sm font-semibold text-[#F3D185] min-h-[4.5rem]">
           "Describe a hobby you love and teach someone how to start it."
         </p>
-        <div class="mt-4 flex items-center justify-between">
-          <button id="next-prompt" type="button" class="px-4 py-2 rounded-xl bg-[#8E4A1D] hover:bg-[#D69422] text-white text-xs font-bold transition">&#127922; New Topic</button>
-          <div class="flex items-center gap-3">
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button id="next-prompt" type="button" class="px-4 py-2 rounded-xl bg-[#D69422] hover:bg-[#E5A93B] text-[#3B2818] text-xs font-extrabold transition">&#127922; New Topic</button>
+          <div class="flex items-center gap-2.5">
             <span id="stu-timer" class="font-mono text-xl font-extrabold text-[#D69422]">01:00</span>
-            <button id="stu-start" type="button" class="px-3.5 py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">Start</button>
-            <button id="stu-reset" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FAF4E3] text-xs font-bold transition">Reset</button>
+            <button id="stu-start" type="button" class="px-3.5 py-2 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">Start</button>
+            <button id="stu-reset" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[#FAF4E3] text-xs font-bold transition">Reset</button>
           </div>
         </div>
       </div>
@@ -156,6 +160,7 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let allMaterials = [];
+    let allClassrooms = [];
     let isSignup = false;
 
     const modeLogin = document.getElementById('mode-login');
@@ -182,7 +187,7 @@
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = document.getElementById('auth-msg');
-      msg.className = 'text-xs font-medium text-[#6B543E]';
+      msg.className = 'text-xs font-semibold text-[#6B543E]';
       msg.textContent = 'Please wait...';
       msg.classList.remove('hidden');
 
@@ -195,7 +200,7 @@
         const { data, error } = await db.auth.signUp({ email, password });
 
         if (error) {
-          msg.className = 'text-xs font-medium text-red-600';
+          msg.className = 'text-xs font-semibold text-red-700';
           msg.textContent = error.message;
           return;
         }
@@ -208,7 +213,7 @@
           });
         }
         if (!data.session) {
-          msg.className = 'text-xs font-medium text-[#7B8932]';
+          msg.className = 'text-xs font-semibold text-[#5C6924]';
           msg.textContent = 'Account created! Please check your email to confirm, then sign in.';
           return;
         }
@@ -216,7 +221,7 @@
       } else {
         const { data, error } = await db.auth.signInWithPassword({ email, password });
         if (error) {
-          msg.className = 'text-xs font-medium text-red-600';
+          msg.className = 'text-xs font-semibold text-red-700';
           msg.textContent = error.message;
           return;
         }
@@ -243,9 +248,43 @@
         document.getElementById('student-name').textContent = user.email;
       }
 
-      const { data: mats } = await db.from('materials').select('*').order('created_at', { ascending: false });
+      const [{ data: mats }, { data: rooms }] = await Promise.all([
+        db.from('materials').select('*').order('created_at', { ascending: false }),
+        db.from('classroom_links').select('*').order('age_group', { ascending: true })
+      ]);
+
       allMaterials = mats || [];
+      allClassrooms = rooms || [];
+      renderClassrooms();
       renderMaterials();
+    }
+
+    function renderClassrooms() {
+      const ageFilter = document.getElementById('filter-age').value;
+      const section = document.getElementById('live-classroom-section');
+      const grid = document.getElementById('live-classroom-grid');
+
+      const matching = allClassrooms.filter(c => ageFilter === 'ALL' || c.age_group === ageFilter || c.age_group === 'All Ages');
+      if (!matching.length) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      grid.innerHTML = matching.map(c => `
+        <div class="bg-white rounded-2xl border-2 border-[#D69422] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#3B2818] text-[#FAF4E3] font-bold">${escapeHtml(c.age_group)}</span>
+              <span class="font-bold text-[#8E4A1D]">${escapeHtml(c.platform)}</span>
+            </div>
+            <p class="mt-2 text-xs text-[#5C4532] font-semibold">${escapeHtml(c.schedule_note || 'Click to join your scheduled live session.')}</p>
+          </div>
+          <a href="${c.meeting_url}" target="_blank" rel="noopener" class="shrink-0 text-center px-5 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold transition">
+            Join Live Class &rarr;
+          </a>
+        </div>
+      `).join('');
     }
 
     function renderMaterials() {
@@ -268,20 +307,23 @@
         <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#7B8932]/15 text-[#7B8932] font-bold">${escapeHtml(m.age_group)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#7B8932]/15 text-[#5C6924] font-bold">${escapeHtml(m.age_group)}</span>
               <span class="font-semibold text-[#8E4A1D]">${escapeHtml(m.category)}</span>
             </div>
-            <h3 class="mt-3 font-bold text-[#3B2818]">${escapeHtml(m.title)}</h3>
-            <p class="mt-1.5 text-xs text-[#6B543E] leading-relaxed">${escapeHtml(m.description || 'Study material uploaded by your educator.')}</p>
+            <h3 class="mt-3 font-extrabold text-[#3B2818]">${escapeHtml(m.title)}</h3>
+            <p class="mt-1.5 text-xs text-[#5C4532] leading-relaxed">${escapeHtml(m.description || 'Study material uploaded by your educator.')}</p>
           </div>
-          <a href="${m.file_url}" target="_blank" rel="noopener" class="mt-5 block text-center py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white text-xs font-bold transition">
+          <a href="${m.file_url}" target="_blank" rel="noopener" class="mt-5 block text-center py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold transition">
             Open / Download Material &rarr;
           </a>
         </div>
       `).join('');
     }
 
-    document.getElementById('filter-age').addEventListener('change', renderMaterials);
+    document.getElementById('filter-age').addEventListener('change', () => {
+      renderClassrooms();
+      renderMaterials();
+    });
     document.getElementById('filter-category').addEventListener('change', renderMaterials);
 
     function speakText(rate) {
@@ -309,18 +351,43 @@
 
     let tLeft = 60, tInt = null;
     const tDisp = document.getElementById('stu-timer');
+    const tBtn = document.getElementById('stu-start');
+
     function showT() {
       tDisp.textContent = `${String(Math.floor(tLeft / 60)).padStart(2, '0')}:${String(tLeft % 60).padStart(2, '0')}`;
     }
-    document.getElementById('stu-start').onclick = () => {
-      if (tInt) return;
+
+    tBtn.onclick = () => {
+      if (tInt) {
+        clearInterval(tInt);
+        tInt = null;
+        tBtn.textContent = 'Resume';
+        return;
+      }
+      if (tLeft <= 0) {
+        tLeft = 60;
+        showT();
+      }
+      tBtn.textContent = 'Pause';
       tInt = setInterval(() => {
-        if (tLeft > 0) { tLeft--; showT(); }
-        else { clearInterval(tInt); tInt = null; tDisp.textContent = "Done!"; }
+        if (tLeft > 0) {
+          tLeft--;
+          showT();
+        } else {
+          clearInterval(tInt);
+          tInt = null;
+          tDisp.textContent = 'Done!';
+          tBtn.textContent = 'Start';
+        }
       }, 1000);
     };
+
     document.getElementById('stu-reset').onclick = () => {
-      clearInterval(tInt); tInt = null; tLeft = 60; showT();
+      clearInterval(tInt);
+      tInt = null;
+      tLeft = 60;
+      showT();
+      tBtn.textContent = 'Start';
     };
 
     function escapeHtml(str) {

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Contact Directory | Integral Edu</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -25,7 +26,7 @@
         </div>
       </a>
       <div class="flex items-center gap-4 text-sm">
-        <a href="admin.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Payroll</a>
+        <a href="admin.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Admin</a>
         <a href="educator.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Educator</a>
         <a href="index.html" class="text-[#E5DEC9] hover:text-[#D69422] transition">Main Site</a>
         <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-[#8E4A1D] hover:bg-red-700 text-white font-semibold transition">
@@ -40,21 +41,21 @@
     <div class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-8">
       <div class="text-center">
         <img src="logo.png" alt="Integral Edu" class="h-16 w-16 mx-auto object-contain mb-3" />
-        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/15 px-3 py-1 rounded-full">Admin Only</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A1D] bg-[#D69422]/20 px-3 py-1 rounded-full">Admin Only</span>
         <h1 class="mt-3 text-2xl font-extrabold text-[#3B2818]">Contact Directory Sign In</h1>
-        <p class="mt-1 text-sm text-[#6B543E]">Sign in with your Admin account to manage contacts.</p>
+        <p class="mt-1 text-sm text-[#5C4532]">Sign in with your Admin account to manage contacts.</p>
       </div>
       <form id="auth-form" class="mt-6 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Admin Email</label>
-          <input id="auth-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          <label for="auth-email" class="block text-xs font-bold text-[#3B2818] mb-1">Admin Email</label>
+          <input id="auth-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#3B2818] mb-1">Password</label>
-          <input id="auth-password" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          <label for="auth-password" class="block text-xs font-bold text-[#3B2818] mb-1">Password</label>
+          <input id="auth-password" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
-        <p id="auth-msg" class="text-xs font-semibold text-red-600 hidden"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white font-bold text-sm transition">
+        <p id="auth-msg" class="text-xs font-semibold text-red-700 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold text-sm transition">
           Sign In
         </button>
       </form>
@@ -63,23 +64,21 @@
 
   <!-- Directory Main View -->
   <main id="directory-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <!-- Header & Action Bar -->
     <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl font-extrabold text-[#3B2818]">Interactive Contact List</h1>
-        <p class="text-xs text-[#6B543E] mt-0.5">Search, filter, message on WhatsApp or Zalo, or export your academy contacts.</p>
+        <p class="text-xs text-[#5C4532] mt-0.5">Search, filter, message on WhatsApp or Zalo, or export your academy contacts.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <button id="open-add-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white text-xs font-bold transition">
+        <button id="open-add-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold transition">
           + Add Contact
         </button>
-        <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white text-xs font-bold transition">
+        <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white text-xs font-bold transition">
           &#11015; Export CSV
         </button>
       </div>
     </div>
 
-    <!-- Search & Filter Bar -->
     <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
       <div class="relative flex-1 max-w-md">
         <input id="search-input" type="text" placeholder="Search name, phone, email, Zalo/WeChat, or notes..." class="w-full pl-4 pr-4 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
@@ -94,7 +93,6 @@
       </div>
     </div>
 
-    <!-- Contact Cards Grid -->
     <div id="contacts-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <p class="text-sm text-[#6B543E]">Loading contacts...</p>
     </div>
@@ -112,11 +110,11 @@
         <input id="c-id" type="hidden" />
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-[#3B2818] mb-1">Full Name *</label>
+            <label for="c-name" class="block text-xs font-bold text-[#3B2818] mb-1">Full Name *</label>
             <input id="c-name" type="text" required placeholder="e.g., Mrs. Mei Lin" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#3B2818] mb-1">Category</label>
+            <label for="c-category" class="block text-xs font-bold text-[#3B2818] mb-1">Category</label>
             <select id="c-category" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm bg-white outline-none focus:ring-2 focus:ring-[#D69422]">
               <option value="Parent">Parent</option>
               <option value="Student">Student</option>
@@ -129,39 +127,39 @@
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-[#3B2818] mb-1">Phone Number</label>
+            <label for="c-phone" class="block text-xs font-bold text-[#3B2818] mb-1">Phone Number</label>
             <input id="c-phone" type="text" placeholder="e.g., +27 72 814 1986" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#3B2818] mb-1">WhatsApp (with country code)</label>
+            <label for="c-whatsapp" class="block text-xs font-bold text-[#3B2818] mb-1">WhatsApp (with country code)</label>
             <input id="c-whatsapp" type="text" placeholder="e.g., +27 72 814 1986" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-[#3B2818] mb-1">Email Address</label>
+            <label for="c-email" class="block text-xs font-bold text-[#3B2818] mb-1">Email Address</label>
             <input id="c-email" type="email" placeholder="name@example.com" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#3B2818] mb-1">Zalo / WeChat / Line ID</label>
+            <label for="c-wechat" class="block text-xs font-bold text-[#3B2818] mb-1">Zalo / WeChat / Line ID</label>
             <input id="c-wechat" type="text" placeholder="e.g., +84 91 850 6362" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-[#3B2818] mb-1">Time Zone / Location</label>
+          <label for="c-timezone" class="block text-xs font-bold text-[#3B2818] mb-1">Time Zone / Location</label>
           <input id="c-timezone" type="text" placeholder="e.g., Ho Chi Minh City (GMT+7)" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-[#3B2818] mb-1">Notes</label>
+          <label for="c-notes" class="block text-xs font-bold text-[#3B2818] mb-1">Notes</label>
           <textarea id="c-notes" rows="2" placeholder="e.g., Mother of Leo (Ages 10–13), prefers Tuesday evenings" class="w-full px-3 py-2 rounded-xl border border-[#E5DEC9] text-sm outline-none focus:ring-2 focus:ring-[#D69422]"></textarea>
         </div>
 
         <div class="pt-2 flex justify-end gap-2">
           <button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-[#FAF4E3] text-[#3B2818] text-xs font-bold hover:bg-[#E5DEC9]">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white text-xs font-bold transition">Save Contact</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-xs font-extrabold transition">Save Contact</button>
         </div>
       </form>
     </div>
@@ -237,11 +235,11 @@
       }
 
       const badgeColors = {
-        Parent: 'bg-[#7B8932]/15 text-[#7B8932]',
-        Student: 'bg-[#D69422]/20 text-[#8E4A1D]',
+        Parent: 'bg-[#7B8932]/15 text-[#5C6924]',
+        Student: 'bg-[#D69422]/25 text-[#8E4A1D]',
         Educator: 'bg-[#3B2818]/10 text-[#3B2818]',
-        Lead: 'bg-amber-100 text-amber-800',
-        Partner: 'bg-stone-200 text-stone-700'
+        Lead: 'bg-amber-100 text-amber-900',
+        Partner: 'bg-stone-200 text-stone-800'
       };
 
       grid.innerHTML = list.map(c => {
@@ -257,12 +255,12 @@
                 </div>
                 <div class="flex gap-2 text-xs">
                   <button onclick="openEditModal('${c.id}')" class="text-[#8E4A1D] hover:underline font-bold">Edit</button>
-                  <button onclick="deleteContact('${c.id}')" class="text-red-600 hover:underline font-bold">Delete</button>
+                  <button onclick="deleteContact('${c.id}')" class="text-red-700 hover:underline font-bold">Delete</button>
                 </div>
               </div>
 
-              <div class="mt-3 space-y-1.5 text-xs text-[#6B543E]">
-                ${c.phone ? `<p>&#128222; <strong class="text-[#3B2818]">${escapeHtml(c.phone)}</strong> <button onclick="copyText('${escapeHtml(c.phone)}')" class="ml-1 text-[10px] text-[#8E4A1D] hover:underline">Copy</button></p>` : ''}
+              <div class="mt-3 space-y-1.5 text-xs text-[#5C4532]">
+                ${c.phone ? `<p>&#128222; <strong class="text-[#3B2818]">${escapeHtml(c.phone)}</strong> <button onclick="copyText('${escapeHtml(c.phone)}')" class="ml-1 text-[10px] text-[#8E4A1D] hover:underline font-bold">Copy</button></p>` : ''}
                 ${c.email ? `<p>&#9993; <strong class="text-[#3B2818]">${escapeHtml(c.email)}</strong></p>` : ''}
                 ${c.wechat_or_handle ? `<p>&#128172; Zalo/WeChat: <strong class="text-[#3B2818]">${escapeHtml(c.wechat_or_handle)}</strong></p>` : ''}
                 ${c.timezone ? `<p>&#127757; ${escapeHtml(c.timezone)}</p>` : ''}
@@ -271,10 +269,10 @@
             </div>
 
             <div class="mt-4 pt-3 border-t border-[#E5DEC9] flex flex-wrap gap-2 text-xs font-bold">
-              ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl bg-[#7B8932] hover:bg-[#647027] text-white transition">WhatsApp</a>` : ''}
+              ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl bg-[#5C6924] hover:bg-[#49541C] text-white transition">WhatsApp</a>` : ''}
               ${zaloDigits.length >= 9 ? `<a href="https://zalo.me/${zaloDigits}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl bg-[#8E4A1D] hover:bg-[#3B2818] text-white transition">Zalo</a>` : ''}
-              ${c.phone ? `<a href="tel:${escapeHtml(c.phone)}" class="flex-1 text-center py-2 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] transition">Call</a>` : ''}
-              ${c.email ? `<a href="mailto:${escapeHtml(c.email)}" class="flex-1 text-center py-2 rounded-xl bg-[#D69422] hover:bg-[#8E4A1D] text-white transition">Email</a>` : ''}
+              ${c.phone ? `<a href="tel:${escapeHtml(c.phone)}" class="flex-1 text-center py-2 rounded-xl bg-[#FAF4E3] hover:bg-[#E5DEC9] text-[#3B2818] border border-[#E5DEC9] transition">Call</a>` : ''}
+              ${c.email ? `<a href="mailto:${escapeHtml(c.email)}" class="flex-1 text-center py-2 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] font-extrabold transition">Email</a>` : ''}
             </div>
           </div>
         `;
@@ -364,7 +362,8 @@
       const rows = list.map(c => [
         c.full_name, c.category, c.phone, c.whatsapp, c.email, c.wechat_or_handle, c.timezone, c.notes
       ].map(v => `"${String(v || '').replace(/"/g, '""')}"`));
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('
+');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = `IntegralEdu_Contacts_${new Date().toISOString().slice(0, 10)}.csv`;
