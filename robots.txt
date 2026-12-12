@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /contacts.html
+Disallow: /educator.html
+Disallow: /student.html
+
+Sitemap: https://integraledu.co.za/sitemap.xml
