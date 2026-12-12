@@ -301,34 +301,71 @@
   <script>
     const SUPABASE_URL = 'https://tpcvwiliwkgzttwmpeti.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_aIjYplwxnBcqhcNuZmNXPw_YyMi9q_M';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function showAuthMsg(text, isError = false, isHtml = false) {
+      const msg = document.getElementById('auth-msg');
+      if (!msg) return;
+      msg.className = isError
+        ? 'text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3'
+        : 'text-xs font-semibold text-[#5C4532] bg-[#FAF4E3] border border-[#E5DEC9] rounded-xl p-3';
+      if (isHtml) msg.innerHTML = text;
+      else msg.textContent = text;
+      msg.classList.remove('hidden');
+    }
+
+    if (!window.supabase) {
+      showAuthMsg('Could not load Supabase library (CDN blocked or offline). Disable ad-blockers/tracking protection for this site and refresh.', true);
+    }
+
+    const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     let currentUser = null;
     let currentRole = null;
     let cachedLogs = [];
     let currency = localStorage.getItem('ie_currency') || 'R';
 
-    document.getElementById('currency-select').value = currency;
-    document.getElementById('log-date').valueAsDate = new Date();
+    const curEl = document.getElementById('currency-select');
+    if (curEl) curEl.value = currency;
+    const dateEl = document.getElementById('log-date');
+    if (dateEl) dateEl.valueAsDate = new Date();
 
     // Sign-In Only Form Handler
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const msg = document.getElementById('auth-msg');
-      msg.className = 'text-xs font-semibold text-[#6B543E]';
-      msg.textContent = 'Verifying staff credentials...';
-      msg.classList.remove('hidden');
+      const submitBtn = document.getElementById('auth-submit');
+      if (!db) {
+        showAuthMsg('Supabase failed to initialize. Please refresh or check your internet connection.', true);
+        return;
+      }
 
       const email = document.getElementById('auth-email').value.trim();
       const password = document.getElementById('auth-password').value;
 
-      const { data, error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        msg.className = 'text-xs font-semibold text-red-700';
-        msg.textContent = error.message;
-        return;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in...';
       }
-      await initEducator(data.user);
+      showAuthMsg('Verifying staff credentials...');
+
+      try {
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) {
+          showAuthMsg('Sign in failed: ' + error.message, true);
+          return;
+        }
+        if (!data || !data.user) {
+          showAuthMsg('Sign in returned no user session. Please try again.', true);
+          return;
+        }
+        await initEducator(data.user);
+      } catch (err) {
+        showAuthMsg('Unexpected error: ' + (err?.message || String(err)), true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In to Educator Portal';
+        }
+      }
     });
 
     document.getElementById('logout-btn').addEventListener('click', async () => {
@@ -344,12 +381,15 @@
         .eq('id', user.id)
         .single();
 
-      if (error || !profile || !['educator', 'admin'].includes(profile.role)) {
+      if (error) {
         await db.auth.signOut();
-        const msg = document.getElementById('auth-msg');
-        msg.className = 'text-xs font-semibold text-red-700';
-        msg.innerHTML = 'Access denied. This portal is for authorized educators only. <a href="student.html" class="underline font-bold">Go to Student Portal &rarr;</a>';
-        msg.classList.remove('hidden');
+        showAuthMsg('Profile check error: ' + error.message + ' (Check Supabase RLS policy on profiles).', true);
+        return;
+      }
+
+      if (!profile || !['educator', 'admin'].includes(profile.role)) {
+        await db.auth.signOut();
+        showAuthMsg('Access denied (role: ' + (profile?.role || 'none') + '). This portal is for authorized educators only. <a href="student.html" class="underline font-bold">Go to Student Portal &rarr;</a>', true, true);
         return;
       }
 
@@ -649,9 +689,11 @@
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
-    db.auth.getSession().then(({ data: { session } }) => {
-      if (session) initEducator(session.user);
-    });
+    if (db) {
+      db.auth.getSession().then(({ data: { session } }) => {
+        if (session) initEducator(session.user);
+      }).catch(err => showAuthMsg('Session error: ' + err.message, true));
+    }
   </script>
 </body>
 </html>
