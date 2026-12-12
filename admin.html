@@ -130,6 +130,13 @@
 
         <form id="create-teacher-form" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
+            <label for="t-mode" class="block text-xs font-bold text-[#3B2818] mb-1">Setup Method *</label>
+            <select id="t-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-[#D69422]">
+              <option value="manual" selected>Manual Account (Password)</option>
+              <option value="invite">Send Email Invite Link</option>
+            </select>
+          </div>
+          <div>
             <label for="t-name" class="block text-xs font-bold text-[#3B2818] mb-1">Full Name *</label>
             <input id="t-name" type="text" required placeholder="e.g., Sarah Chen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
@@ -137,9 +144,16 @@
             <label for="t-email" class="block text-xs font-bold text-[#3B2818] mb-1">Login Email *</label>
             <input id="t-email" type="email" required placeholder="sarah@integraledu.co.za" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
-          <div>
+          <div id="t-password-wrap">
             <label for="t-password" class="block text-xs font-bold text-[#3B2818] mb-1">Temporary Password * (min 6 chars)</label>
             <input id="t-password" type="text" required minlength="6" placeholder="e.g., Integral2026!" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+          </div>
+          <div>
+            <label for="t-role" class="block text-xs font-bold text-[#3B2818] mb-1">User Rights / Role *</label>
+            <select id="t-role" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-[#D69422]">
+              <option value="educator" selected>Educator (Portal, Hours, Materials &amp; Live Links)</option>
+              <option value="admin">Admin (Full Admin Dashboard + Educator Rights)</option>
+            </select>
           </div>
           <div>
             <label for="t-rate" class="block text-xs font-bold text-[#3B2818] mb-1">Default Hourly Rate</label>
@@ -149,12 +163,35 @@
             <label for="t-phone" class="block text-xs font-bold text-[#3B2818] mb-1">Phone / WhatsApp (Optional)</label>
             <input id="t-phone" type="text" placeholder="+27 ..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
-          <div>
+          <div class="sm:col-span-2">
             <label for="t-subjects" class="block text-xs font-bold text-[#3B2818] mb-1">Subjects / Age Tracks (Optional)</label>
-            <input id="t-subjects" type="text" placeholder="e.g., Public Speaking, Ages 10–18" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
+            <input id="t-subjects" type="text" placeholder="e.g., Public Speaking, Business English, Ages 6–18+" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF4E3]/40 text-sm outline-none focus:ring-2 focus:ring-[#D69422]" />
           </div>
 
-          <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2">
+          <!-- Granular User Rights Checkboxes -->
+          <div class="sm:col-span-2 lg:col-span-3 p-4 rounded-2xl bg-[#FAF4E3]/70 border border-[#E5DEC9] space-y-2">
+            <p class="text-xs font-bold text-[#3B2818]">Assigned User Rights &amp; Capabilities</p>
+            <div class="flex flex-wrap gap-4 text-xs font-semibold text-[#5C4532]">
+              <label class="inline-flex items-center gap-2">
+                <input id="perm-materials" type="checkbox" checked class="rounded border-[#E5DEC9] text-[#5C6924] focus:ring-[#D69422]" />
+                <span>Sync Study Materials</span>
+              </label>
+              <label class="inline-flex items-center gap-2">
+                <input id="perm-classroom" type="checkbox" checked class="rounded border-[#E5DEC9] text-[#5C6924] focus:ring-[#D69422]" />
+                <span>Manage Live Classroom Links</span>
+              </label>
+              <label class="inline-flex items-center gap-2">
+                <input id="perm-hours" type="checkbox" checked class="rounded border-[#E5DEC9] text-[#5C6924] focus:ring-[#5C6924]" />
+                <span>Log Hours &amp; Pull Statements</span>
+              </label>
+              <label class="inline-flex items-center gap-2">
+                <input id="perm-leads" type="checkbox" class="rounded border-[#E5DEC9] text-[#8E4A1D] focus:ring-[#D69422]" />
+                <span>View Trial Requests</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
             <p id="create-teacher-msg" class="text-xs font-semibold hidden"></p>
             <button id="create-teacher-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-[#D69422] hover:bg-[#C28218] text-[#3B2818] text-sm font-extrabold transition">
               + Create Teacher Account
@@ -178,7 +215,7 @@
               <tr>
                 <th class="px-5 py-3">Name</th>
                 <th class="px-5 py-3">Email (CSV Match Key)</th>
-                <th class="px-5 py-3">Role</th>
+                <th class="px-5 py-3">User Rights / Role</th>
                 <th class="px-5 py-3">Default Rate</th>
                 <th class="px-5 py-3">Subjects / Phone</th>
                 <th class="px-5 py-3">Status</th>
@@ -556,58 +593,158 @@
     };
 
     // -----------------------------------------------------------------
-    // PANEL 2: CREATE & MANAGE TEACHERS
+    // PANEL 2: CREATE & MANAGE TEACHERS (MANUAL OR EMAIL LINK + USER RIGHTS)
     // -----------------------------------------------------------------
+    const modeSelect = document.getElementById('t-mode');
+    const pwWrap = document.getElementById('t-password-wrap');
+    const pwInput = document.getElementById('t-password');
+    const roleSelect = document.getElementById('t-role');
+    const createTeacherBtn = document.getElementById('create-teacher-btn');
+
+    function syncTeacherFormMode() {
+      const isInvite = modeSelect.value === 'invite';
+      if (isInvite) {
+        pwWrap.classList.add('hidden');
+        pwInput.required = false;
+        pwInput.value = '';
+        createTeacherBtn.textContent = '✉ Send Email Invite Link';
+      } else {
+        pwWrap.classList.remove('hidden');
+        pwInput.required = true;
+        createTeacherBtn.textContent = '+ Create Teacher Account';
+      }
+    }
+
+    roleSelect.addEventListener('change', () => {
+      if (roleSelect.value === 'admin') {
+        document.getElementById('perm-leads').checked = true;
+      }
+    });
+
+    modeSelect.addEventListener('change', syncTeacherFormMode);
+    syncTeacherFormMode();
+
     document.getElementById('create-teacher-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('create-teacher-btn');
       const msg = document.getElementById('create-teacher-msg');
-      btn.disabled = true;
-      btn.textContent = 'Creating...';
-      msg.className = 'text-xs font-semibold text-[#6B543E]';
-      msg.textContent = 'Calling Supabase backend...';
-      msg.classList.remove('hidden');
-
-      const payload = {
-        full_name: document.getElementById('t-name').value.trim(),
-        email: document.getElementById('t-email').value.trim().toLowerCase(),
-        password: document.getElementById('t-password').value,
-        hourly_rate: parseFloat(document.getElementById('t-rate').value) || 0,
-        phone: document.getElementById('t-phone').value.trim(),
-        subjects: document.getElementById('t-subjects').value.trim()
+      const mode = modeSelect.value;
+      const cleanEmail = document.getElementById('t-email').value.trim().toLowerCase();
+      const fullName = document.getElementById('t-name').value.trim();
+      const assignedRole = roleSelect.value;
+      const rateVal = parseFloat(document.getElementById('t-rate').value) || 0;
+      const phoneVal = document.getElementById('t-phone').value.trim();
+      const subjectsVal = document.getElementById('t-subjects').value.trim();
+      const rights = {
+        materials: document.getElementById('perm-materials').checked,
+        classroom: document.getElementById('perm-classroom').checked,
+        hours: document.getElementById('perm-hours').checked,
+        leads: document.getElementById('perm-leads').checked
       };
 
-      const { data, error } = await db.functions.invoke('admin-create-teacher', { body: payload });
-      btn.disabled = false;
-      btn.textContent = '+ Create Teacher Account';
+      createTeacherBtn.disabled = true;
+      createTeacherBtn.textContent = mode === 'invite' ? 'Sending link...' : 'Creating...';
+      msg.className = 'text-xs font-semibold text-[#6B543E]';
+      msg.textContent = mode === 'invite' ? 'Sending email invite link via Supabase...' : 'Calling Supabase backend...';
+      msg.classList.remove('hidden');
 
-      if (error || data?.error) {
+      try {
+        if (mode === 'invite') {
+          const redirectTo = 'https://integraledu.co.za/educator.html';
+          const { error: otpErr } = await db.auth.signInWithOtp({
+            email: cleanEmail,
+            options: {
+              emailRedirectTo: redirectTo,
+              data: {
+                full_name: fullName,
+                role: assignedRole,
+                hourly_rate: rateVal,
+                phone: phoneVal || null,
+                subjects: subjectsVal || null,
+                user_rights: rights
+              }
+            }
+          });
+          if (otpErr) {
+            msg.className = 'text-xs font-semibold text-red-700';
+            msg.textContent = 'Invite error: ' + otpErr.message;
+            return;
+          }
+          msg.className = 'text-xs font-semibold text-[#5C6924]';
+          msg.textContent = `Invite link sent to ${cleanEmail} with role "${assignedRole}". Once they click the link, assign/confirm their profile in the table below.`;
+        } else {
+          const payload = {
+            full_name: fullName,
+            email: cleanEmail,
+            password: pwInput.value,
+            role: assignedRole,
+            hourly_rate: rateVal,
+            phone: phoneVal,
+            subjects: subjectsVal,
+            user_rights: rights
+          };
+
+          const { data, error } = await db.functions.invoke('admin-create-teacher', { body: payload });
+          if (error || data?.error) {
+            msg.className = 'text-xs font-semibold text-red-700';
+            msg.textContent = 'Error: ' + (data?.error || error.message);
+            return;
+          }
+          if (assignedRole === 'admin' && data?.teacher_id) {
+            await db.from('profiles').update({ role: 'admin', email: cleanEmail }).eq('id', data.teacher_id);
+          }
+          msg.className = 'text-xs font-semibold text-[#5C6924]';
+          msg.textContent = `Account created for ${data.email} with "${assignedRole}" rights! They can sign in immediately.`;
+        }
+
+        document.getElementById('create-teacher-form').reset();
+        syncTeacherFormMode();
+        await loadPayrollData();
+      } catch (err) {
         msg.className = 'text-xs font-semibold text-red-700';
-        msg.textContent = 'Error: ' + (data?.error || error.message);
-        return;
+        msg.textContent = 'Unexpected error: ' + (err?.message || String(err));
+      } finally {
+        createTeacherBtn.disabled = false;
+        syncTeacherFormMode();
       }
-
-      msg.className = 'text-xs font-semibold text-[#5C6924]';
-      msg.textContent = `Teacher account created for ${data.email}! They can sign in immediately on educator.html.`;
-      document.getElementById('create-teacher-form').reset();
-      await loadPayrollData();
     });
+
+    window.updateUserRightsRole = async (id, nextRole) => {
+      const { error } = await db.from('profiles').update({ role: nextRole }).eq('id', id);
+      if (error) return alert('Error updating user rights: ' + error.message);
+      await loadPayrollData();
+    };
+
+    window.sendSetupLinkToUser = async (email) => {
+      if (!email) return alert('No email found on this profile.');
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://integraledu.co.za/educator.html'
+      });
+      if (error) return alert('Could not send link: ' + error.message);
+      alert(`Login / password setup link sent to ${email}!`);
+    };
 
     function renderTeachersTable() {
       const tbody = document.getElementById('teachers-tbody');
       document.getElementById('teacher-count').textContent = `${allProfiles.length} staff`;
       if (!allProfiles.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-[#6B543E]">No teachers found. Create one above.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-[#6B543E]">No teachers found. Create or invite one above.</td></tr>';
         return;
       }
 
       tbody.innerHTML = allProfiles.map(p => {
         const active = p.is_active !== false;
+        const currentRoleVal = p.role || 'educator';
         return `
           <tr class="hover:bg-[#FAF4E3]/60">
             <td class="px-5 py-3 font-bold text-[#3B2818]">${escapeHtml(p.full_name || 'Unnamed')}</td>
-            <td class="px-5 py-3 text-xs font-semibold text-[#8E4A1D]">${escapeHtml(p.email || '— (run SQL backfill)')}</td>
-            <td class="px-5 py-3 text-xs uppercase font-bold text-[#5C4532]">${escapeHtml(p.role)}</td>
+            <td class="px-5 py-3 text-xs font-semibold text-[#8E4A1D]">${escapeHtml(p.email || '—')}</td>
+            <td class="px-5 py-3 text-xs">
+              <select onchange="updateUserRightsRole('${p.id}', this.value)" aria-label="User rights for ${escapeHtml(p.full_name || 'user')}" class="px-2.5 py-1 rounded-lg border border-[#E5DEC9] bg-white text-xs font-bold text-[#3B2818]">
+                <option value="educator" ${currentRoleVal === 'educator' ? 'selected' : ''}>Educator</option>
+                <option value="admin" ${currentRoleVal === 'admin' ? 'selected' : ''}>Admin</option>
+                <option value="student" ${currentRoleVal === 'student' ? 'selected' : ''}>Student</option>
+              </select>
+            </td>
             <td class="px-5 py-3 font-bold">${currency} ${Number(p.hourly_rate || 0).toFixed(2)}</td>
             <td class="px-5 py-3 text-xs text-[#5C4532]">
               ${p.subjects ? `<div>${escapeHtml(p.subjects)}</div>` : ''}
@@ -619,6 +756,7 @@
               </span>
             </td>
             <td class="px-5 py-3 text-right space-x-2 whitespace-nowrap">
+              ${p.email ? `<button onclick="sendSetupLinkToUser('${escapeHtml(p.email)}')" class="px-2.5 py-1 rounded-lg bg-[#FDF5E2] border border-[#E8C574] hover:bg-[#E0A12E] text-[#3B2818] text-xs font-bold transition">Email Link</button>` : ''}
               <button onclick="updateEducatorRate('${p.id}', '${escapeHtml(p.full_name || 'Educator')}', ${Number(p.hourly_rate || 0)})" class="px-2.5 py-1 rounded-lg bg-[#FAF4E3] border border-[#E5DEC9] hover:bg-[#3B2818] hover:text-[#FAF4E3] text-xs font-bold transition">Edit Rate</button>
               ${p.role !== 'admin' ? `<button onclick="toggleTeacherActive('${p.id}', ${!active})" class="text-xs font-bold text-[#8E4A1D] hover:underline">${active ? 'Deactivate' : 'Activate'}</button>` : ''}
             </td>
