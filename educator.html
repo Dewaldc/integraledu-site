@@ -533,8 +533,7 @@
         l.earnings || (l.hours * l.hourly_rate),
         `"${(l.notes || '').replace(/"/g, '""')}"`
       ]);
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('
-');
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = `IntegralEdu_Teaching_Log_${new Date().toISOString().slice(0, 10)}.csv`;

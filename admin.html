@@ -644,8 +644,7 @@
         'teacher_email,teacher_name,class_date,student_or_group,hours,hourly_rate,notes',
         `${sampleEmail},"${sampleName}",${today},"Minh (Ages 10-13)",1.5,250.00,"Public speaking module 3"`,
         `${sampleEmail},"${sampleName}",${today},"Junior Explorers Group A",2.0,,"Blank rate uses teacher default"`
-      ].join('
-');
+      ].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = 'IntegralEdu_Payroll_Import_Template.csv';
@@ -940,8 +939,7 @@
     });
 
     function downloadCsv(filename, headers, rows) {
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('
-');
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = filename;
